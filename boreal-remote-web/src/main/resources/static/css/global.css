@@ -1,0 +1,126 @@
+:root {
+    --bg: #0f1115;
+    --surface: #1a1d24;
+    --surface-hover: #232733;
+    --text: #e8eaf0;
+    --text-dim: #9aa0b0;
+    --accent: #4f8cff;
+    --accent-focus: #8ab4ff;
+    --ok: #3ecf8e;
+    --warn: #f0b429;
+    --error: #e5534b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    min-height: 100vh;
+}
+
+.dashboard {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 48px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    min-height: 100vh;
+}
+
+.dashboard__header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    letter-spacing: 0.5px;
+}
+
+.dashboard__subtitle {
+    margin: 8px 0 0;
+    color: var(--text-dim);
+    font-size: 1.1rem;
+}
+
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.status-card {
+    background: var(--surface);
+    border: 1px solid #2a2f3d;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.status-card__label {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.status-card__value {
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.status-card__value[data-tone="ok"] { color: var(--ok); }
+.status-card__value[data-tone="warn"] { color: var(--warn); }
+.status-card__value[data-tone="error"] { color: var(--error); }
+
+.dashboard__message {
+    min-height: 1.5em;
+    color: var(--warn);
+    font-size: 1.05rem;
+}
+
+.dashboard__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.nav-button {
+    background: var(--surface);
+    color: var(--text);
+    border: 2px solid #2a2f3d;
+    border-radius: 12px;
+    padding: 18px 32px;
+    font-size: 1.15rem;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.nav-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.nav-button--link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.nav-button:focus-visible,
+.nav-button:hover:not(:disabled) {
+    background: var(--surface-hover);
+    border-color: var(--accent-focus);
+    outline: none;
+}
+
+.dashboard__footer {
+    margin-top: auto;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+}

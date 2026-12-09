@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boreal Remote — Diagnóstico Gamepad</title>
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/gamepad.css">
+</head>
+<body>
+    <main class="diag">
+        <header class="diag__header">
+            <h1>Diagnóstico de Gamepad</h1>
+            <p class="diag__subtitle">Validação da Gamepad API no navegador do host/Xbox</p>
+            <a class="diag__back" href="/">← Voltar ao dashboard</a>
+        </header>
+
+        <section class="diag__section">
+            <h2>Controles detectados</h2>
+            <p id="gamepadCount">Nenhum controle detectado.</p>
+        </section>
+
+        <section class="diag__section" id="gamepadInfoSection" hidden>
+            <h2>Informações</h2>
+            <dl class="diag__info">
+                <dt>ID</dt><dd id="gpId">—</dd>
+                <dt>Mapping</dt><dd id="gpMapping">—</dd>
+                <dt>Índice</dt><dd id="gpIndex">—</dd>
+                <dt>Conectado em</dt><dd id="gpConnectedAt">—</dd>
+            </dl>
+        </section>
+
+        <section class="diag__section">
+            <h2>Eixos (tempo real)</h2>
+            <div id="axesList" class="diag__axes"></div>
+        </section>
+
+        <section class="diag__section">
+            <h2>Botões</h2>
+            <div id="buttonsGrid" class="diag__buttons"></div>
+        </section>
+
+        <section class="diag__section">
+            <h2>Eventos</h2>
+            <ul id="eventLog" class="diag__log" aria-live="polite"></ul>
+        </section>
+
+        <section class="diag__section">
+            <h2>Estado da página</h2>
+            <dl class="diag__info">
+                <dt>Visibilidade</dt><dd id="pageVisibility">—</dd>
+                <dt>Foco</dt><dd id="pageFocus">—</dd>
+                <dt>Gamepad API</dt><dd id="apiSupport">—</dd>
+            </dl>
+        </section>
+    </main>
+
+    <script type="module" src="/js/gamepad.js"></script>
+</body>
+</html>

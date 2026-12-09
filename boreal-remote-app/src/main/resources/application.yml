@@ -1,0 +1,40 @@
+server:
+  # LAN access: the Xbox reaches the host over the local network.
+  # Restrict via Windows Firewall to the private network profile.
+  address: 0.0.0.0
+  port: 8085
+
+spring:
+  application:
+    name: boreal-remote
+
+boreal:
+  network:
+    lan-only: true
+  streaming:
+    width: 1920
+    height: 1080
+    fps: 30
+    video-codec: H264
+    video-bitrate: 6000000
+    audio-enabled: true
+    audio-codec: OPUS
+    audio-channels: 2
+    audio-sample-rate: 48000
+  input:
+    enabled: true
+    mouse-sensitivity: 1.0
+    deadzone: 0.15
+    max-events-per-second: 120
+  session:
+    max-controller-sessions: 1
+    idle-timeout-seconds: 60
+  native-engine:
+    executable: "./native/boreal-media-engine.exe"
+    pipe-name: "boreal-remote-media"
+    startup-timeout-seconds: 15
+
+logging:
+  level:
+    root: INFO
+    com.megaboreal.remote: DEBUG

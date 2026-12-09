@@ -1,0 +1,134 @@
+.diag {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.diag__header h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+.diag__subtitle {
+    color: var(--text-dim);
+    margin: 8px 0 12px;
+}
+
+.diag__back {
+    color: var(--accent-focus);
+    text-decoration: none;
+    font-size: 1rem;
+}
+
+.diag__section {
+    background: var(--surface);
+    border: 1px solid #2a2f3d;
+    border-radius: 12px;
+    padding: 20px 24px;
+}
+
+.diag__section h2 {
+    margin: 0 0 12px;
+    font-size: 1.1rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.diag__info {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 6px 16px;
+    margin: 0;
+}
+
+.diag__info dt {
+    color: var(--text-dim);
+}
+
+.diag__info dd {
+    margin: 0;
+    font-family: Consolas, monospace;
+    word-break: break-all;
+}
+
+.diag__axes {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.diag__axis {
+    display: grid;
+    grid-template-columns: 60px 1fr 70px;
+    align-items: center;
+    gap: 12px;
+    font-family: Consolas, monospace;
+    font-size: 0.9rem;
+}
+
+.diag__axis__bar {
+    height: 12px;
+    background: #2a2f3d;
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+}
+
+.diag__axis__fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: var(--accent);
+    transition: width 0.05s linear;
+}
+
+.diag__buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 10px;
+}
+
+.diag__button {
+    background: #232733;
+    border: 2px solid #2a2f3d;
+    border-radius: 10px;
+    padding: 14px 8px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    transition: all 0.05s;
+}
+
+.diag__button[data-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent-focus);
+    color: #fff;
+    transform: scale(0.97);
+}
+
+.diag__log {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 220px;
+    overflow-y: auto;
+    font-family: Consolas, monospace;
+    font-size: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.diag__log li {
+    padding: 4px 8px;
+    background: #14161c;
+    border-radius: 6px;
+}
+
+.diag__log li[data-kind="warn"] { color: var(--warn); }
+.diag__log li[data-kind="error"] { color: var(--error); }
+.diag__log li[data-kind="info"] { color: var(--ok); }
