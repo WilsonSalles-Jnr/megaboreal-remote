@@ -1,0 +1,2071 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-10T20:04:50.240-03:00  INFO 39632 --- [boreal-remote] [           main] c.megaboreal.remote.RemoteApplication    : Starting RemoteApplication v0.0.1-SNAPSHOT using Java 26.0.2.1 with PID 39632 (C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-app\target\boreal-remote-app-0.0.1-SNAPSHOT.jar started by WinADM in C:\Users\WinADM\Desktop\megaboreal\remote)
+2026-12-10T20:04:50.241-03:00 DEBUG 39632 --- [boreal-remote] [           main] c.megaboreal.remote.RemoteApplication    : Running with Spring Boot v4.2.0, Spring v7.1.0
+2026-12-10T20:04:50.242-03:00  INFO 39632 --- [boreal-remote] [           main] c.megaboreal.remote.RemoteApplication    : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T20:04:50.720-03:00  INFO 39632 --- [boreal-remote] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8085 (http)
+2026-12-10T20:04:50.728-03:00  INFO 39632 --- [boreal-remote] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-10T20:04:50.729-03:00  INFO 39632 --- [boreal-remote] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-10T20:04:50.746-03:00  INFO 39632 --- [boreal-remote] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 476 ms
+2026-12-10T20:04:50.912-03:00  INFO 39632 --- [boreal-remote] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-10T20:04:51.010-03:00  INFO 39632 --- [boreal-remote] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8085 (http) with context path '/'
+2026-12-10T20:04:51.026-03:00  INFO 39632 --- [boreal-remote] [           main] c.megaboreal.remote.RemoteApplication    : Started RemoteApplication in 1.002 seconds (process running for 1.219)
+2026-12-10T20:04:51.036-03:00  INFO 39632 --- [boreal-remote] [           main] c.m.r.i.m.NamedPipeMediaEngineAdapter    : Media engine started (pid 41244)
+2026-12-10T20:04:51.188-03:00  INFO 39632 --- [boreal-remote] [           main] c.m.r.i.m.NamedPipeMediaEngineAdapter    : Connected to media engine pipes \\.\pipe\boreal-remote-media-cmd / \\.\pipe\boreal-remote-media-evt
+[h264] InitializeExt 1280x720@30 4000000 bps
+[h264] InitializeExt rv=0
+[dxgi] frame present=398281490865 accum=1 meta=16
+[dxgi] frame format=0x57 1920x1080 bind=0x28
+2026-12-10T20:04:51.389-03:00  INFO 39632 --- [boreal-remote] [           main] c.m.r.i.config.InfrastructureConfig      : Media engine streaming started (1280x720@30fps)
+[wasapi] loopback started 48000Hz ch=2 bits=32 tag=0xfffe float=1 pcm=0 valid=32 mask=0x00000003 sub={00000003-0000-0010-8000-00aa00389b71}
+[dxgi] frame present=398291531402 accum=1 meta=32
+[wasapi] fps=47571.9 total=48000
+[dxgi] frame present=398301593798 accum=1 meta=32
+[wasapi] fps=48286.9 total=96480
+[dxgi] frame present=398311800900 accum=1 meta=32
+[wasapi] fps=48143.0 total=144960
+[wasapi] fps=47619.0 total=192960
+[dxgi] frame present=398321891095 accum=1 meta=16
+[dxgi] frame present=398331951513 accum=1 meta=64
+[wasapi] fps=47952.5 total=241440
+[dxgi] frame present=398341998543 accum=1 meta=32
+[wasapi] fps=48143.0 total=289920
+[dxgi] frame present=398352014932 accum=1 meta=32
+[wasapi] fps=48190.9 total=338400
+[dxgi] frame present=398362197537 accum=1 meta=32
+[wasapi] fps=48000.0 total=386880
+[wasapi] fps=48143.0 total=435360
+[dxgi] frame present=398372324024 accum=1 meta=64
+[dxgi] frame present=398382373255 accum=1 meta=64
+[wasapi] fps=47952.5 total=483840
+2026-12-10T20:05:01.841-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-10T20:05:01.842-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-10T20:05:01.843-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+[dxgi] frame present=398392381933 accum=1 meta=32
+[wasapi] fps=47713.7 total=531840
+[dxgi] frame present=398402396090 accum=1 meta=32
+[wasapi] fps=48286.9 total=580320
+[wasapi] fps=48190.9 total=628800
+[dxgi] frame present=398412605152 accum=1 meta=32
+[dxgi] frame present=398422679195 accum=1 meta=64
+[wasapi] fps=47666.3 total=676800
+[dxgi] frame present=398432688327 accum=1 meta=64
+[wasapi] fps=48143.0 total=725280
+[wasapi] fps=47856.4 total=773280
+[dxgi] frame present=398442793091 accum=1 meta=32
+[dxgi] frame present=398452799226 accum=1 meta=16
+[wasapi] fps=48143.0 total=821760
+[wasapi] fps=48238.8 total=870240
+[dxgi] frame present=398462921678 accum=1 meta=64
+[wasapi] fps=47666.3 total=918240
+[dxgi] frame present=398473006125 accum=1 meta=32
+[dxgi] frame present=398483048937 accum=1 meta=32
+[wasapi] fps=48047.6 total=966720
+[dxgi] frame present=398493102605 accum=1 meta=64
+[wasapi] fps=48286.9 total=1015200
+[wasapi] fps=47856.4 total=1063200
+[dxgi] frame present=398503188267 accum=1 meta=32
+2026-12-10T20:05:14.431-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-7] c.m.r.i.session.InMemorySessionService   : Session f612c8cb-9f03-47c2-8903-67c4e7f77c45 created for device 46f44ac0-0fbc-4282-aa43-733fb94b29f5
+[dxgi] frame present=398513206847 accum=1 meta=32
+[wasapi] fps=48143.0 total=1111680
+2026-12-10T20:05:14.615-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : Control channel connected for session f612c8cb-9f03-47c2-8903-67c4e7f77c45
+[webrtc] ctor begin
+[webrtc] winsock err=0
+[webrtc] ssl init
+[webrtc] taskqueue factory
+[webrtc] env
+[webrtc] threads
+[webrtc] socketserver=000001D4B2DA7700 canCreate=1
+[webrtc] udp bind=0 local=0.0.0.0:61825 err=0
+[webrtc] adm
+[webrtc] media defaults
+[webrtc] factory=000001D4B30A9D20
+[webrtc] remote ice #1 mid=0 idx=0
+[webrtc] audio fmt 48000Hz ch=2 transport=000001D4B33A1A38 rec=0
+[webrtc] remote ice #2 mid=1 idx=1
+[webrtc] answer sdp 3278 bytes
+[webrtc] ice state=1
+[webrtc] pc state=1
+[webrtc] connected() state=1
+[webrtc] pc state=2
+[webrtc] ice state=2
+[webrtc] adm StartRecording
+[webrtc] audio packets=1 peak=671 frames=480 ch=2 rate=48000
+[webrtc] connected() state=2
+[webrtc] pushVideoFrame entered 1920x1080 src=000001D53839D060
+[webrtc] pushVideoFrame #1 1920x1080 lum=41
+[wasapi] fps=48238.8 total=1160160
+[dxgi] frame present=398523404333 accum=1 meta=32
+[wasapi] fps=47952.5 total=1208640
+[dxgi] frame present=398533585979 accum=1 meta=32
+[wasapi] fps=48143.0 total=1257120
+[dxgi] frame present=398543597810 accum=1 meta=32
+[wasapi] fps=47856.4 total=1305120
+[dxgi] frame present=398553608732 accum=1 meta=32
+[wasapi] fps=48047.6 total=1353600
+[dxgi] frame present=398563801861 accum=1 meta=32
+[webrtc] audio packets=500 peak=597 frames=480 ch=2 rate=48000
+[wasapi] fps=48095.2 total=1402080
+[dxgi] frame present=398573898831 accum=1 meta=32
+[wasapi] fps=47952.5 total=1450560
+[dxgi] frame present=398584138766 accum=1 meta=32
+[wasapi] fps=48000.0 total=1499040
+[dxgi] frame present=398594287465 accum=1 meta=32
+[wasapi] fps=48095.2 total=1547520
+[dxgi] frame present=398604499734 accum=1 meta=32
+[wasapi] fps=47952.0 total=1595520
+[dxgi] frame present=398614582540 accum=1 meta=32
+[webrtc] audio packets=1000 peak=380 frames=480 ch=2 rate=48000
+[wasapi] fps=48238.8 total=1644000
+[dxgi] frame present=398624624582 accum=1 meta=32
+[wasapi] fps=48000.0 total=1692000
+[dxgi] frame present=398634712400 accum=1 meta=32
+[wasapi] fps=47856.4 total=1740000
+[dxgi] frame present=398644795290 accum=1 meta=32
+[wasapi] fps=48143.0 total=1788480
+[dxgi] frame present=398654807080 accum=1 meta=32
+[webrtc] pushVideoFrame #300 1920x1080 lum=42
+[wasapi] fps=47952.0 total=1836480
+[webrtc] audio packets=1500 peak=0 frames=480 ch=2 rate=48000
+[dxgi] frame present=398667715189 accum=1 meta=32
+[wasapi] fps=48095.2 total=1884960
+[dxgi] frame present=398677846901 accum=1 meta=32
+[webrtc] ice state=5
+2026-12-10T20:05:31.595-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-2] c.m.r.i.session.InMemorySessionService   : Session f612c8cb-9f03-47c2-8903-67c4e7f77c45 closed
+2026-12-10T20:05:31.623-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : Control channel closed for session f612c8cb-9f03-47c2-8903-67c4e7f77c45
+[wasapi] fps=47856.4 total=1932960
+[dxgi] frame present=398688391250 accum=1 meta=96
+[wasapi] fps=48286.9 total=1981440
+[dxgi] frame present=398698403235 accum=1 meta=32
+[wasapi] fps=47952.0 total=2029440
+[dxgi] frame present=398708578265 accum=1 meta=32
+[wasapi] fps=47856.4 total=2077440
+[webrtc] audio packets=2000 peak=902 frames=480 ch=2 rate=48000
+[dxgi] frame present=398718624512 accum=1 meta=32
+[wasapi] fps=48047.6 total=2125920
+[dxgi] frame present=398728804838 accum=1 meta=32
+[wasapi] fps=48095.2 total=2174400
+[dxgi] frame present=398738895956 accum=1 meta=32
+[wasapi] fps=48000.0 total=2222400
+[dxgi] frame present=398749099048 accum=1 meta=32
+[wasapi] fps=48000.0 total=2270880
+[dxgi] frame present=398759110138 accum=1 meta=32
+[webrtc] pc state=3
+2026-12-10T20:05:39.194-03:00 DEBUG 39632 --- [boreal-remote] [a-engine-reader] c.m.remote.web.websocket.SignalingRelay  : Dropping engine signal, no client connected
+[webrtc] connected() state=3
+[wasapi] fps=48238.8 total=2319360
+[webrtc] audio packets=2500 peak=797 frames=480 ch=2 rate=48000
+[dxgi] frame present=398769292217 accum=1 meta=32
+[wasapi] fps=47952.5 total=2367840
+[dxgi] frame present=398779500408 accum=1 meta=32
+[wasapi] fps=47952.0 total=2415840
+[dxgi] frame present=398789688844 accum=1 meta=32
+[wasapi] fps=47904.2 total=2463840
+[dxgi] frame present=398799777147 accum=1 meta=32
+[wasapi] fps=48095.2 total=2512320
+[dxgi] frame present=398809785381 accum=1 meta=32
+[wasapi] fps=48000.0 total=2560320
+[webrtc] audio packets=3000 peak=640 frames=480 ch=2 rate=48000
+2026-12-10T20:05:45.047-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.i.session.InMemorySessionService   : Session 0a5d9720-907d-4569-8e49-e17a1b95f73d created for device 12bec6ab-5070-4d0c-859d-482b8bf2c594
+2026-12-10T20:05:45.071-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : Control channel connected for session 0a5d9720-907d-4569-8e49-e17a1b95f73d
+[webrtc] replacing stale peer connection
+[webrtc] ice state=6
+[webrtc] pc state=5
+[webrtc] adm StopRecording
+[webrtc] adm StopRecording
+[webrtc] remote ice #3 mid=0 idx=0
+[webrtc] answer sdp 3232 bytes
+[webrtc] remote ice #4 mid=0 idx=0
+[webrtc] ice state=1
+[webrtc] connected() state=0
+[webrtc] remote ice #5 mid=1 idx=1
+[dxgi] frame present=398819893029 accum=1 meta=32
+[webrtc] pc state=1
+[webrtc] connected() state=1
+[webrtc] pc state=2
+[webrtc] ice state=2
+[webrtc] adm StartRecording
+[webrtc] connected() state=2
+[wasapi] fps=47952.0 total=2608320
+[dxgi] frame present=398830019008 accum=1 meta=32
+[wasapi] fps=48190.9 total=2656800
+[dxgi] frame present=398840196027 accum=1 meta=32
+[wasapi] fps=48000.0 total=2705280
+[dxgi] frame present=398850199673 accum=1 meta=32
+[wasapi] fps=48000.0 total=2753760
+[dxgi] frame present=398860378037 accum=1 meta=32
+[wasapi] fps=48000.0 total=2801760
+[webrtc] audio packets=3500 peak=1151 frames=480 ch=2 rate=48000
+[dxgi] frame present=398870580366 accum=1 meta=32
+[wasapi] fps=47952.0 total=2849760
+[webrtc] pushVideoFrame #600 1920x1080 lum=41
+[webrtc] dumped frame-dump.bmp
+[dxgi] frame present=398880594387 accum=1 meta=32
+[wasapi] fps=47952.0 total=2897760
+[dxgi] frame present=398890809371 accum=1 meta=32
+[wasapi] fps=48286.9 total=2946240
+[dxgi] frame present=398900896508 accum=1 meta=32
+[wasapi] fps=47856.4 total=2994240
+[dxgi] frame present=398911004420 accum=1 meta=32
+[wasapi] fps=48000.0 total=3042240
+[webrtc] audio packets=4000 peak=1134 frames=480 ch=2 rate=48000
+[dxgi] frame present=398921093174 accum=1 meta=32
+[wasapi] fps=48047.6 total=3090720
+[dxgi] frame present=398931111606 accum=1 meta=32
+[wasapi] fps=47952.5 total=3139200
+[dxgi] frame present=398941208993 accum=1 meta=32
+[wasapi] fps=48143.0 total=3187680
+[dxgi] frame present=398951297987 accum=1 meta=32
+2026-12-10T20:05:58.585-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=1 axes=[0.656855115587091,0.34718852521553367,-0.02424658579385064,-0.02638284885938802] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+2026-12-10T20:05:58.611-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.i.w.g.ViGEmX360GamepadAdapter      : Virtual Xbox 360 controller connected through ViGEmBus
+[wasapi] fps=47904.2 total=3235680
+[dxgi] frame present=398961357149 accum=1 meta=32
+[wasapi] fps=48190.9 total=3284160
+[webrtc] audio packets=4500 peak=1269 frames=480 ch=2 rate=48000
+[dxgi] frame present=398971538902 accum=1 meta=32
+2026-12-10T20:06:00.559-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=120 axes=[0.001083390554665442,0.01255817502098111,-0.02424658579385064,-0.02638284885938802] buttons=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=3332160
+[dxgi] frame present=398981719753 accum=1 meta=32
+[wasapi] fps=48095.2 total=3380640
+[dxgi] frame present=398991965291 accum=1 meta=32
+2026-12-10T20:06:02.559-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=240 axes=[0.010147249561303084,0.053086137178606885,-0.02424658579385064,-0.02638284885938802] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=3429120
+[dxgi] frame present=399002021749 accum=1 meta=32
+[wasapi] fps=47856.4 total=3477120
+[dxgi] frame present=399012150928 accum=1 meta=32
+2026-12-10T20:06:04.601-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=360 axes=[0.8406042572671091,0.05735866330968187,-0.02424658579385064,-0.02638284885938802] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48095.2 total=3525600
+[webrtc] audio packets=5000 peak=1605 frames=480 ch=2 rate=48000
+[dxgi] frame present=399022201202 accum=1 meta=32
+[webrtc] pushVideoFrame #900 1920x1080 lum=44
+[wasapi] fps=47952.5 total=3574080
+[dxgi] frame present=399032202933 accum=1 meta=32
+2026-12-10T20:06:06.562-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=480 axes=[0.08604562447547104,-1,-0.02424658579385064,-0.02638284885938802] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48238.8 total=3622560
+[dxgi] frame present=399042326822 accum=1 meta=32
+[wasapi] fps=48000.0 total=3670560
+[dxgi] frame present=399052446933 accum=1 meta=32
+2026-12-10T20:06:08.563-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=600 axes=[-0.8886701762417029,-0.057541771572442224,-0.02424658579385064,-0.02638284885938802] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=3718560
+[dxgi] frame present=399062634539 accum=1 meta=32
+[wasapi] fps=47952.0 total=3766560
+[webrtc] audio packets=5500 peak=2087 frames=480 ch=2 rate=48000
+[dxgi] frame present=399072813428 accum=1 meta=32
+2026-12-10T20:06:10.566-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=720 axes=[-0.010177767605096477,-0.014816510261692173,-0.02424658579385064,-0.02638284885938802] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47952.0 total=3814560
+[dxgi] frame present=399082994874 accum=1 meta=32
+[wasapi] fps=48143.0 total=3863040
+[dxgi] frame present=399093117132 accum=1 meta=32
+2026-12-10T20:06:12.575-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-2] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=840 axes=[-0.027328908216983305,0.026108186465247596,-0.02424658579385064,-0.02638284885938802] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47904.2 total=3911040
+[dxgi] frame present=399103237843 accum=1 meta=32
+[wasapi] fps=48095.2 total=3959520
+[dxgi] frame present=399113295392 accum=1 meta=32
+2026-12-10T20:06:14.571-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=960 axes=[0.014908064393072351,-0.01155107957579915,-0.02424658579385064,-0.02638284885938802] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48047.6 total=4008000
+[webrtc] audio packets=6000 peak=1572 frames=480 ch=2 rate=48000
+[dxgi] frame present=399123542890 accum=1 meta=32
+[wasapi] fps=48000.0 total=4056000
+2026-12-10T20:06:16.571-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=1080 axes=[0.38899824521248183,-0.7362630655374991,-0.02424658579385064,-0.02638284885938802] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=399133722242 accum=1 meta=32
+[wasapi] fps=48000.0 total=4104480
+[dxgi] frame present=399143903602 accum=1 meta=32
+[wasapi] fps=48047.6 total=4152960
+2026-12-10T20:06:18.573-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=1200 axes=[-3.814755474174092E-4,-0.01915007248035394,-0.02424658579385064,-0.02638284885938802] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=399153968869 accum=1 meta=32
+[wasapi] fps=48000.0 total=4200960
+[dxgi] frame present=399164146249 accum=1 meta=32
+[wasapi] fps=48095.2 total=4249440
+[webrtc] audio packets=6500 peak=4131 frames=480 ch=2 rate=48000
+[webrtc] pushVideoFrame #1200 1920x1080 lum=44
+[webrtc] dumped frame-dump.bmp
+2026-12-10T20:06:20.576-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=1320 axes=[0.018417639429312516,0.025345235370412778,-0.02424658579385064,-0.02638284885938802] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=399174205439 accum=1 meta=32
+[wasapi] fps=48000.0 total=4297440
+[dxgi] frame present=399184269340 accum=1 meta=32
+[wasapi] fps=48047.6 total=4345920
+2026-12-10T20:06:22.577-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=1440 axes=[-0.004867627985046141,0.017135881589990132,-0.02424658579385064,-0.02638284885938802] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=399194327759 accum=1 meta=32
+[wasapi] fps=48000.0 total=4393920
+[dxgi] frame present=399204451030 accum=1 meta=32
+[wasapi] fps=48047.6 total=4442400
+2026-12-10T20:06:24.579-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=1560 axes=[-0.04057373922331575,1,-0.02424658579385064,-0.02638284885938802] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=399214633101 accum=1 meta=32
+[wasapi] fps=47904.2 total=4490400
+[webrtc] audio packets=7000 peak=1740 frames=480 ch=2 rate=48000
+[dxgi] frame present=399224815187 accum=1 meta=32
+[wasapi] fps=48047.6 total=4538880
+2026-12-10T20:06:26.582-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=1680 axes=[-0.017807278553444772,0.023575188830396,-0.02424658579385064,-0.02638284885938802] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=399235054955 accum=1 meta=32
+[wasapi] fps=48000.0 total=4586880
+[dxgi] frame present=399245114827 accum=1 meta=32
+[wasapi] fps=48095.2 total=4635360
+2026-12-10T20:06:28.583-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=1800 axes=[0.01734950789654377,-0.05796902418554972,-0.02424658579385064,-0.02638284885938802] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=399255236400 accum=1 meta=32
+[wasapi] fps=48047.6 total=4683840
+[dxgi] frame present=399265297696 accum=1 meta=32
+[webrtc] audio packets=7500 peak=1187 frames=480 ch=2 rate=48000
+[wasapi] fps=48047.6 total=4732320
+2026-12-10T20:06:30.584-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=1920 axes=[-0.014297703517204496,0.013748378728923427,-0.02424658579385064,-0.02638284885938802] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=399275478629 accum=1 meta=32
+[wasapi] fps=47952.5 total=4780800
+[dxgi] frame present=399285482485 accum=1 meta=32
+[wasapi] fps=48000.0 total=4829280
+2026-12-10T20:06:32.587-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=2040 axes=[0.044510566872663526,0.026108186465247596,-0.02424658579385064,-0.02638284885938802] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=399295548469 accum=1 meta=64
+[wasapi] fps=48047.6 total=4877760
+[dxgi] frame present=399305728075 accum=1 meta=32
+[wasapi] fps=47952.5 total=4926240
+[webrtc] pushVideoFrame #1500 1920x1080 lum=44
+2026-12-10T20:06:34.588-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=2160 axes=[0.026657511253528554,0.05357442587930117,-0.02424658579385064,-0.02638284885938802] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=399315728764 accum=1 meta=32
+[webrtc] audio packets=8000 peak=788 frames=480 ch=2 rate=48000
+[wasapi] fps=48047.6 total=4974720
+[dxgi] frame present=399325905656 accum=1 meta=32
+[wasapi] fps=47952.0 total=5022720
+2026-12-10T20:06:36.592-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=2280 axes=[-0.005722133211261138,0.021652552071412257,-0.02424658579385064,-0.02638284885938802] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=399336145927 accum=1 meta=32
+[wasapi] fps=48286.9 total=5071200
+[dxgi] frame present=399346204727 accum=1 meta=32
+[wasapi] fps=47904.2 total=5119200
+2026-12-10T20:06:38.594-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-7] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=2400 axes=[-0.005722133211261138,0.021652552071412257,-0.02424658579385064,-0.02638284885938802] buttons=[0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0]
+[dxgi] frame present=399356331087 accum=1 meta=32
+[wasapi] fps=48095.2 total=5167680
+[dxgi] frame present=399366452480 accum=1 meta=32
+[webrtc] audio packets=8500 peak=532 frames=480 ch=2 rate=48000
+[wasapi] fps=48000.0 total=5215680
+2026-12-10T20:06:40.646-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=2520 axes=[-0.005722133211261138,0.021652552071412257,-0.02424658579385064,-0.02638284885938802] buttons=[0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0]
+[dxgi] frame present=399376598764 accum=1 meta=32
+[wasapi] fps=47952.0 total=5263680
+[dxgi] frame present=399386779371 accum=1 meta=32
+[wasapi] fps=48143.0 total=5312160
+2026-12-10T20:06:42.731-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=2640 axes=[-0.005722133211261138,0.021652552071412257,-0.02424658579385064,-0.02638284885938802] buttons=[0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0]
+[dxgi] frame present=399396790404 accum=1 meta=32
+[wasapi] fps=48047.6 total=5360640
+[dxgi] frame present=399406800521 accum=1 meta=32
+[wasapi] fps=48000.0 total=5408640
+2026-12-10T20:06:44.768-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=2760 axes=[-0.005722133211261138,0.021652552071412257,-0.02424658579385064,-0.02638284885938802] buttons=[0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0]
+[dxgi] frame present=399417004551 accum=1 meta=32
+[webrtc] audio packets=9000 peak=398 frames=480 ch=2 rate=48000
+[wasapi] fps=48000.0 total=5457120
+[dxgi] frame present=399427209231 accum=1 meta=32
+[wasapi] fps=47808.8 total=5505120
+2026-12-10T20:06:46.768-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-2] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=2880 axes=[-0.005722133211261138,0.021652552071412257,-0.02424658579385064,-0.02638284885938802] buttons=[0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0]
+[dxgi] frame present=399437295710 accum=1 meta=32
+[wasapi] fps=48238.8 total=5553600
+[dxgi] frame present=399447421985 accum=1 meta=32
+[wasapi] fps=48000.0 total=5601600
+[webrtc] pushVideoFrame #1800 1920x1080 lum=44
+[webrtc] dumped frame-dump.bmp
+2026-12-10T20:06:48.773-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=3000 axes=[0.02873273823147926,0.029526207370107582,0.015976195925841097,0.021744106202792435] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=399457542740 accum=1 meta=32
+[wasapi] fps=48000.0 total=5649600
+[webrtc] audio packets=9500 peak=974 frames=480 ch=2 rate=48000
+[dxgi] frame present=399467684408 accum=1 meta=32
+[wasapi] fps=47904.2 total=5697600
+2026-12-10T20:06:50.774-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=3120 axes=[-0.0018158236057068677,-0.006546120393682742,0.015976195925841097,0.021744106202792435] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=399477725223 accum=1 meta=32
+[wasapi] fps=48095.2 total=5746080
+[dxgi] frame present=399487780612 accum=1 meta=32
+[wasapi] fps=48143.0 total=5794560
+2026-12-10T20:06:52.774-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=3240 axes=[-0.023056382085908322,-0.014084077210650747,0.015976195925841097,0.021744106202792435] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=399497907476 accum=1 meta=32
+[wasapi] fps=48000.0 total=5842560
+[dxgi] frame present=399508081918 accum=1 meta=32
+[wasapi] fps=48047.6 total=5891040
+2026-12-10T20:06:54.776-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=3360 axes=[0.009719996948195586,0.01878385595483334,0.015976195925841097,0.021744106202792435] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[webrtc] audio packets=10000 peak=1172 frames=480 ch=2 rate=48000
+[dxgi] frame present=399518097075 accum=1 meta=32
+[wasapi] fps=47904.2 total=5939040
+[dxgi] frame present=399528305235 accum=1 meta=32
+[wasapi] fps=48047.6 total=5987520
+2026-12-10T20:06:56.778-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=3480 axes=[0.009719996948195586,0.01878385595483334,0.015976195925841097,0.021744106202792435] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=399538330818 accum=1 meta=32
+[wasapi] fps=48000.0 total=6035520
+[dxgi] frame present=399548495659 accum=1 meta=32
+[wasapi] fps=48047.6 total=6084000
+2026-12-10T20:06:58.781-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=3600 axes=[0.009719996948195586,0.01878385595483334,0.015976195925841097,0.021744106202792435] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=399558568204 accum=1 meta=32
+[wasapi] fps=48000.0 total=6132000
+[webrtc] audio packets=10500 peak=0 frames=480 ch=2 rate=48000
+[dxgi] frame present=399568700415 accum=1 meta=32
+[wasapi] fps=48000.0 total=6180480
+2026-12-10T20:07:00.782-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=3720 axes=[0.009719996948195586,0.01878385595483334,0.015976195925841097,0.021744106202792435] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=399578803933 accum=1 meta=32
+[wasapi] fps=48000.0 total=6228960
+[dxgi] frame present=399588979149 accum=1 meta=32
+[wasapi] fps=47904.2 total=6276960
+[webrtc] pushVideoFrame #2100 1920x1080 lum=15
+2026-12-10T20:07:02.785-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=3840 axes=[0.009719996948195586,0.01878385595483334,0.015976195925841097,0.021744106202792435] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=399599198713 accum=1 meta=32
+[wasapi] fps=48190.9 total=6325440
+[dxgi] frame present=399609206431 accum=1 meta=32
+[wasapi] fps=48000.0 total=6373920
+2026-12-10T20:07:04.787-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=3960 axes=[0.009719996948195586,0.01878385595483334,0.015976195925841097,0.021744106202792435] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[webrtc] audio packets=11000 peak=0 frames=480 ch=2 rate=48000
+[dxgi] frame present=399619405348 accum=1 meta=32
+[wasapi] fps=48047.6 total=6422400
+[dxgi] frame present=399629484854 accum=1 meta=32
+[wasapi] fps=47952.5 total=6470880
+2026-12-10T20:07:06.791-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=4080 axes=[0.009719996948195586,0.01878385595483334,0.015976195925841097,0.021744106202792435] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=399639593654 accum=1 meta=32
+[wasapi] fps=47952.5 total=6519360
+[dxgi] frame present=399649702968 accum=1 meta=32
+[wasapi] fps=48143.0 total=6567840
+2026-12-10T20:07:08.795-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=4200 axes=[0.009719996948195586,0.01878385595483334,0.015976195925841097,0.021744106202792435] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=399659727354 accum=1 meta=32
+[wasapi] fps=47952.0 total=6615840
+[webrtc] audio packets=11500 peak=0 frames=480 ch=2 rate=48000
+[dxgi] frame present=399669796199 accum=1 meta=32
+[wasapi] fps=48095.2 total=6664320
+2026-12-10T20:07:10.794-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-2] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=4320 axes=[0.009719996948195586,0.01878385595483334,0.015976195925841097,0.021744106202792435] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=399679884767 accum=1 meta=32
+[wasapi] fps=47952.0 total=6712320
+[dxgi] frame present=399689906457 accum=1 meta=32
+[wasapi] fps=48000.0 total=6760800
+2026-12-10T20:07:12.799-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=4440 axes=[0.009719996948195586,0.01878385595483334,0.015976195925841097,0.021744106202792435] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=399699993672 accum=1 meta=32
+[wasapi] fps=47952.0 total=6808800
+[wasapi] fps=48000.0 total=6856800
+[dxgi] frame present=399710154710 accum=1 meta=32
+2026-12-10T20:07:14.798-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=4560 axes=[0.009719996948195586,0.01878385595483334,0.015976195925841097,0.021744106202792435] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[webrtc] audio packets=12000 peak=0 frames=480 ch=2 rate=48000
+[wasapi] fps=48190.9 total=6905280
+[dxgi] frame present=399720290053 accum=1 meta=32
+[wasapi] fps=48000.0 total=6953760
+[dxgi] frame present=399730283705 accum=1 meta=32
+2026-12-10T20:07:16.801-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=4680 axes=[0.009719996948195586,0.01878385595483334,0.015976195925841097,0.021744106202792435] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[webrtc] pushVideoFrame #2400 1920x1080 lum=23
+[webrtc] dumped frame-dump.bmp
+[wasapi] fps=48047.6 total=7002240
+[dxgi] frame present=399740488626 accum=1 meta=32
+[wasapi] fps=48047.6 total=7050720
+[dxgi] frame present=399750495365 accum=1 meta=32
+2026-12-10T20:07:18.806-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=4800 axes=[0.009719996948195586,0.01878385595483334,0.015976195925841097,0.021744106202792435] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=7098720
+[dxgi] frame present=399760478053 accum=1 meta=32
+[webrtc] audio packets=12500 peak=0 frames=480 ch=2 rate=48000
+[wasapi] fps=48000.0 total=7147200
+[dxgi] frame present=399770684401 accum=1 meta=32
+2026-12-10T20:07:20.824-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=4920 axes=[0.009719996948195586,0.01878385595483334,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=7195680
+[dxgi] frame present=399780705422 accum=1 meta=32
+[wasapi] fps=48000.0 total=7244160
+[dxgi] frame present=399790900400 accum=1 meta=32
+2026-12-10T20:07:22.821-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=5040 axes=[0.009719996948195586,0.01878385595483334,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47952.0 total=7292160
+[dxgi] frame present=399801080919 accum=1 meta=32
+[wasapi] fps=48000.0 total=7340160
+[dxgi] frame present=399811102022 accum=1 meta=32
+2026-12-10T20:07:24.824-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=5160 axes=[0.009719996948195586,0.01878385595483334,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[webrtc] audio packets=13000 peak=0 frames=480 ch=2 rate=48000
+[wasapi] fps=48143.0 total=7388640
+[dxgi] frame present=399821297925 accum=1 meta=32
+[wasapi] fps=47952.0 total=7436640
+[dxgi] frame present=399831427311 accum=1 meta=32
+2026-12-10T20:07:26.825-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=5280 axes=[0.009719996948195586,0.01878385595483334,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47952.5 total=7485120
+[dxgi] frame present=399841581838 accum=1 meta=32
+[wasapi] fps=48095.2 total=7533600
+[dxgi] frame present=399851789025 accum=1 meta=32
+2026-12-10T20:07:28.828-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=5400 axes=[0.01033035782406344,0.02046234836346994,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=7582080
+[dxgi] frame present=399861791731 accum=1 meta=32
+[webrtc] audio packets=13500 peak=0 frames=480 ch=2 rate=48000
+[wasapi] fps=48047.6 total=7630560
+[dxgi] frame present=399871994138 accum=1 meta=32
+2026-12-10T20:07:30.835-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-7] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=5520 axes=[0.01033035782406344,0.02046234836346994,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[webrtc] pushVideoFrame #2700 1920x1080 lum=23
+[wasapi] fps=48047.6 total=7679040
+[dxgi] frame present=399882094072 accum=1 meta=32
+[wasapi] fps=48000.0 total=7727040
+[dxgi] frame present=399892195971 accum=1 meta=32
+2026-12-10T20:07:32.832-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=5640 axes=[0.01033035782406344,0.02046234836346994,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=7775520
+[dxgi] frame present=399902290115 accum=1 meta=32
+[wasapi] fps=48238.8 total=7824000
+[dxgi] frame present=399912492054 accum=1 meta=32
+2026-12-10T20:07:34.836-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-2] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=5760 axes=[0.01033035782406344,0.02046234836346994,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[webrtc] audio packets=14000 peak=1221 frames=480 ch=2 rate=48000
+[wasapi] fps=48000.0 total=7872000
+[dxgi] frame present=399922519717 accum=1 meta=32
+[wasapi] fps=47952.0 total=7920000
+[dxgi] frame present=399932688462 accum=1 meta=32
+2026-12-10T20:07:36.836-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=5880 axes=[0.01033035782406344,0.02046234836346994,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47856.4 total=7968000
+[dxgi] frame present=399942692301 accum=1 meta=32
+[wasapi] fps=48190.9 total=8016480
+[dxgi] frame present=399952699762 accum=2 meta=32
+2026-12-10T20:07:38.838-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=6000 axes=[0.01033035782406344,0.02046234836346994,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47952.5 total=8064960
+[dxgi] frame present=0 accum=0 meta=0
+[webrtc] audio packets=14500 peak=9 frames=480 ch=2 rate=48000
+[wasapi] fps=48095.2 total=8113440
+[dxgi] frame present=0 accum=0 meta=0
+2026-12-10T20:07:40.845-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=6120 axes=[0.01033035782406344,0.02046234836346994,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=8161440
+[dxgi] frame present=399982818385 accum=1 meta=32
+[wasapi] fps=47952.0 total=8209440
+[dxgi] frame present=399992897384 accum=1 meta=80
+2026-12-10T20:07:42.843-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-2] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=6240 axes=[0.01033035782406344,0.02046234836346994,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48143.0 total=8257920
+[dxgi] frame present=400003102338 accum=1 meta=32
+[wasapi] fps=48000.0 total=8305920
+[dxgi] frame present=400013308174 accum=1 meta=32
+2026-12-10T20:07:44.857-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=6360 axes=[0.01033035782406344,0.02046234836346994,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[webrtc] audio packets=15000 peak=4567 frames=480 ch=2 rate=48000
+[webrtc] pushVideoFrame #3000 1920x1080 lum=41
+[webrtc] dumped frame-dump.bmp
+[wasapi] fps=47904.2 total=8353920
+[dxgi] frame present=400023315277 accum=1 meta=32
+[wasapi] fps=47904.2 total=8401920
+[dxgi] frame present=400033498456 accum=1 meta=32
+2026-12-10T20:07:46.852-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=6480 axes=[0.01033035782406344,0.02046234836346994,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48143.0 total=8450400
+[dxgi] frame present=400043500417 accum=1 meta=32
+[wasapi] fps=48095.2 total=8498880
+[dxgi] frame present=400053730295 accum=1 meta=32
+2026-12-10T20:07:48.852-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=6600 axes=[0.01033035782406344,0.02046234836346994,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47952.0 total=8546880
+[dxgi] frame present=400063796321 accum=1 meta=32
+[webrtc] audio packets=15500 peak=2245 frames=480 ch=2 rate=48000
+[wasapi] fps=48095.2 total=8595360
+[dxgi] frame present=400073875151 accum=1 meta=32
+2026-12-10T20:07:50.851-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=6720 axes=[0.01033035782406344,0.02046234836346994,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=8643360
+[dxgi] frame present=400083892577 accum=1 meta=32
+[wasapi] fps=48000.0 total=8691360
+[dxgi] frame present=400094035368 accum=1 meta=32
+2026-12-10T20:07:52.854-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=6840 axes=[0.01033035782406344,0.02046234836346994,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47905.1 total=8739840
+[dxgi] frame present=400104107092 accum=1 meta=32
+[wasapi] fps=48238.8 total=8788320
+[dxgi] frame present=400114188261 accum=1 meta=32
+2026-12-10T20:07:54.857-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=6960 axes=[0.01033035782406344,0.02046234836346994,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[webrtc] audio packets=16000 peak=3639 frames=480 ch=2 rate=48000
+[wasapi] fps=48000.0 total=8836320
+[dxgi] frame present=400124219174 accum=1 meta=32
+[wasapi] fps=47904.2 total=8884320
+[dxgi] frame present=400134300665 accum=1 meta=32
+2026-12-10T20:07:56.858-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=7080 axes=[0.01033035782406344,0.02046234836346994,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47904.2 total=8932320
+[dxgi] frame present=400144387881 accum=1 meta=32
+[wasapi] fps=48238.8 total=8980800
+[dxgi] frame present=400154411282 accum=1 meta=32
+2026-12-10T20:07:58.859-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=7200 axes=[0.01033035782406344,0.02046234836346994,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[webrtc] pushVideoFrame #3300 1920x1080 lum=25
+[wasapi] fps=47952.0 total=9028800
+[dxgi] frame present=400164594970 accum=1 meta=32
+[webrtc] audio packets=16500 peak=4950 frames=480 ch=2 rate=48000
+[wasapi] fps=48000.0 total=9076800
+[dxgi] frame present=400174643082 accum=1 meta=32
+2026-12-10T20:08:00.864-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=7320 axes=[0.01033035782406344,0.02046234836346994,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=9124800
+[dxgi] frame present=400184797610 accum=1 meta=32
+[wasapi] fps=48095.2 total=9173280
+[dxgi] frame present=400194808346 accum=1 meta=32
+2026-12-10T20:08:02.862-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=7440 axes=[0.01033035782406344,0.02046234836346994,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47952.5 total=9221760
+[dxgi] frame present=400204824323 accum=2 meta=32
+[wasapi] fps=48047.6 total=9270240
+[dxgi] frame present=400215015542 accum=1 meta=32
+2026-12-10T20:08:04.868-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=7560 axes=[0.01033035782406344,0.02046234836346994,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[webrtc] audio packets=17000 peak=6559 frames=480 ch=2 rate=48000
+[wasapi] fps=47952.5 total=9318720
+[dxgi] frame present=400225068066 accum=1 meta=32
+[wasapi] fps=47904.2 total=9366720
+[dxgi] frame present=400235179557 accum=1 meta=32
+2026-12-10T20:08:06.868-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=7680 axes=[0.01033035782406344,0.02046234836346994,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48238.8 total=9415200
+[dxgi] frame present=400245188676 accum=1 meta=32
+[wasapi] fps=48000.0 total=9463680
+[dxgi] frame present=400255199744 accum=1 meta=32
+2026-12-10T20:08:08.871-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=7800 axes=[0.01033035782406344,0.02046234836346994,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=9511680
+[dxgi] frame present=400265407879 accum=1 meta=32
+[webrtc] audio packets=17500 peak=2987 frames=480 ch=2 rate=48000
+[wasapi] fps=48000.0 total=9559680
+[dxgi] frame present=400275589412 accum=1 meta=32
+2026-12-10T20:08:10.871-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-7] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=7920 axes=[0.01033035782406344,0.02046234836346994,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48047.6 total=9608160
+[dxgi] frame present=400285735728 accum=1 meta=32
+[wasapi] fps=47904.2 total=9656160
+[dxgi] frame present=400295785563 accum=1 meta=32
+2026-12-10T20:08:12.873-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=8040 axes=[0.01033035782406344,0.02046234836346994,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[webrtc] pushVideoFrame #3600 1920x1080 lum=93
+[webrtc] dumped frame-dump.bmp
+[wasapi] fps=48143.0 total=9704640
+[dxgi] frame present=400305802761 accum=1 meta=32
+[wasapi] fps=47904.2 total=9752640
+[dxgi] frame present=400315915850 accum=1 meta=32
+2026-12-10T20:08:14.874-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=8160 axes=[0.01033035782406344,0.02046234836346994,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[webrtc] audio packets=18000 peak=2855 frames=480 ch=2 rate=48000
+[wasapi] fps=48143.0 total=9801120
+[dxgi] frame present=400326106065 accum=1 meta=32
+[wasapi] fps=48047.6 total=9849600
+[dxgi] frame present=400336159532 accum=1 meta=32
+2026-12-10T20:08:16.884-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=8280 axes=[-4.119935912108019E-4,0.04603646906233305,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=9898080
+[dxgi] frame present=400346273939 accum=1 meta=32
+[wasapi] fps=48047.6 total=9946560
+[dxgi] frame present=400356281332 accum=1 meta=32
+2026-12-10T20:08:18.879-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=8400 axes=[9.002822919050857E-4,0.08842603189135578,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=9994560
+[dxgi] frame present=400366290150 accum=1 meta=32
+[webrtc] audio packets=18500 peak=3183 frames=480 ch=2 rate=48000
+[wasapi] fps=48000.0 total=10042560
+[dxgi] frame present=400376311113 accum=1 meta=32
+2026-12-10T20:08:20.886-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=8520 axes=[-0.03251697566186007,0.031143663691157397,-0.027328908216983305,0.002151522087434188] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48047.6 total=10091040
+[dxgi] frame present=400386398569 accum=1 meta=32
+[wasapi] fps=47952.5 total=10139520
+2026-12-10T20:08:22.883-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=8640 axes=[-0.03251697566186007,0.031143663691157397,-0.027328908216983305,0.0033417257953765045] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=400396522093 accum=1 meta=32
+[wasapi] fps=47952.5 total=10188000
+[dxgi] frame present=400406694854 accum=1 meta=32
+[wasapi] fps=48143.0 total=10236480
+2026-12-10T20:08:24.886-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=8760 axes=[-0.03251697566186007,0.031143663691157397,-0.027328908216983305,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=400416707776 accum=1 meta=32
+[webrtc] audio packets=19000 peak=4561 frames=480 ch=2 rate=48000
+[wasapi] fps=47952.0 total=10284480
+[dxgi] frame present=400426883156 accum=1 meta=32
+[wasapi] fps=48000.0 total=10332960
+2026-12-10T20:08:26.886-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=8880 axes=[-0.03251697566186007,0.031143663691157397,-0.027328908216983305,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=400436893118 accum=1 meta=32
+[webrtc] pushVideoFrame #3900 1920x1080 lum=32
+[wasapi] fps=48238.8 total=10381440
+[dxgi] frame present=400447089242 accum=1 meta=32
+[wasapi] fps=48000.0 total=10429920
+2026-12-10T20:08:28.887-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-2] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=9000 axes=[-0.03251697566186007,0.031143663691157397,-0.027328908216983305,-0.024734874494544812] buttons=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=400457313198 accum=1 meta=32
+[wasapi] fps=48000.0 total=10477920
+[webrtc] audio packets=19500 peak=3192 frames=480 ch=2 rate=48000
+[dxgi] frame present=400467383922 accum=1 meta=32
+[wasapi] fps=48047.6 total=10526400
+2026-12-10T20:08:30.890-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-7] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=9120 axes=[-0.03251697566186007,0.031143663691157397,-0.024399176012817603,-0.024734874494544812] buttons=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=400477584830 accum=1 meta=32
+[wasapi] fps=47808.8 total=10574400
+[dxgi] frame present=400487619510 accum=1 meta=32
+[wasapi] fps=48238.8 total=10622880
+2026-12-10T20:08:32.891-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=9240 axes=[-0.03251697566186007,0.031143663691157397,-0.024399176012817603,-0.024734874494544812] buttons=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=400497734106 accum=1 meta=32
+[wasapi] fps=48000.0 total=10671360
+[dxgi] frame present=400507799639 accum=1 meta=32
+[wasapi] fps=47952.5 total=10719840
+2026-12-10T20:08:34.893-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=9360 axes=[-0.03251697566186007,0.031143663691157397,-0.024399176012817603,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[webrtc] audio packets=20000 peak=2498 frames=480 ch=2 rate=48000
+[dxgi] frame present=400518021578 accum=1 meta=32
+[wasapi] fps=47904.2 total=10767840
+[dxgi] frame present=400528040040 accum=1 meta=32
+[wasapi] fps=47952.0 total=10815840
+2026-12-10T20:08:36.897-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=9480 axes=[-0.03251697566186007,0.031143663691157397,-0.024399176012817603,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=400538192588 accum=1 meta=32
+[wasapi] fps=48095.2 total=10864320
+[dxgi] frame present=400548393610 accum=1 meta=32
+[wasapi] fps=48047.6 total=10912800
+2026-12-10T20:08:38.905-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=9600 axes=[-0.03251697566186007,0.031143663691157397,-0.024399176012817603,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=400558490941 accum=1 meta=32
+[wasapi] fps=48238.8 total=10961280
+[webrtc] audio packets=20500 peak=3148 frames=480 ch=2 rate=48000
+[dxgi] frame present=400568514011 accum=1 meta=32
+[wasapi] fps=47904.2 total=11009280
+2026-12-10T20:08:40.900-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=9720 axes=[-0.03251697566186007,0.031143663691157397,-0.024399176012817603,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=400578597890 accum=1 meta=32
+[webrtc] pushVideoFrame #4200 1920x1080 lum=32
+[webrtc] dumped frame-dump.bmp
+[wasapi] fps=48000.0 total=11057280
+[dxgi] frame present=400588603287 accum=1 meta=32
+[wasapi] fps=48000.0 total=11105760
+2026-12-10T20:08:42.903-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=9840 axes=[-0.03251697566186007,0.031143663691157397,-0.024399176012817603,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=400598609717 accum=1 meta=32
+[wasapi] fps=48143.0 total=11154240
+[dxgi] frame present=400608785642 accum=1 meta=32
+[wasapi] fps=47952.0 total=11202240
+2026-12-10T20:08:44.906-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=9960 axes=[-0.03251697566186007,0.031143663691157397,-0.024399176012817603,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[webrtc] audio packets=21000 peak=3222 frames=480 ch=2 rate=48000
+[dxgi] frame present=400618889405 accum=1 meta=32
+[wasapi] fps=48000.0 total=11250240
+[dxgi] frame present=400628890970 accum=1 meta=32
+[wasapi] fps=48095.2 total=11298720
+2026-12-10T20:08:46.905-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=10080 axes=[-0.03251697566186007,0.031143663691157397,-0.024399176012817603,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=400639010393 accum=1 meta=32
+[wasapi] fps=48000.0 total=11347200
+[dxgi] frame present=400649134768 accum=1 meta=32
+[wasapi] fps=47952.0 total=11395200
+2026-12-10T20:08:48.907-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=10200 axes=[-0.03251697566186007,0.031143663691157397,-0.024399176012817603,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=400659315987 accum=1 meta=32
+[wasapi] fps=48000.0 total=11443680
+[webrtc] audio packets=21500 peak=2613 frames=480 ch=2 rate=48000
+[dxgi] frame present=400669491111 accum=1 meta=32
+[wasapi] fps=48000.0 total=11491680
+2026-12-10T20:08:50.920-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=10320 axes=[-0.03251697566186007,0.031143663691157397,-0.024399176012817603,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=400679691804 accum=1 meta=32
+[wasapi] fps=48000.0 total=11539680
+[dxgi] frame present=400689739508 accum=1 meta=32
+[wasapi] fps=48190.9 total=11588160
+2026-12-10T20:08:52.912-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=10440 axes=[-0.03251697566186007,0.031143663691157397,-0.024399176012817603,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=400699896203 accum=1 meta=32
+[wasapi] fps=48000.0 total=11636160
+[dxgi] frame present=400709975639 accum=1 meta=32
+[wasapi] fps=48000.0 total=11684640
+2026-12-10T20:08:54.916-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=10560 axes=[-0.03251697566186007,0.031143663691157397,-0.024399176012817603,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[webrtc] audio packets=22000 peak=2418 frames=480 ch=2 rate=48000
+[dxgi] frame present=400720041406 accum=1 meta=32
+[webrtc] pushVideoFrame #4500 1920x1080 lum=32
+[wasapi] fps=48000.0 total=11732640
+[dxgi] frame present=400730194536 accum=1 meta=32
+[wasapi] fps=48000.0 total=11780640
+2026-12-10T20:08:56.916-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=10680 axes=[-0.03251697566186007,0.031143663691157397,-0.024399176012817603,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=400740396392 accum=1 meta=32
+[wasapi] fps=48047.6 total=11829120
+[dxgi] frame present=400750417506 accum=1 meta=32
+[wasapi] fps=47856.4 total=11877120
+2026-12-10T20:08:58.919-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=10800 axes=[-0.03251697566186007,0.031143663691157397,-0.024399176012817603,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=400760594707 accum=1 meta=32
+[wasapi] fps=48190.9 total=11925600
+[webrtc] audio packets=22500 peak=4467 frames=480 ch=2 rate=48000
+[dxgi] frame present=400770804122 accum=1 meta=32
+[wasapi] fps=48000.0 total=11973600
+2026-12-10T20:09:00.925-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=10920 axes=[-0.03251697566186007,0.031143663691157397,-0.024399176012817603,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=400780885476 accum=1 meta=32
+[wasapi] fps=48000.0 total=12022080
+[dxgi] frame present=400790904989 accum=1 meta=32
+[wasapi] fps=47952.0 total=12070080
+2026-12-10T20:09:02.987-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=11040 axes=[-0.03251697566186007,0.031143663691157397,-0.024399176012817603,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=400801009187 accum=1 meta=32
+[wasapi] fps=48286.9 total=12118560
+[dxgi] frame present=400811089090 accum=1 meta=32
+[wasapi] fps=47904.2 total=12166560
+2026-12-10T20:09:04.926-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=11160 axes=[-0.03251697566186007,0.031143663691157397,-0.024399176012817603,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[webrtc] audio packets=23000 peak=1429 frames=480 ch=2 rate=48000
+[dxgi] frame present=400821095405 accum=1 meta=32
+[wasapi] fps=48000.0 total=12214560
+[dxgi] frame present=400831199526 accum=1 meta=32
+[wasapi] fps=48047.6 total=12263040
+2026-12-10T20:09:06.926-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=11280 axes=[-0.03251697566186007,0.031143663691157397,-0.024399176012817603,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=400841318129 accum=1 meta=32
+[wasapi] fps=48095.2 total=12311520
+[dxgi] frame present=400851499269 accum=1 meta=32
+[wasapi] fps=48000.0 total=12359520
+2026-12-10T20:09:08.932-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=11400 axes=[0.009719996948195586,0.02815289539940491,-0.024399176012817603,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=400861690881 accum=1 meta=32
+[webrtc] pushVideoFrame #4800 1920x1080 lum=27
+[webrtc] dumped frame-dump.bmp
+[wasapi] fps=47856.4 total=12407520
+[webrtc] audio packets=23500 peak=2271 frames=480 ch=2 rate=48000
+[dxgi] frame present=400871906061 accum=1 meta=32
+[wasapi] fps=48286.9 total=12456000
+2026-12-10T20:09:10.932-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=11520 axes=[0.009719996948195586,0.02815289539940491,-0.024399176012817603,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=400882001885 accum=1 meta=32
+[wasapi] fps=48000.0 total=12504000
+[dxgi] frame present=400892120937 accum=1 meta=32
+[wasapi] fps=47808.8 total=12552000
+2026-12-10T20:09:12.935-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=11640 axes=[0.009719996948195586,0.006027313649195065,0.02171358815899893,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=400902207090 accum=1 meta=32
+[wasapi] fps=48190.9 total=12600480
+[dxgi] frame present=400912405578 accum=1 meta=32
+[wasapi] fps=47952.0 total=12648480
+2026-12-10T20:09:14.934-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=11760 axes=[0.005783169298847923,-0.02595559624628052,-0.006698710612649705,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[webrtc] audio packets=24000 peak=2142 frames=480 ch=2 rate=48000
+[dxgi] frame present=400922603393 accum=1 meta=32
+[wasapi] fps=48000.0 total=12696480
+[dxgi] frame present=400932790008 accum=1 meta=32
+[wasapi] fps=48000.0 total=12744480
+2026-12-10T20:09:16.937-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=11880 axes=[0.005783169298847923,-0.02595559624628052,-0.01533531700617985,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=400942896630 accum=1 meta=32
+[wasapi] fps=48000.0 total=12792480
+[dxgi] frame present=400953009129 accum=1 meta=32
+[wasapi] fps=48000.0 total=12840480
+2026-12-10T20:09:18.950-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=12000 axes=[0.005783169298847923,-0.02595559624628052,-0.016372930495155313,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=400963015991 accum=1 meta=32
+[wasapi] fps=48190.9 total=12888960
+[webrtc] audio packets=24500 peak=2286 frames=480 ch=2 rate=48000
+[dxgi] frame present=400973104244 accum=1 meta=32
+[wasapi] fps=47952.5 total=12937440
+2026-12-10T20:09:20.940-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-7] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=12120 axes=[0.005783169298847923,-0.02595559624628052,-0.016372930495155313,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=400983197202 accum=1 meta=32
+[wasapi] fps=48000.0 total=12985920
+[dxgi] frame present=400993226396 accum=1 meta=32
+[wasapi] fps=48000.0 total=13034400
+2026-12-10T20:09:22.942-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=12240 axes=[0.0026398107881284716,-0.02595559624628052,-0.016372930495155313,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=401003319950 accum=1 meta=32
+[wasapi] fps=47904.2 total=13082400
+[webrtc] pushVideoFrame #5100 1920x1080 lum=32
+[dxgi] frame present=401013491007 accum=1 meta=32
+[wasapi] fps=48000.0 total=13130400
+2026-12-10T20:09:24.945-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=12360 axes=[0.0026398107881284716,-0.02595559624628052,-0.016372930495155313,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[webrtc] audio packets=25000 peak=2564 frames=480 ch=2 rate=48000
+[dxgi] frame present=401023502507 accum=1 meta=32
+[wasapi] fps=48143.0 total=13178880
+[dxgi] frame present=401033696451 accum=1 meta=32
+2026-12-10T20:09:26.948-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=12480 axes=[0.0026398107881284716,-0.02595559624628052,-0.016372930495155313,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=13227360
+[dxgi] frame present=401043709164 accum=1 meta=32
+[wasapi] fps=48190.9 total=13275840
+[dxgi] frame present=401053925700 accum=1 meta=32
+2026-12-10T20:09:28.964-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=12600 axes=[-0.03978027008468754,0.04655527580682073,-0.016372930495155313,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47952.0 total=13323840
+[dxgi] frame present=401064078755 accum=1 meta=32
+[webrtc] audio packets=25500 peak=1583 frames=480 ch=2 rate=48000
+[wasapi] fps=48000.0 total=13371840
+[dxgi] frame present=401074090340 accum=1 meta=32
+2026-12-10T20:09:30.968-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=12720 axes=[-0.03675898374914166,0.04655527580682073,-0.016372930495155313,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48047.6 total=13420320
+[dxgi] frame present=401084278834 accum=1 meta=32
+[wasapi] fps=48000.0 total=13468320
+[dxgi] frame present=401094285301 accum=1 meta=32
+2026-12-10T20:09:32.969-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=12840 axes=[-0.03675898374914166,0.04655527580682073,-0.016372930495155313,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47952.0 total=13516320
+[dxgi] frame present=401104291082 accum=1 meta=32
+[wasapi] fps=47952.0 total=13564320
+[dxgi] frame present=401114531672 accum=1 meta=32
+[webrtc] audio packets=26000 peak=2001 frames=480 ch=2 rate=48000
+2026-12-10T20:09:34.971-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=12960 axes=[-0.03675898374914166,0.04655527580682073,-0.016372930495155313,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48047.6 total=13612800
+[dxgi] frame present=401124592152 accum=1 meta=32
+[wasapi] fps=48095.2 total=13661280
+[dxgi] frame present=401134605611 accum=1 meta=32
+2026-12-10T20:09:36.973-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=13080 axes=[-0.03675898374914166,0.04655527580682073,-0.016372930495155313,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47952.5 total=13709760
+[dxgi] frame present=401144717612 accum=1 meta=32
+[wasapi] fps=48143.0 total=13758240
+[webrtc] pushVideoFrame #5400 1920x1080 lum=22
+[webrtc] dumped frame-dump.bmp
+[dxgi] frame present=401154776540 accum=1 meta=32
+2026-12-10T20:09:38.981-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=13200 axes=[-0.03675898374914166,0.04655527580682073,-0.016372930495155313,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48095.2 total=13806720
+[dxgi] frame present=401164788405 accum=1 meta=32
+[webrtc] audio packets=26500 peak=72 frames=480 ch=2 rate=48000
+[wasapi] fps=47904.2 total=13854720
+[dxgi] frame present=401174893215 accum=1 meta=32
+2026-12-10T20:09:40.982-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=13320 axes=[-0.03675898374914166,0.04655527580682073,-0.016372930495155313,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=13903200
+[dxgi] frame present=401184915434 accum=1 meta=32
+[wasapi] fps=48143.0 total=13951680
+[dxgi] frame present=401195018401 accum=1 meta=32
+2026-12-10T20:09:42.982-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=13440 axes=[-0.03675898374914166,0.04655527580682073,-0.016372930495155313,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48047.6 total=14000160
+[dxgi] frame present=401205088118 accum=1 meta=32
+[wasapi] fps=47952.0 total=14048160
+[dxgi] frame present=401215095046 accum=1 meta=32
+[webrtc] audio packets=27000 peak=463 frames=480 ch=2 rate=48000
+2026-12-10T20:09:44.985-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=13560 axes=[-0.03675898374914166,0.04655527580682073,-0.016372930495155313,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47904.2 total=14096160
+[dxgi] frame present=401225201383 accum=1 meta=32
+[wasapi] fps=48238.8 total=14144640
+[dxgi] frame present=401235289053 accum=1 meta=32
+2026-12-10T20:09:46.985-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=13680 axes=[-0.03675898374914166,0.04655527580682073,-0.016372930495155313,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47904.2 total=14192640
+[dxgi] frame present=401245382059 accum=1 meta=32
+[wasapi] fps=47952.5 total=14241120
+[dxgi] frame present=401255593944 accum=1 meta=32
+2026-12-10T20:09:48.988-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=13800 axes=[-0.03675898374914166,0.04655527580682073,-0.016372930495155313,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47952.0 total=14289120
+[dxgi] frame present=401265779029 accum=1 meta=32
+[webrtc] audio packets=27500 peak=2685 frames=480 ch=2 rate=48000
+[wasapi] fps=48095.2 total=14337600
+[dxgi] frame present=401275802457 accum=1 meta=32
+2026-12-10T20:09:50.986-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=13920 axes=[-0.03675898374914166,0.04655527580682073,-0.016372930495155313,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47952.0 total=14385600
+[dxgi] frame present=401286049686 accum=1 meta=32
+[wasapi] fps=48286.9 total=14434080
+[webrtc] pushVideoFrame #5700 1920x1080 lum=33
+[dxgi] frame present=401296188452 accum=1 meta=32
+2026-12-10T20:09:52.993-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=14040 axes=[-0.03675898374914166,0.04655527580682073,-0.016372930495155313,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47952.0 total=14482080
+[dxgi] frame present=401306295784 accum=1 meta=32
+[wasapi] fps=48047.6 total=14530560
+[dxgi] frame present=401316500724 accum=1 meta=32
+[webrtc] audio packets=28000 peak=1256 frames=480 ch=2 rate=48000
+2026-12-10T20:09:54.992-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=14160 axes=[-0.03675898374914166,0.04655527580682073,-0.016372930495155313,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47952.5 total=14579040
+[dxgi] frame present=401326717039 accum=1 meta=32
+[wasapi] fps=47952.0 total=14627040
+[dxgi] frame present=401336895877 accum=1 meta=32
+2026-12-10T20:09:56.999-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=14280 axes=[-0.03675898374914166,0.04655527580682073,-0.016372930495155313,-0.024734874494544812] buttons=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48047.6 total=14675520
+[dxgi] frame present=401346994336 accum=1 meta=32
+[wasapi] fps=47952.5 total=14724000
+[dxgi] frame present=401357197400 accum=1 meta=32
+2026-12-10T20:09:58.997-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=14400 axes=[-0.03675898374914166,0.04655527580682073,-0.016372930495155313,-0.024734874494544812] buttons=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48190.9 total=14772480
+[dxgi] frame present=401367209717 accum=1 meta=32
+[webrtc] audio packets=28500 peak=4715 frames=480 ch=2 rate=48000
+[wasapi] fps=47952.0 total=14820480
+[dxgi] frame present=401377385664 accum=1 meta=32
+2026-12-10T20:10:00.998-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=14520 axes=[-0.46346227206836044,0.16423285267414356,-0.016372930495155313,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48095.2 total=14868960
+[dxgi] frame present=401387390809 accum=1 meta=32
+[wasapi] fps=47904.2 total=14916960
+[dxgi] frame present=401397565684 accum=1 meta=16
+2026-12-10T20:10:03.008-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-7] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=14640 axes=[0.007583733882658095,-0.009079118028534339,-0.016372930495155313,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48047.6 total=14965440
+[dxgi] frame present=401407604475 accum=1 meta=32
+[wasapi] fps=48000.0 total=15013920
+[webrtc] audio packets=29000 peak=761 frames=480 ch=2 rate=48000
+2026-12-10T20:10:05.001-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-2] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=14760 axes=[-0.029861905851834902,0.0164339665827421,-0.016372930495155313,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=401417793241 accum=1 meta=32
+[wasapi] fps=48000.0 total=15062400
+[dxgi] frame present=401427810240 accum=1 meta=32
+[wasapi] fps=48047.6 total=15110880
+[webrtc] pushVideoFrame #6000 1920x1080 lum=37
+[webrtc] dumped frame-dump.bmp
+2026-12-10T20:10:07.005-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=14880 axes=[-0.029861905851834902,0.017868314641031557,0.04063477531090265,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=401437865231 accum=1 meta=32
+[wasapi] fps=48000.0 total=15158880
+[dxgi] frame present=401447987633 accum=1 meta=32
+[wasapi] fps=48047.6 total=15207360
+2026-12-10T20:10:09.022-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=15000 axes=[-0.029861905851834902,0.048172732127870654,-0.014724956130311995,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=401457991838 accum=1 meta=32
+[wasapi] fps=48047.6 total=15255840
+[webrtc] audio packets=29500 peak=2127 frames=480 ch=2 rate=48000
+[dxgi] frame present=401468194619 accum=1 meta=32
+[wasapi] fps=48047.6 total=15304320
+2026-12-10T20:10:11.012-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=15120 axes=[-0.08937209124895096,0.14189364461738008,-0.014724956130311995,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=401478208407 accum=1 meta=32
+[wasapi] fps=47904.2 total=15352320
+[dxgi] frame present=401488498043 accum=1 meta=32
+[wasapi] fps=48286.9 total=15400800
+2026-12-10T20:10:13.016-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=15240 axes=[-0.023575188830396,0.04136720836194396,-0.014724956130311995,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=401498509105 accum=1 meta=32
+[wasapi] fps=47904.2 total=15448800
+[dxgi] frame present=401508685031 accum=1 meta=32
+[wasapi] fps=47952.0 total=15496800
+[webrtc] audio packets=30000 peak=708 frames=480 ch=2 rate=48000
+2026-12-10T20:10:15.011-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=15360 axes=[-0.023575188830396,0.04136720836194396,-0.014724956130311995,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=401518894387 accum=1 meta=32
+[wasapi] fps=47952.5 total=15545280
+[dxgi] frame present=401529090886 accum=1 meta=32
+[wasapi] fps=48095.2 total=15593760
+2026-12-10T20:10:17.014-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=15480 axes=[-0.023575188830396,0.04136720836194396,-0.014724956130311995,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=401539099958 accum=1 meta=32
+[wasapi] fps=48238.8 total=15642240
+[dxgi] frame present=401549296658 accum=1 meta=32
+[wasapi] fps=47856.4 total=15690240
+2026-12-10T20:10:19.015-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=15600 axes=[-0.023575188830396,0.007919432364385415,-0.014724956130311995,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=401559385717 accum=1 meta=32
+[wasapi] fps=47952.0 total=15738240
+[webrtc] audio packets=30500 peak=3767 frames=480 ch=2 rate=48000
+[dxgi] frame present=401569447299 accum=1 meta=32
+[wasapi] fps=48095.2 total=15786720
+[webrtc] pushVideoFrame #6300 1920x1080 lum=37
+2026-12-10T20:10:21.021-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=15720 axes=[-0.023575188830396,0.007919432364385415,-0.014724956130311995,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=401579474324 accum=1 meta=32
+[wasapi] fps=48000.0 total=15834720
+[dxgi] frame present=401589584770 accum=1 meta=32
+[wasapi] fps=48143.0 total=15883200
+2026-12-10T20:10:23.021-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=15840 axes=[-0.023575188830396,0.006607156481269527,-0.014724956130311995,-0.024734874494544812] buttons=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=401599631367 accum=1 meta=32
+[wasapi] fps=48000.0 total=15931680
+[dxgi] frame present=401609813718 accum=1 meta=32
+[wasapi] fps=47904.2 total=15979680
+[webrtc] audio packets=31000 peak=1379 frames=480 ch=2 rate=48000
+2026-12-10T20:10:25.023-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=15960 axes=[-0.027756160830090804,0.006607156481269527,-0.014724956130311995,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=401619811674 accum=1 meta=32
+[wasapi] fps=48000.0 total=16028160
+[dxgi] frame present=401629986927 accum=1 meta=32
+[wasapi] fps=48190.9 total=16076640
+2026-12-10T20:10:27.035-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=16080 axes=[-0.027756160830090804,0.006607156481269527,-0.014724956130311995,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=401640209388 accum=1 meta=32
+[wasapi] fps=47952.0 total=16124640
+[dxgi] frame present=401650401842 accum=1 meta=32
+[wasapi] fps=47952.0 total=16172640
+2026-12-10T20:10:29.040-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=16200 axes=[0.004898146028839534,0.003524834058136861,-0.014724956130311995,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=401660507672 accum=1 meta=32
+[wasapi] fps=48238.8 total=16221120
+[webrtc] audio packets=31500 peak=2872 frames=480 ch=2 rate=48000
+[dxgi] frame present=401670683679 accum=1 meta=32
+[wasapi] fps=47856.4 total=16269120
+2026-12-10T20:10:31.029-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=16320 axes=[-1,0.03471427481498435,-0.014724956130311995,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=401680721650 accum=1 meta=32
+[wasapi] fps=48047.6 total=16317600
+[dxgi] frame present=401690896310 accum=1 meta=32
+[wasapi] fps=48000.0 total=16366080
+2026-12-10T20:10:33.029-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=16440 axes=[0.018936446173800192,-0.03474479285877785,-0.014724956130311995,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=401700908682 accum=1 meta=32
+[wasapi] fps=48047.6 total=16414560
+[dxgi] frame present=401711085026 accum=1 meta=32
+[wasapi] fps=47904.2 total=16462560
+[webrtc] pushVideoFrame #6600 1920x1080 lum=23
+[webrtc] dumped frame-dump.bmp
+[webrtc] audio packets=32000 peak=1815 frames=480 ch=2 rate=48000
+2026-12-10T20:10:35.039-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=16560 axes=[1.5259021896696368E-5,0.01869230182345316,-0.014724956130311995,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=401721324280 accum=1 meta=32
+[wasapi] fps=48238.8 total=16511040
+[wasapi] fps=47952.0 total=16559040
+[dxgi] frame present=401731450018 accum=1 meta=32
+2026-12-10T20:10:37.038-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-2] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=16680 axes=[1.5259021896696368E-5,0.01869230182345316,-0.014724956130311995,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48095.2 total=16607520
+[dxgi] frame present=401741491637 accum=1 meta=32
+[wasapi] fps=47856.4 total=16655520
+[dxgi] frame present=401751510027 accum=1 meta=32
+2026-12-10T20:10:39.044-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=16800 axes=[1.5259021896696368E-5,0.01869230182345316,-0.014724956130311995,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47952.5 total=16704000
+[dxgi] frame present=401761632559 accum=1 meta=32
+[webrtc] audio packets=32500 peak=1363 frames=480 ch=2 rate=48000
+[wasapi] fps=48047.6 total=16752480
+[dxgi] frame present=401771698241 accum=1 meta=32
+2026-12-10T20:10:41.037-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-2] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=16920 axes=[0.03651483939879463,0.020828564888990653,-0.014724956130311995,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=16800480
+[dxgi] frame present=401781804072 accum=1 meta=32
+[wasapi] fps=48095.2 total=16848960
+[dxgi] frame present=401791817038 accum=1 meta=32
+2026-12-10T20:10:43.043-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=17040 axes=[0.029983978027008362,0.020828564888990653,-0.014724956130311995,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=16897440
+[dxgi] frame present=401801887327 accum=1 meta=32
+[dxgi] frame present=401811889858 accum=1 meta=32
+[wasapi] fps=48000.0 total=16945440
+[webrtc] audio packets=33000 peak=1900 frames=480 ch=2 rate=48000
+2026-12-10T20:10:45.044-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=17160 axes=[0.03086900129701675,0.020828564888990653,-0.014724956130311995,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47952.5 total=16993920
+[dxgi] frame present=401822004437 accum=1 meta=32
+[wasapi] fps=48143.0 total=17042400
+[dxgi] frame present=401832097765 accum=1 meta=32
+2026-12-10T20:10:47.043-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=17280 axes=[0.03086900129701675,0.020828564888990653,-0.014724956130311995,-0.024734874494544812] buttons=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48095.2 total=17090880
+[dxgi] frame present=401842196382 accum=1 meta=32
+[dxgi] frame present=401852238194 accum=1 meta=32
+[wasapi] fps=48047.6 total=17139360
+[webrtc] pushVideoFrame #6900 1920x1080 lum=26
+2026-12-10T20:10:49.046-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=17400 axes=[0.03086900129701675,0.020828564888990653,-0.014724956130311995,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=401862278787 accum=1 meta=32
+[wasapi] fps=47904.2 total=17187360
+[webrtc] audio packets=33500 peak=2421 frames=480 ch=2 rate=48000
+[dxgi] frame present=401872286936 accum=1 meta=32
+[wasapi] fps=48143.0 total=17235840
+2026-12-10T20:10:51.074-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=17520 axes=[-0.010605020218203975,0.008712901503013626,-0.014724956130311995,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0.35777126099706746,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=401882293985 accum=1 meta=32
+[wasapi] fps=47856.4 total=17283840
+[dxgi] frame present=401892395852 accum=1 meta=32
+[wasapi] fps=48095.2 total=17332320
+2026-12-10T20:10:53.065-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=17640 axes=[0.17515831235217827,1,-0.014724956130311995,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=401902546426 accum=1 meta=32
+[wasapi] fps=48143.0 total=17380800
+[dxgi] frame present=401912591880 accum=1 meta=32
+[wasapi] fps=48000.0 total=17429280
+[webrtc] audio packets=34000 peak=1173 frames=480 ch=2 rate=48000
+2026-12-10T20:10:55.068-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=17760 axes=[-0.24797436484321356,-1,-0.014724956130311995,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=401922606248 accum=1 meta=32
+[wasapi] fps=47952.0 total=17477280
+[dxgi] frame present=401932710070 accum=1 meta=32
+[wasapi] fps=48047.6 total=17525760
+2026-12-10T20:10:57.055-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-7] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=17880 axes=[-0.02638284885938813,-0.022201876859693215,-0.014724956130311995,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47904.2 total=17573760
+[dxgi] frame present=401942807407 accum=1 meta=32
+[dxgi] frame present=401952818907 accum=1 meta=32
+[wasapi] fps=48238.8 total=17622240
+2026-12-10T20:10:59.060-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=18000 axes=[0.01936369878690769,-0.01655603875791556,-0.014724956130311995,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47808.8 total=17670240
+[dxgi] frame present=401962910488 accum=1 meta=32
+[webrtc] audio packets=34500 peak=1785 frames=480 ch=2 rate=48000
+[dxgi] frame present=401972995919 accum=1 meta=32
+[wasapi] fps=48000.0 total=17718720
+2026-12-10T20:11:01.060-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=18120 axes=[0.0201571679255359,-0.011367971313038794,-0.014724956130311995,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=401983031685 accum=1 meta=32
+[wasapi] fps=48095.2 total=17767200
+[dxgi] frame present=401993103806 accum=1 meta=32
+[wasapi] fps=48000.0 total=17815680
+[webrtc] pushVideoFrame #7200 1920x1080 lum=26
+[webrtc] dumped frame-dump.bmp
+2026-12-10T20:11:03.063-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-7] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=18240 axes=[0.02314793621728839,0.014206149385824318,-0.014724956130311995,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=17863680
+[dxgi] frame present=402003217268 accum=1 meta=32
+[wasapi] fps=48190.9 total=17912160
+[dxgi] frame present=402013397359 accum=1 meta=32
+[webrtc] audio packets=35000 peak=1391 frames=480 ch=2 rate=48000
+2026-12-10T20:11:05.065-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=18360 axes=[0.02314793621728839,0.014206149385824318,-0.014724956130311995,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47856.4 total=17960160
+[dxgi] frame present=402023404156 accum=1 meta=32
+[wasapi] fps=48047.6 total=18008640
+[dxgi] frame present=402033616274 accum=1 meta=32
+2026-12-10T20:11:07.064-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-2] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=18480 axes=[0.02314793621728839,0.014206149385824318,-0.014724956130311995,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47952.0 total=18056640
+[dxgi] frame present=402043811556 accum=1 meta=32
+[wasapi] fps=48238.8 total=18105120
+[dxgi] frame present=402054018791 accum=1 meta=32
+2026-12-10T20:11:09.071-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-7] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=18600 axes=[0.02314793621728839,0.014206149385824318,-0.014724956130311995,-0.024734874494544812] buttons=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=18153600
+[dxgi] frame present=402064027359 accum=1 meta=32
+[webrtc] audio packets=35500 peak=587 frames=480 ch=2 rate=48000
+[wasapi] fps=48000.0 total=18201600
+[dxgi] frame present=402074118405 accum=1 meta=32
+2026-12-10T20:11:11.070-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=18720 axes=[0.02314793621728839,0.015945677882047815,-0.014724956130311995,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47808.8 total=18249600
+[dxgi] frame present=402084221799 accum=1 meta=32
+[wasapi] fps=48143.0 total=18298080
+[dxgi] frame present=402094302158 accum=1 meta=32
+2026-12-10T20:11:13.084-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-7] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=18840 axes=[0.02314793621728839,0.015945677882047815,-0.014724956130311995,-0.024734874494544812] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=18346560
+[dxgi] frame present=402104276726 accum=1 meta=32
+[wasapi] fps=47952.5 total=18395040
+[dxgi] frame present=402114393874 accum=1 meta=32
+[webrtc] audio packets=36000 peak=2888 frames=480 ch=2 rate=48000
+2026-12-10T20:11:15.073-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=18960 axes=[0.02314793621728839,0.029770351720454724,-0.014724956130311995,-0.024734874494544812] buttons=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48143.0 total=18443520
+[dxgi] frame present=402124421889 accum=1 meta=32
+[wasapi] fps=48000.0 total=18492000
+[dxgi] frame present=402134544929 accum=1 meta=32
+[webrtc] pushVideoFrame #7500 1920x1080 lum=37
+2026-12-10T20:11:17.076-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=19080 axes=[-1,-0.07930113679713124,-1,-0.10173189898527513] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48047.6 total=18540480
+[dxgi] frame present=402144587747 accum=1 meta=32
+[wasapi] fps=48000.0 total=18588960
+[dxgi] frame present=402154727857 accum=1 meta=32
+2026-12-10T20:11:19.076-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=19200 axes=[0.05616845960173955,-1,-0.028763256275272764,0.013656824597543249] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47904.2 total=18636960
+[dxgi] frame present=402164902900 accum=1 meta=32
+[webrtc] audio packets=36500 peak=7404 frames=480 ch=2 rate=48000
+[wasapi] fps=48000.0 total=18684960
+[dxgi] frame present=402175154883 accum=1 meta=32
+2026-12-10T20:11:21.078-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=19320 axes=[-0.0630960555428397,-1,-0.028763256275272764,0.013656824597543249] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48047.6 total=18733440
+[dxgi] frame present=402185296391 accum=1 meta=32
+[wasapi] fps=48000.0 total=18781440
+[dxgi] frame present=402195335633 accum=2 meta=80
+2026-12-10T20:11:23.080-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=19440 axes=[-1,0.15425345235370413,-0.028763256275272764,0.013656824597543249] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48047.6 total=18829920
+[dxgi] frame present=402205396572 accum=1 meta=32
+[wasapi] fps=48000.0 total=18878400
+[dxgi] frame present=402215497095 accum=1 meta=32
+[webrtc] audio packets=37000 peak=10886 frames=480 ch=2 rate=48000
+2026-12-10T20:11:25.082-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=19560 axes=[0.4152437628747998,-1,-0.028763256275272764,0.013656824597543249] buttons=[0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=18926400
+[dxgi] frame present=402225505286 accum=1 meta=32
+[wasapi] fps=48047.6 total=18974880
+[dxgi] frame present=402235587023 accum=1 meta=32
+2026-12-10T20:11:27.095-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=19680 axes=[0.7495994506752117,-0.8708476386663615,-0.028763256275272764,0.013656824597543249] buttons=[0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48190.9 total=19023360
+[dxgi] frame present=402245667816 accum=1 meta=32
+[wasapi] fps=47904.2 total=19071360
+[dxgi] frame present=402255696713 accum=1 meta=32
+2026-12-10T20:11:29.315-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=19800 axes=[-0.982757305256733,0.5721065079728389,-0.028763256275272764,0.013656824597543249] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=19119840
+[dxgi] frame present=402265703988 accum=1 meta=32
+[webrtc] audio packets=37500 peak=2375 frames=480 ch=2 rate=48000
+[wasapi] fps=48095.2 total=19168320
+[dxgi] frame present=402275923472 accum=1 meta=32
+[webrtc] pushVideoFrame #7800 1920x1080 lum=51
+[webrtc] dumped frame-dump.bmp
+2026-12-10T20:11:31.105-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=19920 axes=[-0.4081330586709392,1,-0.04011596856641486,-0.006149385824368636] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47808.8 total=19216320
+[dxgi] frame present=402285989803 accum=1 meta=32
+[wasapi] fps=48000.0 total=19264800
+[dxgi] frame present=402296000028 accum=1 meta=32
+2026-12-10T20:11:33.098-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=20040 axes=[0.08570992599374372,-1,-0.04011596856641486,-0.006149385824368636] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48047.6 total=19313280
+[dxgi] frame present=402306107949 accum=1 meta=32
+[wasapi] fps=48000.0 total=19361760
+[dxgi] frame present=402316187805 accum=1 meta=32
+[webrtc] audio packets=38000 peak=2191 frames=480 ch=2 rate=48000
+2026-12-10T20:11:35.095-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=20160 axes=[-0.3137712672617685,1,-0.04011596856641486,-0.006149385824368636] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48095.2 total=19410240
+[dxgi] frame present=402326201487 accum=1 meta=32
+[wasapi] fps=48000.0 total=19458240
+[dxgi] frame present=402336303712 accum=1 meta=32
+2026-12-10T20:11:37.094-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=20280 axes=[-0.41710536354619665,-1,-0.04011596856641486,-0.006149385824368636] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48143.0 total=19506720
+[dxgi] frame present=402346386433 accum=1 meta=32
+[wasapi] fps=48000.0 total=19554720
+[dxgi] frame present=402356393571 accum=1 meta=32
+2026-12-10T20:11:39.098-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=20400 axes=[1,-0.494346532387274,-0.04011596856641486,-0.006149385824368636] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=19603200
+[dxgi] frame present=402366548854 accum=1 meta=32
+[webrtc] audio packets=38500 peak=1607 frames=480 ch=2 rate=48000
+[wasapi] fps=47952.0 total=19651200
+[dxgi] frame present=402376610782 accum=1 meta=32
+2026-12-10T20:11:41.102-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=20520 axes=[-0.516807812619211,-1,-0.04011596856641486,-0.006149385824368636] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48238.8 total=19699680
+[dxgi] frame present=402386789355 accum=1 meta=32
+[wasapi] fps=47952.5 total=19748160
+[dxgi] frame present=402396850741 accum=1 meta=32
+2026-12-10T20:11:43.103-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-7] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=20640 axes=[0.196429388876173,1,-0.04011596856641486,-0.006149385824368636] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47856.4 total=19796160
+[dxgi] frame present=402406996325 accum=1 meta=32
+[wasapi] fps=48095.2 total=19844640
+[dxgi] frame present=402417202180 accum=1 meta=32
+[webrtc] audio packets=39000 peak=1450 frames=480 ch=2 rate=48000
+2026-12-10T20:11:45.115-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=20760 axes=[0.3597009231708248,-1,-0.04011596856641486,-0.006149385824368636] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[webrtc] pushVideoFrame #8100 1920x1080 lum=43
+[wasapi] fps=47904.2 total=19892640
+[dxgi] frame present=402427213795 accum=1 meta=32
+[wasapi] fps=48238.8 total=19941120
+[dxgi] frame present=402437402284 accum=1 meta=32
+2026-12-10T20:11:47.104-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=20880 axes=[-1,0.5722285801480125,-0.04011596856641486,-0.006149385824368636] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=19989120
+[dxgi] frame present=402447461034 accum=1 meta=32
+[wasapi] fps=47808.8 total=20037120
+[dxgi] frame present=402457491195 accum=1 meta=32
+2026-12-10T20:11:49.107-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=21000 axes=[-0.37380025940337225,-1,-0.04011596856641486,-0.006149385824368636] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48047.6 total=20085600
+[webrtc] audio packets=39500 peak=2521 frames=480 ch=2 rate=48000
+[dxgi] frame present=402467603043 accum=1 meta=32
+[wasapi] fps=48190.9 total=20134080
+[dxgi] frame present=402477706426 accum=1 meta=32
+2026-12-10T20:11:51.108-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=21120 axes=[-0.24473945220111393,-1,-0.04011596856641486,-0.006149385824368636] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=20182080
+[dxgi] frame present=402487818033 accum=1 meta=32
+[wasapi] fps=47808.8 total=20230080
+[dxgi] frame present=402497943635 accum=2 meta=32
+2026-12-10T20:11:53.112-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-2] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=21240 axes=[-0.26530861371786063,-0.11873044937819488,-0.04011596856641486,-0.006149385824368636] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48238.8 total=20278560
+[dxgi] frame present=402508122739 accum=1 meta=32
+[wasapi] fps=48000.0 total=20326560
+[webrtc] audio packets=40000 peak=3334 frames=480 ch=2 rate=48000
+[dxgi] frame present=402518304887 accum=1 meta=32
+2026-12-10T20:11:55.115-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=21360 axes=[-0.369741359578851,-0.11577019913023578,-0.04011596856641486,-0.006149385824368636] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=20374560
+[dxgi] frame present=402528502168 accum=1 meta=32
+[wasapi] fps=47904.2 total=20422560
+[dxgi] frame present=402538611282 accum=1 meta=32
+2026-12-10T20:11:57.117-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=21480 axes=[-0.0849774929427024,-0.00340276188296329,0.013260090028229143,0.03663691157396809] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48095.2 total=20471040
+[dxgi] frame present=402548793069 accum=1 meta=32
+[wasapi] fps=47904.2 total=20519040
+2026-12-10T20:11:59.116-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=21600 axes=[0.028763256275272653,-0.03324940871290161,0.013260090028229143,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=402559036403 accum=1 meta=32
+[webrtc] pushVideoFrame #8400 1920x1080 lum=40
+[webrtc] dumped frame-dump.bmp
+[wasapi] fps=48143.0 total=20567520
+[webrtc] audio packets=40500 peak=4307 frames=480 ch=2 rate=48000
+[dxgi] frame present=402569195371 accum=1 meta=32
+[wasapi] fps=47952.0 total=20615520
+2026-12-10T20:12:01.128-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=21720 axes=[0.034439612420843924,0.02348363469901582,0.013260090028229143,0.03517204547188524] buttons=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=402579283171 accum=1 meta=32
+[wasapi] fps=48238.8 total=20664000
+[dxgi] frame present=402589404747 accum=1 meta=32
+[wasapi] fps=48000.0 total=20712000
+2026-12-10T20:12:03.121-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=21840 axes=[-0.0074921797512779165,-0.04625009536888691,0.013260090028229143,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=402599519702 accum=1 meta=32
+[wasapi] fps=47856.4 total=20760000
+[dxgi] frame present=402609696660 accum=1 meta=32
+[wasapi] fps=47952.0 total=20808000
+[webrtc] audio packets=41000 peak=2072 frames=480 ch=2 rate=48000
+2026-12-10T20:12:05.130-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=21960 axes=[0.3545738918135348,-0.4824750133516442,0.013260090028229143,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=402620104762 accum=1 meta=32
+[wasapi] fps=48238.8 total=20856480
+[dxgi] frame present=402630203570 accum=1 meta=32
+[wasapi] fps=48000.0 total=20904480
+2026-12-10T20:12:07.124-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=22080 axes=[0.051956969558251354,0.6779736018921187,0.013260090028229143,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=402640387523 accum=1 meta=32
+[wasapi] fps=48047.6 total=20952960
+[dxgi] frame present=402650408151 accum=1 meta=32
+[wasapi] fps=48000.0 total=21000960
+2026-12-10T20:12:09.133-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-7] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=22200 axes=[-0.6501411459525445,0.49492637521934846,0.013260090028229143,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=402660598201 accum=1 meta=32
+[wasapi] fps=48000.0 total=21048960
+[webrtc] audio packets=41500 peak=2781 frames=480 ch=2 rate=48000
+[dxgi] frame present=402670797558 accum=1 meta=32
+[wasapi] fps=47952.0 total=21096960
+2026-12-10T20:12:11.136-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=22320 axes=[0.9245593957427329,0.6819104295414664,0.013260090028229143,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=402681018802 accum=1 meta=32
+[wasapi] fps=48000.0 total=21144960
+[dxgi] frame present=402691103887 accum=1 meta=32
+[wasapi] fps=48000.0 total=21193440
+2026-12-10T20:12:13.137-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=22440 axes=[-0.045639734493018946,0.0011139085984588348,0.013260090028229143,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=402701098186 accum=1 meta=32
+[webrtc] pushVideoFrame #8700 1920x1080 lum=38
+[wasapi] fps=48047.6 total=21241920
+[dxgi] frame present=402711178115 accum=1 meta=32
+[wasapi] fps=48095.2 total=21290400
+[webrtc] audio packets=42000 peak=5734 frames=480 ch=2 rate=48000
+2026-12-10T20:12:15.155-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=22560 axes=[-0.0744487678339818,-1,0.013260090028229143,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=402721209703 accum=1 meta=32
+[wasapi] fps=48047.6 total=21338880
+[dxgi] frame present=402731302598 accum=1 meta=32
+[wasapi] fps=48000.0 total=21386880
+2026-12-10T20:12:17.135-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=22680 axes=[-0.2103761348897536,-1,0.013260090028229143,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=402741387752 accum=1 meta=32
+[wasapi] fps=48000.0 total=21434880
+[dxgi] frame present=402751419175 accum=1 meta=32
+[wasapi] fps=48000.0 total=21482880
+2026-12-10T20:12:19.139-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=22800 axes=[-0.014724956130311995,-0.006118867780575243,0.013260090028229143,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=402761496303 accum=1 meta=32
+[webrtc] audio packets=42500 peak=3884 frames=480 ch=2 rate=48000
+[wasapi] fps=48238.8 total=21531360
+[dxgi] frame present=402771698630 accum=1 meta=32
+[wasapi] fps=47856.4 total=21579360
+2026-12-10T20:12:21.138-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=22920 axes=[0.7031204699778744,0.96923781185626,0.013260090028229143,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=402781891783 accum=1 meta=32
+[wasapi] fps=48047.6 total=21627840
+[dxgi] frame present=402791945832 accum=1 meta=32
+[wasapi] fps=48095.2 total=21676320
+2026-12-10T20:12:23.141-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=23040 axes=[0.40715648126955073,1,0.013260090028229143,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=402802102012 accum=1 meta=32
+[wasapi] fps=47856.4 total=21724320
+[dxgi] frame present=402812290320 accum=1 meta=32
+[webrtc] audio packets=43000 peak=7826 frames=480 ch=2 rate=48000
+[wasapi] fps=48047.6 total=21772800
+2026-12-10T20:12:25.143-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-2] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=23160 axes=[-1,-0.18794537270160983,0.013260090028229143,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=402822303812 accum=1 meta=32
+[wasapi] fps=47952.5 total=21821280
+[dxgi] frame present=402832431798 accum=1 meta=32
+[wasapi] fps=48047.6 total=21869760
+2026-12-10T20:12:27.144-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=23280 axes=[-0.029861905851834902,0.0028839551384756135,0.013260090028229143,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=402842502389 accum=1 meta=32
+[webrtc] pushVideoFrame #9000 1920x1080 lum=42
+[webrtc] dumped frame-dump.bmp
+[wasapi] fps=48143.0 total=21918240
+[dxgi] frame present=402852602817 accum=1 meta=32
+[wasapi] fps=48047.6 total=21966720
+2026-12-10T20:12:29.152-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=23400 axes=[0.691432059205005,0.9796749828336003,0.013260090028229143,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=402862616810 accum=1 meta=32
+[webrtc] audio packets=43500 peak=2837 frames=480 ch=2 rate=48000
+[wasapi] fps=47904.2 total=22014720
+[dxgi] frame present=402872706681 accum=1 meta=32
+[wasapi] fps=48000.0 total=22062720
+2026-12-10T20:12:31.149-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=23520 axes=[-0.045395590142671804,-1,0.013260090028229143,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=402882800737 accum=1 meta=32
+[wasapi] fps=47952.0 total=22110720
+[dxgi] frame present=402892978666 accum=1 meta=32
+[wasapi] fps=48190.9 total=22159200
+2026-12-10T20:12:33.154-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-7] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=23640 axes=[-1,0.20894178683146414,0.013260090028229143,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0.042033235581622676,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=402903181686 accum=1 meta=32
+[wasapi] fps=48000.0 total=22207680
+[dxgi] frame present=402913199458 accum=1 meta=32
+[webrtc] audio packets=44000 peak=4475 frames=480 ch=2 rate=48000
+[wasapi] fps=47952.0 total=22255680
+2026-12-10T20:12:35.152-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-7] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=23760 axes=[0.7581445029373617,-0.844541084916457,0.013260090028229143,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=402923211884 accum=1 meta=32
+[wasapi] fps=47952.0 total=22303680
+[dxgi] frame present=402933222695 accum=1 meta=32
+[wasapi] fps=48190.9 total=22352160
+2026-12-10T20:12:37.162-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-7] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=23880 axes=[-0.9243152513923858,-0.6324406805523766,0.013260090028229143,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0.039100684261974585,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=402943400453 accum=1 meta=32
+[wasapi] fps=47904.2 total=22400160
+[dxgi] frame present=402953705901 accum=1 meta=32
+[wasapi] fps=48143.0 total=22448640
+2026-12-10T20:12:39.156-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=24000 axes=[-0.02604715037766081,0.004928664072632927,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=402963792024 accum=1 meta=32
+[webrtc] audio packets=44500 peak=1431 frames=480 ch=2 rate=48000
+[wasapi] fps=47904.2 total=22496640
+[dxgi] frame present=402973895508 accum=1 meta=32
+[wasapi] fps=48238.8 total=22545120
+2026-12-10T20:12:41.159-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=24120 axes=[-0.021072709239337795,0.03834592202639808,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=402984091470 accum=1 meta=32
+[webrtc] pushVideoFrame #9300 1920x1080 lum=47
+[wasapi] fps=47904.2 total=22593120
+[dxgi] frame present=402994292293 accum=1 meta=32
+[wasapi] fps=48000.0 total=22641120
+2026-12-10T20:12:43.160-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=24240 axes=[0.007736324101625058,-1,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=403004513122 accum=1 meta=32
+[wasapi] fps=48000.0 total=22689600
+[dxgi] frame present=403014596724 accum=1 meta=32
+[webrtc] audio packets=45000 peak=2741 frames=480 ch=2 rate=48000
+[wasapi] fps=47952.5 total=22738080
+2026-12-10T20:12:45.162-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=24360 axes=[-0.13014419775692376,0.018722819867246554,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=403024739610 accum=1 meta=32
+[wasapi] fps=48047.6 total=22786560
+[dxgi] frame present=403034778535 accum=1 meta=32
+[wasapi] fps=48000.0 total=22835040
+2026-12-10T20:12:47.164-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=24480 axes=[-0.3184405279621576,0.03862058442053862,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=403044801797 accum=1 meta=32
+[wasapi] fps=48238.8 total=22883520
+[dxgi] frame present=403054991472 accum=1 meta=32
+[wasapi] fps=47856.4 total=22931520
+2026-12-10T20:12:49.166-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=24600 axes=[-0.0231479362172885,-0.005905241474021494,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=403065207844 accum=1 meta=32
+[webrtc] audio packets=45500 peak=4479 frames=480 ch=2 rate=48000
+[wasapi] fps=48000.0 total=22979520
+[dxgi] frame present=403075398798 accum=1 meta=32
+[wasapi] fps=48095.2 total=23028000
+2026-12-10T20:12:51.172-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-2] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=24720 axes=[-0.05717555504692151,-0.03074692912184318,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=403085414605 accum=1 meta=32
+[wasapi] fps=48095.2 total=23076480
+[dxgi] frame present=403095463027 accum=1 meta=32
+[wasapi] fps=48000.0 total=23124480
+2026-12-10T20:12:53.171-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=24840 axes=[-0.331441214618143,-0.7850308995193409,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=403105596629 accum=1 meta=32
+[wasapi] fps=47904.2 total=23172480
+[dxgi] frame present=403115601457 accum=1 meta=32
+[webrtc] audio packets=46000 peak=1813 frames=480 ch=2 rate=48000
+[wasapi] fps=48000.0 total=23220960
+2026-12-10T20:12:55.178-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=24960 axes=[-0.6951552605477989,-0.8953231097886625,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=403125804518 accum=1 meta=32
+[wasapi] fps=48238.8 total=23269440
+[webrtc] pushVideoFrame #9600 1920x1080 lum=47
+[webrtc] dumped frame-dump.bmp
+[dxgi] frame present=403135893063 accum=1 meta=32
+[wasapi] fps=48000.0 total=23317440
+2026-12-10T20:12:57.176-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=25080 axes=[-0.10618753337911035,-1,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=403145884370 accum=1 meta=32
+[wasapi] fps=47856.4 total=23365440
+[dxgi] frame present=403155999405 accum=1 meta=32
+2026-12-10T20:12:59.178-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=25200 axes=[-0.021042191195544402,1,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48095.2 total=23413920
+[dxgi] frame present=403166014122 accum=1 meta=32
+[webrtc] audio packets=46500 peak=3857 frames=480 ch=2 rate=48000
+[wasapi] fps=48000.0 total=23461920
+[dxgi] frame present=403176084505 accum=1 meta=32
+2026-12-10T20:13:01.181-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=25320 axes=[-0.8377355611505303,-0.756618600747692,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48047.6 total=23510400
+[dxgi] frame present=403186207366 accum=1 meta=32
+[wasapi] fps=47952.0 total=23558400
+[dxgi] frame present=403196302665 accum=1 meta=32
+2026-12-10T20:13:03.183-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=25440 axes=[-0.8688334477759976,-0.7253681239032579,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47952.0 total=23606400
+[dxgi] frame present=403206318211 accum=1 meta=32
+[wasapi] fps=48095.2 total=23654880
+[dxgi] frame present=403216402315 accum=1 meta=32
+[webrtc] audio packets=47000 peak=2619 frames=480 ch=2 rate=48000
+2026-12-10T20:13:05.183-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=25560 axes=[0.6135500114442665,1,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48143.0 total=23703360
+[dxgi] frame present=403226501832 accum=1 meta=32
+[wasapi] fps=47952.0 total=23751360
+[dxgi] frame present=403236712931 accum=1 meta=32
+2026-12-10T20:13:07.185-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-2] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=25680 axes=[0.5497672999160754,-0.9908751049057756,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47952.0 total=23799360
+[dxgi] frame present=403246903023 accum=1 meta=32
+[wasapi] fps=48000.0 total=23847840
+[dxgi] frame present=403257097901 accum=1 meta=32
+2026-12-10T20:13:09.187-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=25800 axes=[0.2599069199664301,-1,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48047.6 total=23896320
+[dxgi] frame present=403267175078 accum=1 meta=32
+[webrtc] audio packets=47500 peak=2227 frames=480 ch=2 rate=48000
+[wasapi] fps=47952.0 total=23944320
+[webrtc] pushVideoFrame #9900 1920x1080 lum=41
+[dxgi] frame present=403277293379 accum=1 meta=32
+2026-12-10T20:13:11.189-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-2] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=25920 axes=[0.6022888532845045,-1,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48047.6 total=23992800
+[dxgi] frame present=403287391787 accum=1 meta=32
+[wasapi] fps=47952.5 total=24041280
+[dxgi] frame present=403297608003 accum=1 meta=32
+2026-12-10T20:13:13.196-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=26040 axes=[-0.8128633554589151,-0.7631494621194781,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48095.2 total=24089760
+[dxgi] frame present=403307708037 accum=1 meta=32
+[wasapi] fps=48190.9 total=24138240
+[webrtc] audio packets=48000 peak=1839 frames=480 ch=2 rate=48000
+[dxgi] frame present=403317767836 accum=1 meta=32
+2026-12-10T20:13:15.192-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=26160 axes=[-0.08479438467994205,-1,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47761.2 total=24186240
+[dxgi] frame present=403327833704 accum=1 meta=32
+[wasapi] fps=48190.9 total=24234720
+[dxgi] frame present=403337994132 accum=1 meta=32
+2026-12-10T20:13:17.236-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-2] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=26280 axes=[0.2570687418936446,-1,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47952.5 total=24283200
+[dxgi] frame present=403348072952 accum=1 meta=16
+[wasapi] fps=47904.2 total=24331200
+[dxgi] frame present=403358203702 accum=1 meta=32
+2026-12-10T20:13:19.197-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=26400 axes=[0.161150530251011,-0.20140383001449602,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48095.2 total=24379680
+[webrtc] audio packets=48500 peak=726 frames=480 ch=2 rate=48000
+[dxgi] frame present=403368284178 accum=1 meta=32
+[wasapi] fps=48095.2 total=24428160
+[dxgi] frame present=403378406266 accum=1 meta=32
+2026-12-10T20:13:21.199-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=26520 axes=[-0.05998321507591364,-1,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47904.2 total=24476160
+[dxgi] frame present=403388502325 accum=1 meta=32
+[wasapi] fps=48095.2 total=24524640
+[dxgi] frame present=403398700113 accum=1 meta=32
+2026-12-10T20:13:23.201-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=26640 axes=[-0.0018158236057068677,-1,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48047.6 total=24573120
+[dxgi] frame present=403408873762 accum=1 meta=32
+[wasapi] fps=48095.2 total=24621600
+[webrtc] pushVideoFrame #10200 1920x1080 lum=30
+[webrtc] dumped frame-dump.bmp
+[webrtc] audio packets=49000 peak=1972 frames=480 ch=2 rate=48000
+[dxgi] frame present=403418889784 accum=1 meta=32
+2026-12-10T20:13:25.205-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-2] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=26760 axes=[-0.17183184557869835,-1,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47856.4 total=24669600
+[dxgi] frame present=403429095723 accum=1 meta=32
+[wasapi] fps=48190.9 total=24718080
+[dxgi] frame present=403439311995 accum=1 meta=32
+2026-12-10T20:13:27.208-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=26880 axes=[-0.1426565957122149,-1,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47952.0 total=24766080
+[dxgi] frame present=403449397752 accum=1 meta=32
+[wasapi] fps=48143.0 total=24814560
+[dxgi] frame present=403459410198 accum=1 meta=32
+2026-12-10T20:13:29.210-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=27000 axes=[-0.06053253986419471,-1,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47952.0 total=24862560
+[webrtc] audio packets=49500 peak=866 frames=480 ch=2 rate=48000
+[dxgi] frame present=403469485118 accum=1 meta=32
+[wasapi] fps=47952.0 total=24910560
+[dxgi] frame present=403479505158 accum=1 meta=32
+2026-12-10T20:13:31.211-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=27120 axes=[-0.05992217898832686,-1,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48238.8 total=24959040
+[dxgi] frame present=403489585619 accum=1 meta=32
+[wasapi] fps=47952.0 total=25007040
+[dxgi] frame present=403499650110 accum=2 meta=16
+2026-12-10T20:13:33.211-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=27240 axes=[0.048416876478217796,-0.026779583428702125,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47952.0 total=25055040
+[dxgi] frame present=403509691107 accum=1 meta=32
+[wasapi] fps=48000.0 total=25103520
+[webrtc] audio packets=50000 peak=4540 frames=480 ch=2 rate=48000
+[dxgi] frame present=403519791157 accum=1 meta=32
+2026-12-10T20:13:35.213-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=27360 axes=[0.006515602349889349,0.0015411612115663331,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48047.6 total=25152000
+[dxgi] frame present=403529887099 accum=1 meta=32
+[wasapi] fps=48000.0 total=25200000
+[dxgi] frame present=403539900612 accum=1 meta=32
+2026-12-10T20:13:37.224-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=27480 axes=[0.008834973678187197,-0.0034332799267566827,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47952.5 total=25248480
+[dxgi] frame present=403550020560 accum=1 meta=32
+[wasapi] fps=48190.9 total=25296960
+[webrtc] pushVideoFrame #10500 1920x1080 lum=33
+2026-12-10T20:13:39.228-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-2] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=27600 axes=[0.025680933852139987,-0.015609979400320384,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=403560104993 accum=1 meta=32
+[wasapi] fps=48000.0 total=25345440
+[webrtc] audio packets=50500 peak=5624 frames=480 ch=2 rate=48000
+[dxgi] frame present=403570142870 accum=1 meta=32
+[wasapi] fps=48095.2 total=25393920
+2026-12-10T20:13:41.219-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=27720 axes=[-0.01411459525444414,0.05305561913481349,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=403580203744 accum=1 meta=32
+[wasapi] fps=47856.4 total=25441920
+[dxgi] frame present=403590292662 accum=1 meta=32
+[wasapi] fps=48190.9 total=25490400
+2026-12-10T20:13:43.221-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=27840 axes=[0.008926527809567375,0.023453116655222428,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=403600386592 accum=1 meta=32
+[wasapi] fps=48000.0 total=25538400
+[dxgi] frame present=403610625908 accum=1 meta=32
+[wasapi] fps=48047.6 total=25586880
+[webrtc] audio packets=51000 peak=5211 frames=480 ch=2 rate=48000
+2026-12-10T20:13:45.223-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=27960 axes=[0.5432669565880828,1,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=403620795126 accum=1 meta=32
+[wasapi] fps=47952.0 total=25634880
+[dxgi] frame present=403630808496 accum=1 meta=32
+[wasapi] fps=47904.2 total=25682880
+2026-12-10T20:13:47.225-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=28080 axes=[-0.6823071641107805,-0.8609597924773023,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=403640814154 accum=1 meta=32
+[wasapi] fps=48143.0 total=25731360
+[dxgi] frame present=403650979719 accum=1 meta=32
+[wasapi] fps=48095.2 total=25779840
+2026-12-10T20:13:49.228-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=28200 axes=[0.8218051422903792,-0.7810025177386128,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=403661238417 accum=1 meta=32
+[wasapi] fps=48095.2 total=25828320
+[webrtc] audio packets=51500 peak=5683 frames=480 ch=2 rate=48000
+[dxgi] frame present=403671300815 accum=1 meta=32
+[wasapi] fps=48000.0 total=25876320
+2026-12-10T20:13:51.231-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=28320 axes=[0.31822690165560386,-1,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=403681313795 accum=1 meta=32
+[wasapi] fps=48000.0 total=25924320
+[dxgi] frame present=403691400872 accum=1 meta=32
+[wasapi] fps=47952.0 total=25972320
+[webrtc] pushVideoFrame #10800 1920x1080 lum=36
+2026-12-10T20:13:53.238-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=28440 axes=[-0.07219043259327074,-0.015487907225146813,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[webrtc] dumped frame-dump.bmp
+[dxgi] frame present=403701498768 accum=1 meta=32
+[wasapi] fps=48238.8 total=26020800
+[dxgi] frame present=403711681632 accum=1 meta=32
+[wasapi] fps=47761.2 total=26068800
+[webrtc] audio packets=52000 peak=4960 frames=480 ch=2 rate=48000
+2026-12-10T20:13:55.235-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=28560 axes=[-0.046738384069581085,-0.002822919050888828,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=403721714504 accum=1 meta=32
+[wasapi] fps=48047.6 total=26117280
+[dxgi] frame present=403731901776 accum=1 meta=32
+[wasapi] fps=48000.0 total=26165280
+2026-12-10T20:13:57.239-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=28680 axes=[-0.046738384069581085,-0.002822919050888828,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=403742112596 accum=1 meta=32
+[wasapi] fps=48286.9 total=26213760
+[dxgi] frame present=403752292197 accum=1 meta=32
+[wasapi] fps=47808.8 total=26261760
+[dxgi] frame present=403762408908 accum=1 meta=32
+[wasapi] fps=48190.9 total=26310240
+2026-12-10T20:13:59.564-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=28800 axes=[-0.046738384069581085,-0.002822919050888828,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[webrtc] audio packets=52500 peak=9208 frames=480 ch=2 rate=48000
+[dxgi] frame present=403772573495 accum=1 meta=32
+[wasapi] fps=48000.0 total=26358240
+2026-12-10T20:14:01.249-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=28920 axes=[-0.046738384069581085,-0.002822919050888828,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=403782629335 accum=1 meta=32
+[wasapi] fps=48000.0 total=26406720
+[dxgi] frame present=403792787728 accum=1 meta=32
+[wasapi] fps=48000.0 total=26454720
+2026-12-10T20:14:03.241-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=29040 axes=[-0.046738384069581085,-0.002822919050888828,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47952.0 total=26502720
+[dxgi] frame present=403803105020 accum=1 meta=32
+[wasapi] fps=48047.6 total=26551200
+[dxgi] frame present=403813213361 accum=1 meta=32
+[webrtc] audio packets=53000 peak=998 frames=480 ch=2 rate=48000
+2026-12-10T20:14:05.243-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=29160 axes=[-0.012069886320286827,-0.00697337300679024,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=26599200
+[dxgi] frame present=403823291778 accum=1 meta=32
+[wasapi] fps=48190.9 total=26647680
+[dxgi] frame present=403833488501 accum=1 meta=32
+2026-12-10T20:14:07.245-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=29280 axes=[-0.009140154116121124,-0.00697337300679024,0.014053559166857355,0.03517204547188524] buttons=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47856.4 total=26695680
+[dxgi] frame present=403843718719 accum=1 meta=32
+[webrtc] pushVideoFrame #11100 1920x1080 lum=25
+[wasapi] fps=48143.0 total=26744160
+[dxgi] frame present=403853894789 accum=1 meta=32
+2026-12-10T20:14:09.248-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=29400 axes=[-0.009140154116121124,-0.00697337300679024,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=26792160
+[dxgi] frame present=403863904042 accum=1 meta=32
+[webrtc] audio packets=53500 peak=4221 frames=480 ch=2 rate=48000
+[wasapi] fps=48047.6 total=26840640
+[dxgi] frame present=403874092304 accum=1 meta=32
+2026-12-10T20:14:11.249-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=29520 axes=[-0.009140154116121124,-0.00697337300679024,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47952.0 total=26888640
+[dxgi] frame present=403884196584 accum=1 meta=32
+[wasapi] fps=47952.0 total=26936640
+[dxgi] frame present=403894390031 accum=1 meta=32
+2026-12-10T20:14:13.252-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=29640 axes=[-0.009140154116121124,-0.00697337300679024,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=26984640
+[dxgi] frame present=403904445678 accum=1 meta=32
+[wasapi] fps=48095.2 total=27033120
+[dxgi] frame present=403914589861 accum=1 meta=32
+[webrtc] audio packets=54000 peak=2804 frames=480 ch=2 rate=48000
+2026-12-10T20:14:15.254-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=29760 axes=[-0.11409170672159918,-1,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=27081120
+[dxgi] frame present=403924802231 accum=1 meta=32
+[wasapi] fps=48143.0 total=27129600
+[dxgi] frame present=403934814844 accum=1 meta=32
+2026-12-10T20:14:17.256-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=29880 axes=[0.0294041351949339,-0.02113374532692447,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47856.4 total=27177600
+[dxgi] frame present=403944992063 accum=1 meta=32
+[wasapi] fps=48190.9 total=27226080
+[dxgi] frame present=403955012017 accum=1 meta=32
+2026-12-10T20:14:19.318-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=30000 axes=[0.039139391165026405,0.020737010757610475,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47952.0 total=27274080
+[dxgi] frame present=403965097208 accum=1 meta=32
+[webrtc] audio packets=54500 peak=3315 frames=480 ch=2 rate=48000
+[wasapi] fps=48000.0 total=27322080
+[dxgi] frame present=403975178134 accum=1 meta=32
+2026-12-10T20:14:21.259-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-2] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=30120 axes=[-0.03794918745708398,-1,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48095.2 total=27370560
+[dxgi] frame present=403985200799 accum=1 meta=32
+[webrtc] pushVideoFrame #11400 1920x1080 lum=34
+[webrtc] dumped frame-dump.bmp
+[wasapi] fps=47904.2 total=27418560
+[dxgi] frame present=403995288692 accum=1 meta=32
+2026-12-10T20:14:23.261-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=30240 axes=[-0.28380254825665674,-1,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48047.6 total=27467040
+[dxgi] frame present=404005396567 accum=1 meta=32
+[wasapi] fps=48000.0 total=27515520
+[dxgi] frame present=404015502237 accum=1 meta=32
+[webrtc] audio packets=55000 peak=5206 frames=480 ch=2 rate=48000
+2026-12-10T20:14:25.263-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=30360 axes=[0.5789730678263523,-1,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48047.6 total=27564000
+[dxgi] frame present=404025541591 accum=1 meta=32
+[wasapi] fps=48047.6 total=27612480
+[dxgi] frame present=404035593686 accum=1 meta=32
+2026-12-10T20:14:27.267-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=30480 axes=[0.7639429312581063,-0.8617837796597239,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48190.9 total=27660960
+[dxgi] frame present=404045613038 accum=1 meta=32
+[wasapi] fps=48047.6 total=27709440
+[dxgi] frame present=404055680590 accum=1 meta=32
+2026-12-10T20:14:29.271-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=30600 axes=[-0.010147249561303084,-2.89921416037231E-4,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=27757920
+[dxgi] frame present=404065798194 accum=1 meta=32
+[webrtc] audio packets=55500 peak=123 frames=480 ch=2 rate=48000
+[wasapi] fps=48047.6 total=27806400
+[dxgi] frame present=404075843209 accum=1 meta=32
+2026-12-10T20:14:31.298-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=30720 axes=[-0.010147249561303084,-2.89921416037231E-4,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=27854880
+[dxgi] frame present=404085903454 accum=1 meta=32
+[wasapi] fps=47952.0 total=27902880
+[dxgi] frame present=404095991876 accum=1 meta=32
+2026-12-10T20:14:33.286-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=30840 axes=[-0.010147249561303084,-2.89921416037231E-4,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48047.6 total=27951360
+[dxgi] frame present=404106095721 accum=1 meta=32
+[wasapi] fps=48143.0 total=27999840
+[dxgi] frame present=404116291513 accum=1 meta=32
+[webrtc] audio packets=56000 peak=2205 frames=480 ch=2 rate=48000
+2026-12-10T20:14:35.273-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=30960 axes=[0.05146868085755707,0.0010223544670786566,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47808.8 total=28047840
+[dxgi] frame present=404126503701 accum=1 meta=32
+[webrtc] pushVideoFrame #11700 1920x1080 lum=29
+[wasapi] fps=48190.9 total=28096320
+[dxgi] frame present=404136510802 accum=1 meta=32
+2026-12-10T20:14:37.281-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=31080 axes=[-0.030350194552529186,0.013504234378576285,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=28144320
+[dxgi] frame present=404146690008 accum=1 meta=32
+[wasapi] fps=48047.6 total=28192800
+[dxgi] frame present=404156901158 accum=1 meta=32
+2026-12-10T20:14:39.284-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=31200 axes=[-0.02726787212939652,0.013504234378576285,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=28240800
+[dxgi] frame present=404167054756 accum=1 meta=32
+[webrtc] audio packets=56500 peak=5489 frames=480 ch=2 rate=48000
+[wasapi] fps=48000.0 total=28288800
+[dxgi] frame present=404177202389 accum=1 meta=32
+2026-12-10T20:14:41.280-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=31320 axes=[-0.02726787212939652,0.013504234378576285,0.014053559166857355,0.03517204547188524] buttons=[0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=28336800
+[dxgi] frame present=404187394448 accum=1 meta=32
+[wasapi] fps=48000.0 total=28385280
+[dxgi] frame present=404197597730 accum=1 meta=32
+2026-12-10T20:14:43.292-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-7] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=31440 axes=[0.9513542381933318,0.49828336003662166,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47952.0 total=28433280
+[dxgi] frame present=404207622557 accum=1 meta=32
+[wasapi] fps=48000.0 total=28481280
+[webrtc] audio packets=57000 peak=3683 frames=480 ch=2 rate=48000
+[dxgi] frame present=404217807215 accum=1 meta=32
+2026-12-10T20:14:45.283-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=31560 axes=[-1,-0.4258640421149005,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48190.9 total=28529760
+[dxgi] frame present=404227904394 accum=2 meta=32
+[wasapi] fps=47952.5 total=28578240
+[dxgi] frame present=404238090150 accum=1 meta=32
+2026-12-10T20:14:47.286-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=31680 axes=[-0.007919432364385415,-0.0030060273136491844,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47952.5 total=28626720
+[dxgi] frame present=404248104893 accum=1 meta=32
+[wasapi] fps=48000.0 total=28675200
+[dxgi] frame present=404258291775 accum=1 meta=32
+2026-12-10T20:14:49.290-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=31800 axes=[-0.15709163042648966,-1,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48286.9 total=28723680
+[webrtc] audio packets=57500 peak=3749 frames=480 ch=2 rate=48000
+[dxgi] frame present=404268309054 accum=1 meta=32
+[webrtc] pushVideoFrame #12000 1920x1080 lum=27
+[webrtc] dumped frame-dump.bmp
+[wasapi] fps=47952.5 total=28772160
+[dxgi] frame present=404278508769 accum=1 meta=32
+2026-12-10T20:14:51.300-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=31920 axes=[-0.05574120698863205,-1,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=28820160
+[dxgi] frame present=404288707907 accum=1 meta=32
+[wasapi] fps=47905.1 total=28868640
+[dxgi] frame present=404298711483 accum=1 meta=32
+2026-12-10T20:14:53.304-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=32040 axes=[-0.05574120698863205,-1,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48095.2 total=28917120
+[dxgi] frame present=404308800427 accum=1 meta=32
+[wasapi] fps=48095.2 total=28965600
+[webrtc] audio packets=58000 peak=870 frames=480 ch=2 rate=48000
+[dxgi] frame present=404318936008 accum=1 meta=32
+2026-12-10T20:14:55.297-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-7] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=32160 axes=[-0.069413290608072,-0.6271610589761196,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47856.4 total=29013600
+[dxgi] frame present=404328983107 accum=1 meta=32
+[wasapi] fps=48286.9 total=29062080
+[dxgi] frame present=404339196988 accum=1 meta=32
+2026-12-10T20:14:57.295-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=32280 axes=[0.028244449530784976,-0.011581597619592543,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47905.1 total=29110560
+[dxgi] frame present=404349196886 accum=1 meta=32
+[wasapi] fps=48047.6 total=29159040
+[dxgi] frame present=404359396630 accum=1 meta=32
+2026-12-10T20:14:59.297-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=32400 axes=[0.028244449530784976,-0.011581597619592543,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=29207520
+[webrtc] audio packets=58500 peak=2602 frames=480 ch=2 rate=48000
+[dxgi] frame present=404369583016 accum=1 meta=32
+[wasapi] fps=47904.2 total=29255520
+[dxgi] frame present=404379597241 accum=1 meta=32
+2026-12-10T20:15:01.299-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=32520 axes=[0.028244449530784976,-0.011581597619592543,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48047.6 total=29304000
+[dxgi] frame present=404389600313 accum=1 meta=32
+[wasapi] fps=48095.2 total=29352480
+[dxgi] frame present=404399802678 accum=1 meta=32
+2026-12-10T20:15:03.306-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=32640 axes=[0.028244449530784976,-0.011581597619592543,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48047.6 total=29400960
+[dxgi] frame present=404409995460 accum=1 meta=32
+[webrtc] pushVideoFrame #12300 1920x1080 lum=43
+[wasapi] fps=48000.0 total=29448960
+[webrtc] audio packets=59000 peak=2554 frames=480 ch=2 rate=48000
+[dxgi] frame present=404420000867 accum=1 meta=32
+2026-12-10T20:15:05.304-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-7] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=32760 axes=[0.028244449530784976,-0.011581597619592543,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48095.2 total=29497440
+[dxgi] frame present=404430083549 accum=1 meta=32
+[wasapi] fps=48000.0 total=29545920
+[dxgi] frame present=404440169699 accum=1 meta=32
+2026-12-10T20:15:07.310-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=32880 axes=[0.028244449530784976,-0.011581597619592543,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47904.2 total=29593920
+[dxgi] frame present=404450193997 accum=1 meta=32
+[wasapi] fps=48143.0 total=29642400
+[dxgi] frame present=404460332545 accum=1 meta=32
+2026-12-10T20:15:09.313-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-8] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=33000 axes=[-0.006881818875410062,-0.01277180132753486,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48095.2 total=29690880
+[webrtc] audio packets=59500 peak=2183 frames=480 ch=2 rate=48000
+[dxgi] frame present=404470399849 accum=1 meta=32
+[wasapi] fps=47904.2 total=29738880
+[dxgi] frame present=404480414425 accum=1 meta=32
+2026-12-10T20:15:11.318-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=33120 axes=[-0.006881818875410062,-0.01277180132753486,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=29786880
+[dxgi] frame present=404490509613 accum=1 meta=32
+[wasapi] fps=48095.2 total=29835360
+[dxgi] frame present=404500618482 accum=1 meta=32
+2026-12-10T20:15:13.313-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=33240 axes=[-0.006881818875410062,-0.01277180132753486,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47808.8 total=29883360
+[dxgi] frame present=404510624277 accum=1 meta=32
+[webrtc] audio packets=60000 peak=1083 frames=480 ch=2 rate=48000
+[wasapi] fps=48095.2 total=29931840
+[dxgi] frame present=404520680313 accum=1 meta=32
+2026-12-10T20:15:15.317-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=33360 axes=[-0.006881818875410062,-0.01277180132753486,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48095.2 total=29980320
+[dxgi] frame present=404530690764 accum=1 meta=32
+[wasapi] fps=48095.2 total=30028800
+[dxgi] frame present=404540794103 accum=1 meta=32
+2026-12-10T20:15:17.318-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=33480 axes=[-0.006881818875410062,-0.01277180132753486,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=30076800
+[dxgi] frame present=404550897685 accum=1 meta=32
+[webrtc] pushVideoFrame #12600 1920x1080 lum=55
+[webrtc] dumped frame-dump.bmp
+[wasapi] fps=47952.0 total=30124800
+2026-12-10T20:15:19.335-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=33600 axes=[-0.507866025787747,-0.8675516899366751,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=404561075176 accum=1 meta=32
+[webrtc] audio packets=60500 peak=2591 frames=480 ch=2 rate=48000
+[wasapi] fps=47952.5 total=30173280
+[dxgi] frame present=404571121274 accum=1 meta=32
+[wasapi] fps=48190.9 total=30221760
+2026-12-10T20:15:21.360-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-7] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=33720 axes=[0.7682764934767681,-0.8398413061722743,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=404581298130 accum=1 meta=32
+[wasapi] fps=47761.2 total=30269760
+[dxgi] frame present=404591480320 accum=1 meta=32
+[wasapi] fps=48238.8 total=30318240
+2026-12-10T20:15:23.340-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=33840 axes=[0.01911955443656055,-0.0064545662623025635,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=404601499981 accum=1 meta=32
+[wasapi] fps=48000.0 total=30366720
+[dxgi] frame present=404611698678 accum=1 meta=32
+[webrtc] audio packets=61000 peak=2488 frames=480 ch=2 rate=48000
+[wasapi] fps=48000.0 total=30414720
+2026-12-10T20:15:25.342-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=33960 axes=[1,0.11055161364156563,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=404621725682 accum=1 meta=32
+[wasapi] fps=48000.0 total=30463200
+[dxgi] frame present=404631883181 accum=1 meta=32
+[wasapi] fps=48000.0 total=30511200
+2026-12-10T20:15:27.342-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=34080 axes=[0.5383230334935531,-1,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=404641898353 accum=1 meta=32
+[wasapi] fps=47952.5 total=30559680
+[dxgi] frame present=404651909161 accum=1 meta=32
+[wasapi] fps=48143.0 total=30608160
+2026-12-10T20:15:29.345-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=34200 axes=[-0.054764629587243485,-1,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=404661910714 accum=1 meta=32
+[webrtc] audio packets=61500 peak=4613 frames=480 ch=2 rate=48000
+[wasapi] fps=48047.6 total=30656640
+[dxgi] frame present=404672094808 accum=1 meta=32
+[wasapi] fps=47904.2 total=30704640
+2026-12-10T20:15:31.347-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=34320 axes=[-0.10154879072251466,-0.9162584878309301,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=404682173515 accum=1 meta=32
+[wasapi] fps=48000.0 total=30753120
+[dxgi] frame present=404692333550 accum=1 meta=32
+[webrtc] pushVideoFrame #12900 1920x1080 lum=53
+[wasapi] fps=48238.8 total=30801600
+2026-12-10T20:15:33.350-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=34440 axes=[-0.019546807049668158,-0.028336003662165155,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=404702415293 accum=1 meta=32
+[wasapi] fps=47952.0 total=30849600
+[dxgi] frame present=404712603359 accum=1 meta=32
+[webrtc] audio packets=62000 peak=4256 frames=480 ch=2 rate=48000
+[wasapi] fps=47952.5 total=30898080
+2026-12-10T20:15:35.351-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-1] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=34560 axes=[-0.019546807049668158,-0.028336003662165155,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=404722800647 accum=1 meta=32
+[wasapi] fps=48047.6 total=30946560
+[dxgi] frame present=404732819896 accum=1 meta=32
+[wasapi] fps=48047.6 total=30995040
+2026-12-10T20:15:37.352-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-2] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=34680 axes=[-0.019546807049668158,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=404742994603 accum=1 meta=32
+[wasapi] fps=47904.2 total=31043040
+[dxgi] frame present=404752999983 accum=1 meta=32
+[wasapi] fps=48286.9 total=31091520
+2026-12-10T20:15:39.355-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-2] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=34800 axes=[-0.019546807049668158,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=404763198815 accum=1 meta=32
+[webrtc] audio packets=62500 peak=1733 frames=480 ch=2 rate=48000
+[wasapi] fps=47952.0 total=31139520
+[dxgi] frame present=404773209202 accum=1 meta=32
+[wasapi] fps=48000.0 total=31187520
+2026-12-10T20:15:41.356-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=34920 axes=[-0.019546807049668158,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=404783386295 accum=1 meta=32
+[wasapi] fps=47904.2 total=31235520
+[dxgi] frame present=404793406441 accum=1 meta=32
+[wasapi] fps=47952.0 total=31283520
+2026-12-10T20:15:43.361-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=35040 axes=[-0.019546807049668158,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=404803426617 accum=1 meta=32
+[wasapi] fps=48190.9 total=31332000
+[dxgi] frame present=404813508462 accum=1 meta=32
+[webrtc] audio packets=63000 peak=2937 frames=480 ch=2 rate=48000
+[wasapi] fps=48000.0 total=31380480
+2026-12-10T20:15:45.363-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=35160 axes=[-0.019546807049668158,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=404823595660 accum=1 meta=32
+[wasapi] fps=48000.0 total=31428480
+[dxgi] frame present=404833608019 accum=1 meta=32
+[webrtc] pushVideoFrame #13200 1920x1080 lum=53
+[webrtc] dumped frame-dump.bmp
+[wasapi] fps=48095.2 total=31476960
+2026-12-10T20:15:47.364-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-7] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=35280 axes=[-0.019546807049668158,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=404843609682 accum=1 meta=32
+[wasapi] fps=47952.5 total=31525440
+[dxgi] frame present=404853794332 accum=1 meta=32
+[wasapi] fps=48000.0 total=31573440
+2026-12-10T20:15:49.453-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=35400 axes=[-0.019546807049668158,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=404863806350 accum=1 meta=32
+[webrtc] audio packets=63500 peak=5409 frames=480 ch=2 rate=48000
+[wasapi] fps=48095.2 total=31621920
+[dxgi] frame present=404873902798 accum=1 meta=32
+[wasapi] fps=47904.2 total=31669920
+2026-12-10T20:15:51.369-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=35520 axes=[-0.019546807049668158,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=404883993167 accum=1 meta=32
+[wasapi] fps=48095.2 total=31718400
+[dxgi] frame present=404894101240 accum=1 meta=32
+[wasapi] fps=47952.5 total=31766880
+2026-12-10T20:15:53.516-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=35640 axes=[-0.019546807049668158,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=404904282096 accum=1 meta=32
+[wasapi] fps=48047.6 total=31815360
+[dxgi] frame present=404914303169 accum=1 meta=32
+[webrtc] audio packets=64000 peak=3624 frames=480 ch=2 rate=48000
+[wasapi] fps=48143.0 total=31863840
+2026-12-10T20:15:55.538-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-7] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=35760 axes=[-0.019546807049668158,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=404924501886 accum=1 meta=32
+[wasapi] fps=47952.0 total=31911840
+[dxgi] frame present=404934676867 accum=1 meta=32
+[wasapi] fps=48143.0 total=31960320
+2026-12-10T20:15:57.374-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=35880 axes=[-0.019546807049668158,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=404944708200 accum=1 meta=32
+[wasapi] fps=47856.4 total=32008320
+[dxgi] frame present=404954911495 accum=1 meta=32
+[wasapi] fps=48238.8 total=32056800
+2026-12-10T20:15:59.376-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=36000 axes=[-0.019546807049668158,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=404964943497 accum=1 meta=32
+[webrtc] audio packets=64500 peak=3021 frames=480 ch=2 rate=48000
+[wasapi] fps=47904.2 total=32104800
+[dxgi] frame present=404975106975 accum=1 meta=32
+[wasapi] fps=47856.4 total=32152800
+[webrtc] pushVideoFrame #13500 1920x1080 lum=53
+2026-12-10T20:16:01.378-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=36120 axes=[-0.019546807049668158,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=404985124886 accum=1 meta=32
+[wasapi] fps=48143.0 total=32201280
+[dxgi] frame present=404995194661 accum=1 meta=32
+[wasapi] fps=48000.0 total=32249760
+2026-12-10T20:16:03.429-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-6] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=36240 axes=[-0.018478675516899412,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=405005281295 accum=1 meta=32
+[wasapi] fps=48047.6 total=32298240
+[dxgi] frame present=405015303928 accum=1 meta=32
+[webrtc] audio packets=65000 peak=1560 frames=480 ch=2 rate=48000
+[wasapi] fps=48000.0 total=32346240
+2026-12-10T20:16:05.515-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-7] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=36360 axes=[-0.018478675516899412,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=405025311258 accum=1 meta=32
+[wasapi] fps=48000.0 total=32394240
+[dxgi] frame present=405035491771 accum=1 meta=32
+[wasapi] fps=48143.0 total=32442720
+2026-12-10T20:16:07.537-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-7] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=36480 axes=[-0.018478675516899412,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=405045619308 accum=1 meta=32
+[wasapi] fps=47952.0 total=32490720
+[dxgi] frame present=405055797628 accum=1 meta=32
+[wasapi] fps=48095.2 total=32539200
+2026-12-10T20:16:09.448-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-7] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=36600 axes=[-0.018478675516899412,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=405065982042 accum=1 meta=32
+[webrtc] audio packets=65500 peak=1200 frames=480 ch=2 rate=48000
+[wasapi] fps=47904.2 total=32587200
+[dxgi] frame present=405075990978 accum=1 meta=32
+[wasapi] fps=48047.6 total=32635680
+2026-12-10T20:16:11.448-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=36720 axes=[-0.018478675516899412,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=405086196924 accum=1 meta=32
+[wasapi] fps=48000.0 total=32683680
+[dxgi] frame present=405096203009 accum=1 meta=32
+[wasapi] fps=48238.8 total=32732160
+2026-12-10T20:16:13.442-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-9] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=36840 axes=[-0.018478675516899412,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=405106395983 accum=1 meta=32
+[wasapi] fps=47856.4 total=32780160
+[dxgi] frame present=405116401566 accum=1 meta=32
+[webrtc] audio packets=66000 peak=1482 frames=480 ch=2 rate=48000
+[wasapi] fps=48143.0 total=32828640
+2026-12-10T20:16:15.396-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=36960 axes=[-0.018478675516899412,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[webrtc] pushVideoFrame #13800 1920x1080 lum=54
+[webrtc] dumped frame-dump.bmp
+[dxgi] frame present=405126488023 accum=1 meta=32
+[wasapi] fps=47904.2 total=32876640
+[dxgi] frame present=405136583728 accum=1 meta=32
+[wasapi] fps=48047.6 total=32925120
+2026-12-10T20:16:17.543-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=37080 axes=[-0.018478675516899412,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=405146702395 accum=1 meta=32
+[wasapi] fps=48047.6 total=32973600
+[dxgi] frame present=405156902041 accum=1 meta=32
+[wasapi] fps=47952.0 total=33021600
+2026-12-10T20:16:19.413-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=37200 axes=[-0.018478675516899412,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=405166921143 accum=1 meta=32
+[webrtc] audio packets=66500 peak=1413 frames=480 ch=2 rate=48000
+[wasapi] fps=48095.2 total=33070080
+[dxgi] frame present=405177098820 accum=1 meta=32
+[wasapi] fps=48047.6 total=33118560
+2026-12-10T20:16:21.441-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=37320 axes=[-0.018478675516899412,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=405187292829 accum=1 meta=32
+[wasapi] fps=47952.5 total=33167040
+[dxgi] frame present=405197508843 accum=1 meta=32
+[wasapi] fps=48238.8 total=33215520
+2026-12-10T20:16:23.498-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-7] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=37440 axes=[-0.018478675516899412,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=405207593953 accum=1 meta=32
+[wasapi] fps=47952.0 total=33263520
+[webrtc] audio packets=67000 peak=5407 frames=480 ch=2 rate=48000
+[dxgi] frame present=405217798586 accum=1 meta=32
+[wasapi] fps=48095.2 total=33312000
+2026-12-10T20:16:25.402-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=37560 axes=[-0.018478675516899412,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=405227859140 accum=1 meta=32
+[wasapi] fps=47904.2 total=33360000
+[dxgi] frame present=405238010580 accum=1 meta=32
+[wasapi] fps=48190.9 total=33408480
+2026-12-10T20:16:27.436-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-3] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=37680 axes=[-0.018478675516899412,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=405248224171 accum=1 meta=32
+[wasapi] fps=47904.2 total=33456480
+[dxgi] frame present=405258397995 accum=1 meta=32
+[wasapi] fps=48047.6 total=33504960
+2026-12-10T20:16:29.627-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=37800 axes=[-0.018478675516899412,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[webrtc] pushVideoFrame #14100 1920x1080 lum=54
+[webrtc] audio packets=67500 peak=2639 frames=480 ch=2 rate=48000
+[dxgi] frame present=405268403715 accum=1 meta=32
+[wasapi] fps=48000.0 total=33552960
+[dxgi] frame present=405278495350 accum=1 meta=32
+[wasapi] fps=48000.0 total=33601440
+2026-12-10T20:16:31.620-03:00  INFO 39632 --- [boreal-remote] [.0-8085-exec-10] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=37920 axes=[-0.018478675516899412,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=405289132909 accum=1 meta=16
+[wasapi] fps=48047.6 total=33649920
+[dxgi] frame present=0 accum=0 meta=0
+2026-12-10T20:16:33.411-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=38040 axes=[-0.018478675516899412,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48143.0 total=33698400
+[dxgi] frame present=0 accum=0 meta=0
+[wasapi] fps=48047.6 total=33746880
+[webrtc] audio packets=68000 peak=0 frames=480 ch=2 rate=48000
+[dxgi] frame present=405319423527 accum=1 meta=16
+2026-12-10T20:16:35.412-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=38160 axes=[-0.018478675516899412,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=33794880
+[dxgi] frame present=0 accum=0 meta=0
+[wasapi] fps=48047.6 total=33843360
+[dxgi] frame present=0 accum=0 meta=0
+2026-12-10T20:16:37.416-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=38280 axes=[-0.018478675516899412,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=33891840
+[dxgi] frame present=0 accum=0 meta=0
+[wasapi] fps=47952.0 total=33939840
+[dxgi] frame present=0 accum=0 meta=0
+2026-12-10T20:16:39.417-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=38400 axes=[-0.018478675516899412,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=33988320
+[webrtc] audio packets=68500 peak=0 frames=480 ch=2 rate=48000
+[dxgi] frame present=0 accum=0 meta=0
+[wasapi] fps=48000.0 total=34036320
+[dxgi] frame present=405379795315 accum=2 meta=16
+2026-12-10T20:16:41.419-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=38520 axes=[-0.018478675516899412,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=34084320
+[dxgi] frame present=0 accum=0 meta=0
+[wasapi] fps=48190.9 total=34132800
+[dxgi] frame present=0 accum=0 meta=0
+2026-12-10T20:16:43.426-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=38640 axes=[-0.018478675516899412,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=47856.4 total=34180800
+[dxgi] frame present=405412167381 accum=1 meta=16
+[wasapi] fps=48000.0 total=34228800
+[webrtc] audio packets=69000 peak=0 frames=480 ch=2 rate=48000
+2026-12-10T20:16:45.424-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-4] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=38760 axes=[-0.018478675516899412,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=405422202376 accum=1 meta=16
+[wasapi] fps=48238.8 total=34277280
+[wasapi] fps=47808.8 total=34325280
+[dxgi] frame present=405437206186 accum=1 meta=16
+2026-12-10T20:16:47.424-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-2] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=38880 axes=[-0.018478675516899412,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48143.0 total=34373760
+[dxgi] frame present=405447858824 accum=1 meta=32
+[wasapi] fps=48000.0 total=34422240
+[dxgi] frame present=405458411829 accum=1 meta=16
+2026-12-10T20:16:49.426-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-2] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=39000 axes=[-0.018478675516899412,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=34470720
+[webrtc] audio packets=69500 peak=0 frames=480 ch=2 rate=48000
+[dxgi] frame present=405471400224 accum=1 meta=16
+[wasapi] fps=48000.0 total=34519200
+2026-12-10T20:16:51.430-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-2] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=39120 axes=[-0.018478675516899412,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=405482231011 accum=1 meta=16
+[wasapi] fps=48190.9 total=34567680
+[dxgi] frame present=405492289481 accum=1 meta=16
+[wasapi] fps=48000.0 total=34615680
+2026-12-10T20:16:53.430-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=39240 axes=[-0.018478675516899412,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[dxgi] frame present=0 accum=0 meta=0
+[wasapi] fps=47952.0 total=34663680
+[dxgi] frame present=405512351078 accum=1 meta=16
+[wasapi] fps=48143.0 total=34712160
+[webrtc] audio packets=70000 peak=0 frames=480 ch=2 rate=48000
+2026-12-10T20:16:55.433-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=39360 axes=[-0.018478675516899412,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=34760160
+[dxgi] frame present=405525200509 accum=1 meta=16
+[wasapi] fps=48000.0 total=34808640
+[dxgi] frame present=0 accum=0 meta=0
+2026-12-10T20:16:57.436-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=39480 axes=[-0.018478675516899412,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48047.6 total=34857120
+[dxgi] frame present=405545374393 accum=2 meta=32
+[wasapi] fps=48000.0 total=34905600
+[dxgi] frame present=0 accum=0 meta=0
+2026-12-10T20:16:59.442-03:00  INFO 39632 --- [boreal-remote] [0.0-8085-exec-5] c.m.r.w.w.RemoteWebSocketHandler         : GAMEPAD_STATE session=0a5d9720-907d-4569-8e49-e17a1b95f73d count=39600 axes=[-0.018478675516899412,-0.026321812771801234,0.014053559166857355,0.03517204547188524] buttons=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+[wasapi] fps=48000.0 total=34953600
+[dxgi] frame present=405567030351 accum=1 meta=16
+[webrtc] audio packets=70500 peak=0 frames=480 ch=2 rate=48000
+[wasapi] fps=43562.3 total=34999776
+[dxgi] frame present=405577805669 accum=1 meta=32

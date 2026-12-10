@@ -55,9 +55,11 @@ public:
     // 0x0 disables scaling and streams at the native capture resolution.
     void setTargetResolution(int width, int height);
 
-    // Reserved for the WASAPI loopback path (custom AudioDeviceModule).
-    // Currently a no-op: the peer connection uses a dummy ADM.
-    void pushAudio(const std::int16_t* pcm, std::uint32_t samples);
+    // Feeds interleaved s16 PCM captured by WasapiLoopback into the audio
+    // track. frames = samples per channel; sampleRate/channels come from the
+    // WASAPI mix format (libwebrtc resamples as needed).
+    void pushAudio(const std::int16_t* pcm, std::uint32_t frames,
+                   std::uint32_t channels, std::uint32_t sampleRate);
 
     void close();
     bool active() const { return active_.load(); }

@@ -2,6 +2,8 @@
 
 #include "encode/Nv12Converter.h"
 
+#include <api/audio/audio_device.h>
+#include <api/audio/audio_device_defines.h>
 #include <api/audio/create_audio_device_module.h>
 #include <api/create_modular_peer_connection_factory.h>
 #include <api/enable_media_with_defaults.h>
@@ -55,6 +57,201 @@ public:
         return ::webrtc::MediaSourceInterface::kLive;
     }
     bool remote() const override { return false; }
+};
+
+// Minimal AudioDeviceModule backed by WasapiLoopback PCM pushed through
+// deliverPcm(). Reports a single fake "boreal-loopback" capture device;
+// playout is answered with silence because the remote side is recvonly.
+// This replaces the dummy ADM so the Opus audio track actually carries
+// desktop audio to the client.
+class BorealAudioDeviceModule : public ::webrtc::AudioDeviceModule {
+public:
+    BorealAudioDeviceModule() = default;
+    ~BorealAudioDeviceModule() override { transport_.store(nullptr); }
+
+    // Called on the WASAPI capture thread; forwards one packet to
+    // libwebrtc's AudioDeviceBuffer, which handles resampling/buffering.
+    void deliverPcm(const std::int16_t* pcm, std::uint32_t frames,
+                    std::uint32_t channels, std::uint32_t sampleRate) {
+        ::webrtc::AudioTransport* t = transport_.load();
+        static int delivered = 0;
+        static bool fmtLogged = false;
+        if (!fmtLogged) {
+            fmtLogged = true;
+            std::fwprintf(stderr,
+                          L"[webrtc] audio fmt %uHz ch=%u transport=%p rec=%d\n",
+                          sampleRate, channels, static_cast<void*>(t),
+                          recording_.load() ? 1 : 0);
+        }
+        if (!t || !recording_.load()) return;
+        ++delivered;
+        if (delivered == 1 || delivered % 500 == 0) {
+            // Peak level over the packet to verify non-silent PCM.
+            std::int16_t peak = 0;
+            const std::size_t n =
+                static_cast<std::size_t>(frames) * channels;
+            for (std::size_t i = 0; i < n; i += 7) {
+                const std::int16_t v = pcm[i] < 0 ? -pcm[i] : pcm[i];
+                if (v > peak) peak = v;
+            }
+            std::fwprintf(stderr,
+                          L"[webrtc] audio packets=%d peak=%d frames=%u ch=%u rate=%u\n",
+                          delivered, peak, frames, channels, sampleRate);
+        }
+        std::uint32_t newLevel = 0;
+        // nBytesPerSample is bytes per frame across all channels
+        // (2 * nChannels), matching AudioTransportImpl's DCHECK.
+        t->RecordedDataIsAvailable(pcm, frames, channels * sizeof(std::int16_t),
+                                   channels, sampleRate, 0, 0, 0, false,
+                                   newLevel, std::nullopt);
+    }
+
+    int32_t ActiveAudioLayer(AudioLayer* layer) const override {
+        *layer = kPlatformDefaultAudio;
+        return 0;
+    }
+    int32_t RegisterAudioCallback(::webrtc::AudioTransport* cb) override {
+        transport_.store(cb);
+        return 0;
+    }
+    int32_t Init() override { initialized_ = true; return 0; }
+    int32_t Terminate() override {
+        initialized_ = false;
+        transport_.store(nullptr);
+        return 0;
+    }
+    bool Initialized() const override { return initialized_.load(); }
+
+    int16_t PlayoutDevices() override { return 1; }
+    int16_t RecordingDevices() override { return 1; }
+    int32_t PlayoutDeviceName(uint16_t, char name[::webrtc::kAdmMaxDeviceNameSize],
+                              char*) override {
+        std::snprintf(name, ::webrtc::kAdmMaxDeviceNameSize, "Boreal Output");
+        return 0;
+    }
+    int32_t RecordingDeviceName(uint16_t, char name[::webrtc::kAdmMaxDeviceNameSize],
+                                char*) override {
+        std::snprintf(name, ::webrtc::kAdmMaxDeviceNameSize, "Boreal Loopback");
+        return 0;
+    }
+    int32_t SetPlayoutDevice(uint16_t) override { return 0; }
+    int32_t SetPlayoutDevice(WindowsDeviceType) override { return 0; }
+    int32_t SetRecordingDevice(uint16_t) override { return 0; }
+    int32_t SetRecordingDevice(WindowsDeviceType) override { return 0; }
+
+    int32_t PlayoutIsAvailable(bool* available) override {
+        *available = true;
+        return 0;
+    }
+    int32_t InitPlayout() override { return 0; }
+    bool PlayoutIsInitialized() const override { return true; }
+    int32_t RecordingIsAvailable(bool* available) override {
+        *available = true;
+        return 0;
+    }
+    int32_t InitRecording() override { return 0; }
+    bool RecordingIsInitialized() const override { return true; }
+
+    int32_t StartPlayout() override {
+        playing_ = true;
+        std::fwprintf(stderr, L"[webrtc] adm StartPlayout\n");
+        return 0;
+    }
+    int32_t StopPlayout() override { playing_ = false; return 0; }
+    bool Playing() const override { return playing_.load(); }
+    int32_t StartRecording() override {
+        recording_ = true;
+        std::fwprintf(stderr, L"[webrtc] adm StartRecording\n");
+        return 0;
+    }
+    int32_t StopRecording() override {
+        recording_ = false;
+        std::fwprintf(stderr, L"[webrtc] adm StopRecording\n");
+        return 0;
+    }
+    bool Recording() const override { return recording_.load(); }
+
+    int32_t InitSpeaker() override { return 0; }
+    bool SpeakerIsInitialized() const override { return true; }
+    int32_t InitMicrophone() override { return 0; }
+    bool MicrophoneIsInitialized() const override { return true; }
+
+    int32_t SpeakerVolumeIsAvailable(bool* available) override {
+        *available = false;
+        return 0;
+    }
+    int32_t SetSpeakerVolume(uint32_t) override { return -1; }
+    int32_t SpeakerVolume(uint32_t* volume) const override {
+        *volume = 0;
+        return 0;
+    }
+    int32_t MaxSpeakerVolume(uint32_t* v) const override { *v = 0; return 0; }
+    int32_t MinSpeakerVolume(uint32_t* v) const override { *v = 0; return 0; }
+    int32_t MicrophoneVolumeIsAvailable(bool* available) override {
+        *available = false;
+        return 0;
+    }
+    int32_t SetMicrophoneVolume(uint32_t) override { return -1; }
+    int32_t MicrophoneVolume(uint32_t* volume) const override {
+        *volume = 0;
+        return 0;
+    }
+    int32_t MaxMicrophoneVolume(uint32_t* v) const override { *v = 0; return 0; }
+    int32_t MinMicrophoneVolume(uint32_t* v) const override { *v = 0; return 0; }
+    int32_t SpeakerMuteIsAvailable(bool* available) override {
+        *available = false;
+        return 0;
+    }
+    int32_t SetSpeakerMute(bool) override { return -1; }
+    int32_t SpeakerMute(bool* enabled) const override {
+        *enabled = false;
+        return 0;
+    }
+    int32_t MicrophoneMuteIsAvailable(bool* available) override {
+        *available = false;
+        return 0;
+    }
+    int32_t SetMicrophoneMute(bool) override { return -1; }
+    int32_t MicrophoneMute(bool* enabled) const override {
+        *enabled = false;
+        return 0;
+    }
+
+    int32_t StereoPlayoutIsAvailable(bool* available) const override {
+        *available = true;
+        return 0;
+    }
+    int32_t SetStereoPlayout(bool) override { return 0; }
+    int32_t StereoPlayout(bool* enabled) const override {
+        *enabled = true;
+        return 0;
+    }
+    int32_t StereoRecordingIsAvailable(bool* available) const override {
+        *available = true;
+        return 0;
+    }
+    int32_t SetStereoRecording(bool) override { return 0; }
+    int32_t StereoRecording(bool* enabled) const override {
+        *enabled = true;
+        return 0;
+    }
+    int32_t PlayoutDelay(uint16_t* delayMS) const override {
+        *delayMS = 0;
+        return 0;
+    }
+
+    bool BuiltInAECIsAvailable() const override { return false; }
+    bool BuiltInAGCIsAvailable() const override { return false; }
+    bool BuiltInNSIsAvailable() const override { return false; }
+    int32_t EnableBuiltInAEC(bool) override { return 0; }
+    int32_t EnableBuiltInAGC(bool) override { return 0; }
+    int32_t EnableBuiltInNS(bool) override { return 0; }
+
+private:
+    std::atomic<::webrtc::AudioTransport*> transport_{nullptr};
+    std::atomic<bool> initialized_{false};
+    std::atomic<bool> playing_{false};
+    std::atomic<bool> recording_{false};
 };
 
 class TransportObserver : public ::webrtc::PeerConnectionObserver {
@@ -174,6 +371,7 @@ struct WebRtcTransport::Impl {
     ::webrtc::scoped_refptr<::webrtc::PeerConnectionInterface> pc;
     ::webrtc::scoped_refptr<BorealVideoTrackSource> videoSource;
     ::webrtc::scoped_refptr<::webrtc::AudioSourceInterface> audioSource;
+    ::webrtc::scoped_refptr<BorealAudioDeviceModule> adm;
 
     std::unique_ptr<TransportObserver> observer;
     ::webrtc::scoped_refptr<CreateSessionDescriptionObserver> answerObserver;
@@ -235,10 +433,11 @@ WebRtcTransport::WebRtcTransport() : impl_(std::make_unique<Impl>()) {
     deps.env = impl_->env.value();
     deps.network_thread = impl_->networkThread.get();
     deps.signaling_thread = impl_->signalingThread.get();
-    // Dummy ADM: no microphone capture. Real loopback audio needs a custom
-    // AudioDeviceModule fed by WasapiLoopback (Phase 5 remainder).
-    deps.adm = ::webrtc::CreateAudioDeviceModule(
-        impl_->env.value(), ::webrtc::AudioDeviceModule::kDummyAudio);
+    // Custom ADM fed by WasapiLoopback via pushAudio(); the peer connection
+    // pulls Opus-encoded audio from it for the sendonly audio track.
+    impl_->adm = ::webrtc::scoped_refptr<BorealAudioDeviceModule>(
+        new ::webrtc::RefCountedObject<BorealAudioDeviceModule>());
+    deps.adm = impl_->adm;
     std::fwprintf(stderr, L"[webrtc] adm\n");
 
     // Fills codec factories (Opus/VP8 software) and the media factory.
@@ -283,9 +482,18 @@ void WebRtcTransport::emit(const char* kind, const char* sdp,
 }
 
 bool WebRtcTransport::connected() const {
-    return impl_ && impl_->pc &&
-           impl_->pc->peer_connection_state() ==
-               ::webrtc::PeerConnectionInterface::PeerConnectionState::kConnected;
+    if (!impl_ || !impl_->pc) return false;
+    const auto st = impl_->pc->peer_connection_state();
+    static std::atomic<int> lastLogged{-1};
+    const int v = static_cast<int>(st);
+    int prev = lastLogged.load(std::memory_order_relaxed);
+    if (v != prev &&
+        lastLogged.compare_exchange_strong(prev, v,
+                                           std::memory_order_relaxed)) {
+        std::fwprintf(stderr, L"[webrtc] connected() state=%d\n", v);
+    }
+    return st ==
+           ::webrtc::PeerConnectionInterface::PeerConnectionState::kConnected;
 }
 
 void WebRtcTransport::createAnswer() {
@@ -311,6 +519,10 @@ void WebRtcTransport::onCreateAnswerDone(const char* sdp, const char* error) {
     }
     const std::string answerSdp = sdp ? sdp : "";
     std::fwprintf(stderr, L"[webrtc] answer sdp %zu bytes\n", answerSdp.size());
+    if (FILE* f = std::fopen("answer.sdp", "wb")) {
+        std::fwrite(answerSdp.data(), 1, answerSdp.size(), f);
+        std::fclose(f);
+    }
 
     // Apply the answer locally, then emit it so the client can finish
     // setRemoteDescription. ICE candidates trickle independently.
@@ -399,8 +611,14 @@ void WebRtcTransport::handleOffer(const char* offerSdp) {
         emit("FAILED", msg.c_str(), "", "", -1);
     }
 
-    impl_->audioSource = impl_->factory->CreateAudioSource(
-        ::webrtc::AudioOptions());
+    // Desktop/game audio is not speech: disable the voice-oriented APM
+    // features (EC/NS/AGC/highpass) so music and game SFX are not suppressed.
+    ::webrtc::AudioOptions audioOptions;
+    audioOptions.echo_cancellation = false;
+    audioOptions.noise_suppression = false;
+    audioOptions.auto_gain_control = false;
+    audioOptions.highpass_filter = false;
+    impl_->audioSource = impl_->factory->CreateAudioSource(audioOptions);
     auto audioSender = impl_->pc->AddTrack(
         impl_->factory->CreateAudioTrack("boreal-audio", impl_->audioSource.get()),
         {});
@@ -444,6 +662,12 @@ void WebRtcTransport::handleIce(const char* candidate, const char* sdpMid,
 
 void WebRtcTransport::pushVideoFrame(const std::uint8_t* bgra,
                                      int srcStrideBytes, int width, int height) {
+    static bool entryLogged = false;
+    if (!entryLogged) {
+        entryLogged = true;
+        std::fwprintf(stderr, L"[webrtc] pushVideoFrame entered %dx%d src=%p\n",
+                      width, height, static_cast<const void*>(bgra));
+    }
     if (!impl_ || !impl_->videoSource || width <= 0 || height <= 0) return;
     static int frameCount = 0;
     if (++frameCount == 1 || frameCount % 300 == 0) {
@@ -559,10 +783,11 @@ void WebRtcTransport::setTargetResolution(int width, int height) {
     impl_->targetHeight.store(height, std::memory_order_relaxed);
 }
 
-void WebRtcTransport::pushAudio(const std::int16_t* pcm, std::uint32_t samples) {
-    (void)pcm; (void)samples;
-    // TODO(phase-5): feed PCM through a custom AudioDeviceModule backed by
-    // WasapiLoopback. The dummy ADM currently provides silence.
+void WebRtcTransport::pushAudio(const std::int16_t* pcm, std::uint32_t frames,
+                                std::uint32_t channels,
+                                std::uint32_t sampleRate) {
+    if (!impl_ || !impl_->adm || !pcm) return;
+    impl_->adm->deliverPcm(pcm, frames, channels, sampleRate);
 }
 
 void WebRtcTransport::close() {

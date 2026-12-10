@@ -199,15 +199,17 @@ void startStream(Engine& engine, boreal::ipc::PipeWriter& pipe,
                     if (engine.audioScratch.size() < n) {
                         engine.audioScratch.resize(n);
                     }
+                    // Software gain: WASAPI loopback arrives at full scale
+                    // and sounds too loud on clients; scale before s16.
+                    constexpr float kAudioGain = 0.5f;
                     for (std::size_t i = 0; i < n; ++i) {
-                        float s = pcm[i];
+                        float s = pcm[i] * kAudioGain;
                         s = s < -1.0f ? -1.0f : (s > 1.0f ? 1.0f : s);
                         engine.audioScratch[i] =
                             static_cast<std::int16_t>(s * 32767.0f);
                     }
                     engine.webrtc->pushAudio(engine.audioScratch.data(),
-                                             static_cast<std::uint32_t>(n));
-                    (void)rate;
+                                             frames, channels, rate);
                 });
         }
 #endif

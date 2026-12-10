@@ -5,6 +5,7 @@
 #include <audioclient.h>
 #include <functiondiscoverykeys_devpkey.h>
 #include <mmreg.h>
+#include <ksmedia.h>
 #include <wrl/client.h>
 
 #include <chrono>
@@ -64,6 +65,7 @@ void WasapiLoopback::run() {
         char buf[160];
         snprintf(buf, sizeof(buf), "%s (hr=0x%08lx)", what, hr);
         lastError_ = buf;
+        std::fwprintf(stderr, L"[wasapi] FAIL %hs\n", buf);
     };
 
     HRESULT hr = CoCreateInstance(__uuidof(MMDeviceEnumerator), nullptr,
@@ -81,18 +83,12 @@ void WasapiLoopback::run() {
     if (FAILED(hr)) { fail("GetMixFormat", hr); goto done; }
 
     {
-        // Loopback capture: same render mix format, event-driven not needed —
-        // we poll on a ~10 ms cadence which is sufficient for 48 kHz audio.
+        // Loopback capture: same render mix format. We poll GetNextPacketSize
+        // on a ~5 ms cadence, so EVENTCALLBACK (which would require
+        // SetEventHandle) is not needed.
         hr = audioClient->Initialize(
             AUDCLNT_SHAREMODE_SHARED,
-            AUDCLNT_STREAMFLAGS_LOOPBACK | AUDCLNT_STREAMFLAGS_EVENTCALLBACK,
-            200000, 0, mixFormat, nullptr);
-        if (FAILED(hr)) {
-            // Some drivers reject EVENTCALLBACK in loopback; retry without it.
-            hr = audioClient->Initialize(
-                AUDCLNT_SHAREMODE_SHARED,
-                AUDCLNT_STREAMFLAGS_LOOPBACK, 200000, 0, mixFormat, nullptr);
-        }
+            AUDCLNT_STREAMFLAGS_LOOPBACK, 200000, 0, mixFormat, nullptr);
         if (FAILED(hr)) { fail("IAudioClient::Initialize", hr); goto done; }
     }
 
@@ -117,7 +113,36 @@ done:
     const UINT32 channels = mixFormat->nChannels;
     const UINT32 sampleRate = mixFormat->nSamplesPerSec;
     const UINT32 bits = mixFormat->wBitsPerSample;
-    const bool isFloat = (mixFormat->wFormatTag == WAVE_FORMAT_IEEE_FLOAT);
+    // WAVE_FORMAT_EXTENSIBLE wraps a SubFormat GUID — check it instead of
+    // trusting the container tag, otherwise float data gets read as int32
+    // (pure noise) or vice-versa.
+    GUID subFormat = {};
+    UINT32 validBits = 0;
+    DWORD channelMask = 0;
+    if (mixFormat->wFormatTag == WAVE_FORMAT_EXTENSIBLE &&
+        mixFormat->cbSize >= 22) {
+        const auto* ext = reinterpret_cast<const WAVEFORMATEXTENSIBLE*>(mixFormat);
+        subFormat = ext->SubFormat;
+        validBits = ext->Samples.wValidBitsPerSample;
+        channelMask = ext->dwChannelMask;
+    }
+    const bool isFloat =
+        (mixFormat->wFormatTag == WAVE_FORMAT_IEEE_FLOAT) ||
+        (subFormat == KSDATAFORMAT_SUBTYPE_IEEE_FLOAT);
+    const bool isPcm =
+        (mixFormat->wFormatTag == WAVE_FORMAT_PCM) ||
+        (subFormat == KSDATAFORMAT_SUBTYPE_PCM);
+    std::fwprintf(stderr,
+                  L"[wasapi] loopback started %uHz ch=%u bits=%u tag=0x%04x "
+                  L"float=%d pcm=%d valid=%u mask=0x%08lx sub={%08lx-%04hx-%04hx-%02x%02x-%02x%02x%02x%02x%02x%02x}\n",
+                  sampleRate, channels, bits, mixFormat->wFormatTag,
+                  isFloat ? 1 : 0, isPcm ? 1 : 0, validBits,
+                  static_cast<unsigned long>(channelMask),
+                  static_cast<unsigned long>(subFormat.Data1),
+                  subFormat.Data2, subFormat.Data3,
+                  subFormat.Data4[0], subFormat.Data4[1], subFormat.Data4[2],
+                  subFormat.Data4[3], subFormat.Data4[4], subFormat.Data4[5],
+                  subFormat.Data4[6], subFormat.Data4[7]);
 
     auto lastFps = std::chrono::steady_clock::now();
     std::uint64_t windowFrames = 0;
@@ -156,9 +181,19 @@ done:
                 scratch[i] = src[i] / 32768.0f;
             }
             callback_(scratch.data(), frames, channels, sampleRate);
+        } else if (!isFloat && bits == 32) {
+            // Some render endpoints expose 32-bit integer PCM as the mix
+            // format — normalize to float like the int16 path.
+            static thread_local std::vector<float> scratch32;
+            const std::size_t n = static_cast<std::size_t>(frames) * channels;
+            if (scratch32.size() < n) scratch32.resize(n);
+            const auto* src = reinterpret_cast<const std::int32_t*>(data);
+            for (std::size_t i = 0; i < n; ++i) {
+                scratch32[i] = src[i] / 2147483648.0f;
+            }
+            callback_(scratch32.data(), frames, channels, sampleRate);
         }
-        // Other formats (e.g. 24/32-bit int) are passed through only for
-        // float32; anything else is dropped with a one-time warning.
+        // Anything else is dropped with a one-time warning.
 
         captureClient->ReleaseBuffer(frames);
 
@@ -171,6 +206,8 @@ done:
             fps_ = windowFrames * 1000.0 / static_cast<double>(elapsedMs);
             windowFrames = 0;
             lastFps = now;
+            std::fwprintf(stderr, L"[wasapi] fps=%.1f total=%llu\n", fps_,
+                          static_cast<unsigned long long>(framesCaptured_));
         }
     }
 

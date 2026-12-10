@@ -130,6 +130,19 @@ function connectWs() {
     };
 }
 
+// Browsers (especially Xbox Edge) may block unmuted audio autoplay. Retry
+// play() on real user gestures and surface the failure instead of staying
+// silent forever.
+function tryPlayAudio() {
+    if (!els.remoteAudio || !els.remoteAudio.srcObject) return;
+    if (!els.remoteAudio.paused) return;
+    els.remoteAudio.play().then(() => {
+        els.lastEvent.textContent = "Áudio ativado";
+    }).catch((err) => {
+        els.lastEvent.textContent = `Áudio bloqueado: ${err?.message ?? err}`;
+    });
+}
+
 // --- WebRTC ---------------------------------------------------------------
 // The remote client is the offerer (recvonly); the native engine answers
 // with the captured desktop video and loopback audio tracks.
@@ -155,7 +168,8 @@ async function startWebRtc() {
                 els.screenMessage.textContent = "";
             } else if (event.track.kind === "audio") {
                 els.remoteAudio.srcObject = stream;
-                els.remoteAudio.play().catch(() => {});
+                els.remoteAudio.volume = 1.0;
+                tryPlayAudio();
             }
         };
         pc.onicecandidate = (event) => {
@@ -272,6 +286,34 @@ async function loadApplications() {
     } catch { /* launcher unavailable */ }
 }
 
+// Periodic WebRTC stats: shows inbound audio/video packet counters so we can
+// tell "no RTP arriving" apart from "RTP arriving but not playing".
+setInterval(async () => {
+    if (!pc || pc.connectionState !== "connected") return;
+    try {
+        const stats = await pc.getStats();
+        let audio = null;
+        let video = null;
+        stats.forEach((r) => {
+            if (r.type !== "inbound-rtp") return;
+            if (r.kind === "audio") audio = r;
+            else if (r.kind === "video") video = r;
+        });
+        const parts = [];
+        if (audio) {
+            const kb = audio.kind === "audio" && audio.bytesReceived
+                ? ` ${(audio.bytesReceived / 1024).toFixed(0)}KB` : "";
+            parts.push(`A pkts=${audio.packetsReceived ?? 0} lvl=${(audio.audioLevel ?? 0).toFixed(3)}${kb}`);
+        } else {
+            parts.push("A nenhum");
+        }
+        if (video) {
+            parts.push(`V pkts=${video.packetsReceived ?? 0} fps=${(video.framesPerSecond ?? 0).toFixed(0)}`);
+        }
+        els.lastEvent.textContent = `WebRTC ${parts.join(" · ")}`;
+    } catch { /* stats unavailable */ }
+}, 3000);
+
 // --- Gamepad → commands ----------------------------------------------------
 
 function axisValue(v) {
@@ -324,6 +366,10 @@ function poll() {
         if (gamepadTxCount % 30 === 0) {
             statusText += ` · TX ${gamepadTxCount}`;
         }
+        // A gamepad button press may count as user activation for autoplay.
+        if (pad.buttons.some((b) => b?.pressed)) {
+            tryPlayAudio();
+        }
     }
     els.gamepadStatus.textContent = statusText;
 
@@ -363,6 +409,9 @@ function poll() {
 document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") releaseAll();
 });
+// Any click/keypress is a user gesture that unlocks audio playback.
+document.addEventListener("click", tryPlayAudio);
+document.addEventListener("keydown", tryPlayAudio);
 window.addEventListener("pagehide", releaseAll);
 els.btnEnd.addEventListener("click", endSession);
 

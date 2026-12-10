@@ -136,23 +136,60 @@ void DesktopDuplication::captureLoop(FrameCallback onFrame) {
             std::chrono::steady_clock::now().time_since_epoch()).count();
 
     std::vector<std::uint8_t> pixels;
+    int lastW = 0;
+    int lastH = 0;
+    int lastStride = 0;
+    auto lastDeliver = std::chrono::steady_clock::now();
     while (running_) {
-        if (!duplication_) break;
+        if (!duplication_) {
+            // Re-init can fail while an exclusive-fullscreen app owns the
+            // output — keep retrying instead of killing the capture thread.
+            try {
+                initialize(0);
+            } catch (const std::exception& e) {
+                static long long lastErrLog = 0;
+                const long long nowMs = std::chrono::duration_cast<
+                    std::chrono::milliseconds>(std::chrono::steady_clock::now()
+                        .time_since_epoch()).count();
+                if (nowMs - lastErrLog > 5000) {
+                    lastErrLog = nowMs;
+                    std::fprintf(stderr, "[dxgi] init failed: %s (retrying)\n",
+                                 e.what());
+                }
+                Sleep(1000);
+                continue;
+            }
+        }
 
         IDXGIResource* rawResource = nullptr;
         DXGI_OUTDUPL_FRAME_INFO frameInfo{};
         HRESULT hr = duplication_->AcquireNextFrame(100, &frameInfo, &rawResource);
-        if (hr == DXGI_ERROR_WAIT_TIMEOUT) continue;
-        if (hr == DXGI_ERROR_ACCESS_LOST) {
-            releaseDxgi();
-            try {
-                initialize(0);
-            } catch (...) {
-                break;
+        if (hr == DXGI_ERROR_WAIT_TIMEOUT) {
+            // DXGI only delivers frames when the desktop changes. On a static
+            // screen the WebRTC track would starve and the client shows black,
+            // so re-deliver the last captured frame at ~2 fps.
+            if (lastW > 0) {
+                const auto now = std::chrono::steady_clock::now();
+                if (std::chrono::duration_cast<std::chrono::milliseconds>(
+                        now - lastDeliver).count() >= 500) {
+                    lastDeliver = now;
+                    onFrame(lastW, lastH, lastStride, pixels.data());
+                }
             }
             continue;
         }
+        if (hr == DXGI_ERROR_ACCESS_LOST) {
+            std::fprintf(stderr, "[dxgi] ACCESS_LOST — re-initializing\n");
+            releaseDxgi();
+            continue; // top of loop re-initializes with retry
+        }
         if (FAILED(hr)) {
+            static HRESULT lastHr = S_OK;
+            if (hr != lastHr) {
+                lastHr = hr;
+                std::fprintf(stderr, "[dxgi] AcquireNextFrame hr=0x%08lx\n",
+                             static_cast<unsigned long>(hr));
+            }
             Sleep(100);
             continue;
         }
@@ -220,6 +257,10 @@ void DesktopDuplication::captureLoop(FrameCallback onFrame) {
                                     static_cast<size_t>(stride) * h);
                         context_->Unmap(stagingTexture_, 0);
                         ++frameCount_;
+                        lastW = w;
+                        lastH = h;
+                        lastStride = stride;
+                        lastDeliver = std::chrono::steady_clock::now();
                         onFrame(w, h, stride, pixels.data());
                     }
                 }
