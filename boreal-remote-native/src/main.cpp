@@ -125,6 +125,11 @@ void startStream(Engine& engine, boreal::ipc::PipeWriter& pipe,
         engine.config = params;
         const int w = params.width > 0 ? params.width : engine.capture->width();
         const int h = params.height > 0 ? params.height : engine.capture->height();
+#ifdef BOREAL_WEBRTC
+        if (engine.webrtc) {
+            engine.webrtc->setTargetResolution(w, h);
+        }
+#endif
 
         engine.encoder->configure(w, h, params.fps,
                                   params.videoBitrate > 0 ? params.videoBitrate : 6'000'000);
@@ -322,6 +327,13 @@ int wmain(int argc, wchar_t* argv[]) {
                             std::make_unique<boreal::webrtc::WebRtcTransport>();
                         engine.webrtc->setEventCallback(
                             &onWebRtcEvent, &evtPipe);
+                        int tw = 0, th = 0;
+                        {
+                            std::lock_guard<std::mutex> cfgLock(engine.mutex);
+                            tw = engine.config.width;
+                            th = engine.config.height;
+                        }
+                        engine.webrtc->setTargetResolution(tw, th);
                     }
                     engine.webrtc->onSignal(params.signalJson.c_str());
 #else

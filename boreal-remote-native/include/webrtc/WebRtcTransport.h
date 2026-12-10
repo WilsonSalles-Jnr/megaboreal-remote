@@ -51,6 +51,10 @@ public:
     void pushVideoFrame(const std::uint8_t* bgra, int srcStrideBytes,
                         int width, int height);
 
+    // Caps the encoded frame size (aspect-preserving, even dimensions).
+    // 0x0 disables scaling and streams at the native capture resolution.
+    void setTargetResolution(int width, int height);
+
     // Reserved for the WASAPI loopback path (custom AudioDeviceModule).
     // Currently a no-op: the peer connection uses a dummy ADM.
     void pushAudio(const std::int16_t* pcm, std::uint32_t samples);

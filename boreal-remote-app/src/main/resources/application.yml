@@ -19,11 +19,12 @@ boreal:
   network:
     lan-only: true
   streaming:
-    width: 1920
-    height: 1080
+    # Temporary 720p test to isolate video latency vs pipeline issues.
+    width: 1280
+    height: 720
     fps: 30
     video-codec: H264
-    video-bitrate: 6000000
+    video-bitrate: 4000000
     audio-enabled: true
     audio-codec: OPUS
     audio-channels: 2

@@ -27,6 +27,9 @@
 
 #include <nlohmann/json.hpp>
 
+#include <libyuv/scale.h>
+
+#include <algorithm>
 #include <chrono>
 #include <cstdio>
 #include <cstring>
@@ -176,6 +179,11 @@ struct WebRtcTransport::Impl {
     ::webrtc::scoped_refptr<CreateSessionDescriptionObserver> answerObserver;
     ::webrtc::scoped_refptr<SetRemoteDescriptionObserver> setRemoteObserver;
     ::webrtc::scoped_refptr<SetLocalDescriptionObserver> setLocalObserver;
+
+    // Optional downscale target for incoming frames (0 = native size).
+    // Written by the pipe thread, read by the capture thread.
+    std::atomic<int> targetWidth{0};
+    std::atomic<int> targetHeight{0};
 };
 
 WebRtcTransport::WebRtcTransport() : impl_(std::make_unique<Impl>()) {
@@ -487,8 +495,21 @@ void WebRtcTransport::pushVideoFrame(const std::uint8_t* bgra,
         }
     }
 
-    auto buffer = ::webrtc::I420Buffer::Create(width, height);
-    if (!buffer) return;
+    // Optional downscale before encode: libwebrtc encodes whatever resolution
+    // we hand it, so a smaller target cuts encoder CPU and uplink bitrate.
+    int outWidth = width;
+    int outHeight = height;
+    const int targetW = impl_->targetWidth.load(std::memory_order_relaxed);
+    const int targetH = impl_->targetHeight.load(std::memory_order_relaxed);
+    if (targetW > 0 && targetH > 0) {
+        const double scale = std::min(
+            static_cast<double>(targetW) / width,
+            static_cast<double>(targetH) / height);
+        if (scale < 1.0) {
+            outWidth = std::max(2, (static_cast<int>(width * scale)) & ~1);
+            outHeight = std::max(2, (static_cast<int>(height * scale)) & ~1);
+        }
+    }
 
     // bgraToI420 writes a tightly packed I420 layout; I420Buffer strides may
     // differ, so convert into a scratch buffer then copy plane-by-plane.
@@ -502,22 +523,40 @@ void WebRtcTransport::pushVideoFrame(const std::uint8_t* bgra,
     const std::uint8_t* srcY = scratch.data();
     const std::uint8_t* srcU = srcY + ySize;
     const std::uint8_t* srcV = srcU + uvSize;
-    for (int y = 0; y < height; ++y) {
-        std::memcpy(buffer->MutableDataY() + static_cast<size_t>(y) * buffer->StrideY(),
-                    srcY + static_cast<size_t>(y) * width, width);
-    }
-    for (int y = 0; y < height / 2; ++y) {
-        const int cw = width / 2;
-        std::memcpy(buffer->MutableDataU() + static_cast<size_t>(y) * buffer->StrideU(),
-                    srcU + static_cast<size_t>(y) * cw, cw);
-        std::memcpy(buffer->MutableDataV() + static_cast<size_t>(y) * buffer->StrideV(),
-                    srcV + static_cast<size_t>(y) * cw, cw);
+
+    auto buffer = ::webrtc::I420Buffer::Create(outWidth, outHeight);
+    if (!buffer) return;
+
+    if (outWidth == width && outHeight == height) {
+        for (int y = 0; y < height; ++y) {
+            std::memcpy(buffer->MutableDataY() + static_cast<size_t>(y) * buffer->StrideY(),
+                        srcY + static_cast<size_t>(y) * width, width);
+        }
+        for (int y = 0; y < height / 2; ++y) {
+            const int cw = width / 2;
+            std::memcpy(buffer->MutableDataU() + static_cast<size_t>(y) * buffer->StrideU(),
+                        srcU + static_cast<size_t>(y) * cw, cw);
+            std::memcpy(buffer->MutableDataV() + static_cast<size_t>(y) * buffer->StrideV(),
+                        srcV + static_cast<size_t>(y) * cw, cw);
+        }
+    } else {
+        libyuv::I420Scale(srcY, width, srcU, width / 2, srcV, width / 2,
+                          width, height,
+                          buffer->MutableDataY(), buffer->StrideY(),
+                          buffer->MutableDataU(), buffer->StrideU(),
+                          buffer->MutableDataV(), buffer->StrideV(),
+                          outWidth, outHeight, libyuv::kFilterLinear);
     }
 
     const auto nowUs = std::chrono::duration_cast<std::chrono::microseconds>(
         std::chrono::steady_clock::now().time_since_epoch()).count();
     ::webrtc::VideoFrame frame(buffer, ::webrtc::kVideoRotation_0, nowUs);
     impl_->videoSource->DeliverFrame(frame);
+}
+
+void WebRtcTransport::setTargetResolution(int width, int height) {
+    impl_->targetWidth.store(width, std::memory_order_relaxed);
+    impl_->targetHeight.store(height, std::memory_order_relaxed);
 }
 
 void WebRtcTransport::pushAudio(const std::int16_t* pcm, std::uint32_t samples) {
