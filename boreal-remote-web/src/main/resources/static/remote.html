@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boreal Remote — Desktop</title>
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/remote.css">
+</head>
+<body>
+    <main class="remote">
+        <header class="remote__header">
+            <h1>Desktop Remoto</h1>
+            <span id="connStatus" class="remote__status remote__status--off">Desconectado</span>
+        </header>
+
+        <section class="remote__screen" id="screen">
+            <video id="remoteVideo" autoplay playsinline muted></video>
+            <audio id="remoteAudio" autoplay></audio>
+            <p id="screenMessage">Conectando…</p>
+        </section>
+
+        <section class="remote__panel">
+            <div class="remote__group">
+                <h2>Gamepad</h2>
+                <p id="gamepadStatus">Nenhum controle detectado</p>
+            </div>
+            <div class="remote__group">
+                <h2>Sessão</h2>
+                <p id="sessionInfo">—</p>
+                <button id="btnEnd" class="remote__button remote__button--danger">Encerrar sessão</button>
+            </div>
+            <div class="remote__group">
+                <h2>Aplicações</h2>
+                <ul id="appList" class="remote__apps"></ul>
+            </div>
+        </section>
+
+        <footer class="remote__footer">
+            <a href="/">← Dashboard</a>
+            <span id="lastEvent">—</span>
+        </footer>
+    </main>
+
+    <script type="module" src="/js/remote.js"></script>
+</body>
+</html>

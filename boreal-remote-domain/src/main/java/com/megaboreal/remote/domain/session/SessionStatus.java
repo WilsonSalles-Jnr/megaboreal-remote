@@ -17,7 +17,7 @@ public enum SessionStatus {
     private static final Map<SessionStatus, Set<SessionStatus>> TRANSITIONS = Map.of(
             CREATED, EnumSet.of(AUTHENTICATED, FAILED),
             AUTHENTICATED, EnumSet.of(CONNECTING, CLOSING, FAILED),
-            CONNECTING, EnumSet.of(STREAMING, FAILED),
+            CONNECTING, EnumSet.of(STREAMING, CLOSING, FAILED),
             STREAMING, EnumSet.of(RECONNECTING, CLOSING, FAILED),
             RECONNECTING, EnumSet.of(STREAMING, CLOSING, FAILED),
             CLOSING, EnumSet.of(CLOSED, FAILED),

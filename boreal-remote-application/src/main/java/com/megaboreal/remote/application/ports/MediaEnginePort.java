@@ -2,6 +2,9 @@ package com.megaboreal.remote.application.ports;
 
 import com.megaboreal.remote.domain.media.MediaStatus;
 import com.megaboreal.remote.domain.media.StreamingConfiguration;
+import com.megaboreal.remote.domain.media.WebRtcSignal;
+
+import java.util.function.Consumer;
 
 public interface MediaEnginePort {
 
@@ -12,6 +15,20 @@ public interface MediaEnginePort {
     void restart(StreamingConfiguration configuration);
 
     MediaEngineStatus status();
+
+    /**
+     * Forwards a WebRTC signaling message (SDP offer/answer, ICE candidate)
+     * to the native engine. No-op when the engine does not support it yet.
+     */
+    default void sendSignal(WebRtcSignal signal) {
+    }
+
+    /**
+     * Registers a listener for engine-originated signaling events
+     * (answers, ICE candidates, failures). Replaces any previous listener.
+     */
+    default void setSignalListener(Consumer<WebRtcSignal> listener) {
+    }
 
     record MediaEngineStatus(MediaStatus status, boolean video, boolean audio, String lastError) {
     }
