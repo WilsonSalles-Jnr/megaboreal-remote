@@ -1,6 +1,7 @@
 package com.megaboreal.remote.infrastructure.config;
 
 import com.megaboreal.remote.application.ports.ApplicationLauncherPort;
+import com.megaboreal.remote.application.ports.GamepadAutomationPort;
 import com.megaboreal.remote.application.ports.InputAutomationPort;
 import com.megaboreal.remote.application.ports.SessionPort;
 import com.megaboreal.remote.application.ports.MediaEnginePort;
@@ -8,6 +9,8 @@ import com.megaboreal.remote.application.service.InputCommandService;
 import com.megaboreal.remote.infrastructure.media.NamedPipeMediaEngineAdapter;
 import com.megaboreal.remote.infrastructure.session.InMemorySessionService;
 import com.megaboreal.remote.infrastructure.windows.input.JnaSendInputAdapter;
+import com.megaboreal.remote.infrastructure.windows.gamepad.NoopGamepadAdapter;
+import com.megaboreal.remote.infrastructure.windows.gamepad.ViGEmX360GamepadAdapter;
 import com.megaboreal.remote.infrastructure.windows.process.ConfigApplicationLauncher;
 import com.megaboreal.remote.domain.exception.DomainException;
 import com.megaboreal.remote.domain.media.StreamingConfiguration;
@@ -61,11 +64,26 @@ public class InfrastructureConfig {
         return new JnaSendInputAdapter();
     }
 
+    @Bean(destroyMethod = "close")
+    public GamepadAutomationPort gamepadAutomationPort(BorealProperties properties) {
+        String mode = properties.getGamepad().getMode();
+        if ("disabled".equalsIgnoreCase(mode) || "none".equalsIgnoreCase(mode)) {
+            return new NoopGamepadAdapter();
+        }
+        if ("vigem-x360".equalsIgnoreCase(mode)) {
+            return new ViGEmX360GamepadAdapter(properties.getGamepad().getLibrary());
+        }
+        log.warn("Unknown gamepad mode '{}'; virtual controller disabled", mode);
+        return new NoopGamepadAdapter();
+    }
+
     @Bean
     public SessionPort sessionPort(InputAutomationPort inputAutomationPort,
+                                   GamepadAutomationPort gamepadAutomationPort,
                                    BorealProperties properties) {
         return new InMemorySessionService(
-                inputAutomationPort, properties.getSession().getMaxControllerSessions());
+                inputAutomationPort, gamepadAutomationPort,
+                properties.getSession().getMaxControllerSessions());
     }
 
     @Bean
@@ -80,9 +98,12 @@ public class InfrastructureConfig {
 
     @Bean
     public InputCommandService inputCommandService(InputAutomationPort inputAutomationPort,
+                                                   GamepadAutomationPort gamepadAutomationPort,
                                                    SessionPort sessionPort,
                                                    BorealProperties properties) {
         return new InputCommandService(
-                inputAutomationPort, sessionPort, properties.getInput().getMaxEventsPerSecond());
+                inputAutomationPort, gamepadAutomationPort, sessionPort,
+                properties.getInput().getMaxEventsPerSecond(),
+                properties.getGamepad().getMaxEventsPerSecond());
     }
 }

@@ -34,6 +34,7 @@ O usuário deverá conseguir:
 | Transporte de mídia | WebRTC |
 | Comunicação de comandos | WebSocket seguro |
 | Automação Windows | User32 / SendInput, integrada por JNA |
+| Controle virtual XInput | Gamepad API → `GAMEPAD_STATE` → adaptador ViGEmBus (protótipo) |
 | Engine de mídia | Processo nativo C++ |
 | Resolução inicial | 1920 × 1080 |
 | Taxa inicial | 30 FPS |
@@ -60,13 +61,12 @@ O usuário deverá conseguir:
 
 - Acesso pela internet ou relay em nuvem.
 - Multiusuário com controle simultâneo.
-- Driver de controle virtual XInput.
 - Contorno de UAC, telas seguras ou mecanismos de proteção do Windows.
 - Captura garantida de conteúdo protegido por DRM.
 - Execução arbitrária de comandos ou scripts enviados pelo navegador.
-- Suporte garantido a jogos que exigem controle XInput nativo.
+- Compatibilidade garantida com todos os jogos e mecanismos de anti-cheat.
 
-A primeira versão deve priorizar controle do desktop e aplicações. A compatibilidade com jogos via controle virtual será uma evolução separada.
+A primeira versão deve priorizar jogos e aplicações compatíveis com controle Xbox via dispositivo virtual. Mouse/teclado via `SendInput` permanece como modo desktop secundário.
 
 ## 3. Arquitetura
 
@@ -816,6 +816,16 @@ Exibir no dashboard de diagnóstico:
 - Criar launcher por allowlist.
 
 **Aceite:** controlar o desktop pelo Xbox sem streaming.
+
+### Fase 3.5 — Controle virtual XInput
+
+- Enviar `GAMEPAD_STATE` com eixos, botões e timestamp.
+- Criar porta `GamepadAutomationPort`.
+- Implementar adaptador ViGEmBus/Xbox 360 como protótipo.
+- Validar botões, analógicos e gatilhos em um teste de gamepad no Windows.
+- Documentar substituição por driver mantido antes de distribuição.
+
+**Aceite:** um jogo ou utilitário de teste reconhece o controle virtual como Xbox 360.
 
 ### Fase 4 — Captura e encoder
 

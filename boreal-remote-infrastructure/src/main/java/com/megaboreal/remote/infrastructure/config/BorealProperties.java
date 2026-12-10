@@ -11,6 +11,7 @@ public class BorealProperties {
     private final Network network = new Network();
     private final Streaming streaming = new Streaming();
     private final Input input = new Input();
+    private final Gamepad gamepad = new Gamepad();
     private final Session session = new Session();
     private final NativeEngine nativeEngine = new NativeEngine();
     private List<ApplicationEntry> applications = new ArrayList<>();
@@ -25,6 +26,10 @@ public class BorealProperties {
 
     public Input getInput() {
         return input;
+    }
+
+    public Gamepad getGamepad() {
+        return gamepad;
     }
 
     public Session getSession() {
@@ -98,6 +103,19 @@ public class BorealProperties {
         public void setMouseSensitivity(double mouseSensitivity) { this.mouseSensitivity = mouseSensitivity; }
         public double getDeadzone() { return deadzone; }
         public void setDeadzone(double deadzone) { this.deadzone = deadzone; }
+        public int getMaxEventsPerSecond() { return maxEventsPerSecond; }
+        public void setMaxEventsPerSecond(int maxEventsPerSecond) { this.maxEventsPerSecond = maxEventsPerSecond; }
+    }
+
+    public static class Gamepad {
+        private String mode = "vigem-x360";
+        private String library = "vigemclient";
+        private int maxEventsPerSecond = 120;
+
+        public String getMode() { return mode; }
+        public void setMode(String mode) { this.mode = mode; }
+        public String getLibrary() { return library; }
+        public void setLibrary(String library) { this.library = library; }
         public int getMaxEventsPerSecond() { return maxEventsPerSecond; }
         public void setMaxEventsPerSecond(int maxEventsPerSecond) { this.maxEventsPerSecond = maxEventsPerSecond; }
     }

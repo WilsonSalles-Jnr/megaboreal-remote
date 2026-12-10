@@ -1,8 +1,8 @@
 # Boreal Remote
 
-Acesso remoto à área de trabalho Windows pela rede local. O computador Windows atua como host e o Xbox Series S como cliente, acessando a aplicação pelo navegador Microsoft Edge do console.
+Aplicação para acessar jogos e a área de trabalho Windows pela rede local. O computador Windows atua como host e o Xbox Series S como cliente, acessando a aplicação pelo navegador Microsoft Edge do console. O foco principal é transmitir vídeo/áudio e enviar o estado do gamepad para um controle virtual XInput no host.
 
-> **Status:** Fase 1–2 implementadas. Dashboard, endpoint de status e página de diagnóstico de gamepad disponíveis. Pareamento, controle e streaming ainda não implementados.
+> **Status:** dashboard, diagnóstico de gamepad, controle por `SendInput`, engine nativa e sinalização WebRTC implementados. O modo principal agora é gamepad → controle virtual XInput; áudio WebRTC e pareamento ainda estão pendentes.
 
 ## Arquitetura
 
@@ -10,11 +10,12 @@ Acesso remoto à área de trabalho Windows pela rede local. O computador Windows
 |---|---|
 | Backend | Java 21 + Spring Boot 4.x (Maven multi-module) |
 | Frontend | HTML/CSS/JS estático (servido pelo backend) |
-| Captura de vídeo | Windows Desktop Duplication API (DXGI) — engine C++ (pendente) |
-| Captura de áudio | WASAPI Loopback — engine C++ (pendente) |
-| Mídia | WebRTC — H.264 + Opus (pendente) |
-| Comandos | WebSocket seguro (pendente) |
-| Automação Windows | User32 / SendInput via JNA (pendente) |
+| Captura de vídeo | Windows Desktop Duplication API (DXGI) — engine C++ |
+| Captura de áudio | WASAPI Loopback — engine C++ (PCM capturado; feed WebRTC pendente) |
+| Mídia | WebRTC — sinalização implementada; vídeo em validação, áudio pendente |
+| Comandos | WebSocket (autenticação/HTTPS pendentes) |
+| Automação Windows | User32 / SendInput via JNA (modo desktop) |
+| Controle de jogos | Gamepad API → `GAMEPAD_STATE` → controle virtual XInput |
 
 ## Módulos
 
@@ -79,7 +80,31 @@ Acesse `/gamepad.html` (botão **Diagnóstico** no dashboard) para validar se o 
 - Eixos e botões em tempo real
 - Log de conexão/desconexão e eventos de foco/visibilidade
 
-> **Atenção:** se a página indicar que a Gamepad API não está disponível, o controle do console não poderá ser lido pela web — isso é uma limitação do Edge no Xbox e deve ser documentada antes de implementar o controle remoto.
+> **Atenção:** se a página indicar que a Gamepad API não está disponível, o controle do console não poderá ser lido pela web — isso é uma limitação do Edge no Xbox e deve ser documentada antes de depender do controle remoto.
+
+### Sessão remota
+
+`/remote.html` é o modo principal para jogos: o frontend envia `GAMEPAD_STATE` com eixos/botões em tempo real e o host traduz esse estado para um controle virtual XInput.
+
+Para o modo legado de desktop (mouse/teclado via `SendInput`), use:
+
+```text
+/remote.html?mode=desktop
+```
+
+### Controle virtual XInput
+
+O modo `vigem-x360` usa ViGEmBus para criar um controle Xbox 360 virtual. É necessário instalar o ViGEmBus no host e disponibilizar `vigemclient.dll` para o JNA — neste checkout de desenvolvimento, a DLL compilada está em `native/vigemclient.dll` e `boreal.gamepad.library` aponta para ela. Para desativar o controle virtual, configure:
+
+```yaml
+boreal:
+  gamepad:
+    mode: disabled
+```
+
+ViGEmBus está arquivado/upstream EOL; trate esse adaptador como protótipo e avalie uma alternativa mantida antes de distribuição.
+
+Neste checkout, `native/vigemclient.dll` foi compilada localmente a partir do `ViGEmClient` v1.21.222.0 (`Release_DLL|x64`) e copiada para `native/`. Em outra máquina, instale o driver pelo winget (`ViGEm.ViGEmBus`) e aponte `boreal.gamepad.library` para uma `vigemclient.dll` compatível.
 
 ## API
 
@@ -120,6 +145,10 @@ boreal:
     video-codec: H264
     video-bitrate: 6000000
     audio-enabled: true
+  gamepad:
+    mode: vigem-x360   # disabled | vigem-x360
+    library: ./native/vigemclient.dll
+    max-events-per-second: 120
   session:
     max-controller-sessions: 1
 ```
@@ -162,9 +191,10 @@ Ele implementa o mesmo protocolo (`START_STREAM`, `STOP_STREAM`, `GET_STATUS`, `
 
 - **HTTP apenas** — HTTPS será adicionado antes de depender de APIs que exigem contexto seguro.
 - **Sem pareamento ainda** — qualquer dispositivo na LAN pode criar sessão (pareamento é Fase 6).
-- **Sem vídeo real ainda** — a engine C++ está escrita mas não compilada nesta máquina (falta MSVC/CMake); o fake-engine simula o protocolo.
-- **Sinalização WebRTC implementada** — `/remote.html` já cria `RTCPeerConnection` e troca SDP/ICE via `/ws/remote` → pipe → engine; falta apenas a engine real com libwebrtc (`BOREAL_WEBRTC=ON`) para a mídia fluir de fato.
-- **Controle já funciona** — `/remote.html` envia mouse/teclado/gamepad via WebSocket + SendInput (Fase 3).
+- **Vídeo WebRTC em validação** — a engine nativa compilada com `BOREAL_WEBRTC=ON` existe, mas a reprodução no Xbox ainda precisa ser confirmada.
+- **Áudio WebRTC pendente** — WASAPI captura PCM, mas `WebRtcTransport::pushAudio()` ainda não alimenta a track; o áudio pode sair como silêncio.
+- **Controle virtual é protótipo** — `vigem-x360` depende de ViGEmBus/EOL; compatibilidade com jogos e anti-cheat não está garantida.
+- **Modo desktop preservado** — `/remote.html?mode=desktop` continua enviando mouse/teclado via `SendInput`.
 
 ## Documentação
 

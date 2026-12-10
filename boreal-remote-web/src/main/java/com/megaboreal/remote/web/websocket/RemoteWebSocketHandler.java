@@ -5,6 +5,7 @@ import tools.jackson.databind.ObjectMapper;
 import com.megaboreal.remote.application.service.InputCommandService;
 import com.megaboreal.remote.application.ports.SessionPort;
 import com.megaboreal.remote.domain.exception.DomainException;
+import com.megaboreal.remote.domain.input.GamepadState;
 import com.megaboreal.remote.domain.input.KeyCode;
 import com.megaboreal.remote.domain.input.MouseButton;
 import com.megaboreal.remote.domain.session.SessionId;
@@ -17,6 +18,8 @@ import org.springframework.web.socket.handler.TextWebSocketHandler;
 
 import java.io.IOException;
 import java.net.URI;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -34,6 +37,7 @@ public class RemoteWebSocketHandler extends TextWebSocketHandler {
     private final InputCommandService inputCommands;
     private final SignalingRelay signaling;
     private final ObjectMapper objectMapper;
+    private final java.util.Map<SessionId, Long> gamepadMessages = new java.util.concurrent.ConcurrentHashMap<>();
 
     public RemoteWebSocketHandler(SessionPort sessions,
                                   InputCommandService inputCommands,
@@ -78,6 +82,7 @@ public class RemoteWebSocketHandler extends TextWebSocketHandler {
         try {
             dispatch(session, sessionId, objectMapper.readTree(payload));
         } catch (DomainException e) {
+            log.info("WS DomainException: {}", e.getMessage());
             sendError(session, "ERROR", e.getMessage());
         } catch (Exception e) {
             log.warn("Malformed WS message", e);
@@ -96,6 +101,17 @@ public class RemoteWebSocketHandler extends TextWebSocketHandler {
         }
         String type = msg.path("type").asText(null);
         JsonNode body = msg.path("payload");
+        if (type != null && (type.startsWith("MOUSE") || type.equals("KEYBOARD")
+                || type.equals("SCROLL"))) {
+            log.info("INPUT {} session={} body={}", type, sessionId, body);
+        } else if ("GAMEPAD_STATE".equals(type)) {
+            long count = gamepadMessages.merge(sessionId, 1L, Long::sum);
+            if (count == 1 || count % 120 == 0) {
+                log.info("GAMEPAD_STATE session={} count={} axes={} buttons={}",
+                        sessionId, count,
+                        body.path("axes").toString(), body.path("buttons").toString());
+            }
+        }
 
         switch (type == null ? "" : type) {
             case "MOUSE_MOVE" -> inputCommands.moveMouse(
@@ -110,7 +126,7 @@ public class RemoteWebSocketHandler extends TextWebSocketHandler {
                     body.path("pressed").asBoolean());
             case "SCROLL" -> inputCommands.scroll(
                     sessionId, finite(body, "deltaX"), finite(body, "deltaY"));
-            case "GAMEPAD_STATE" -> { /* telemetry only; nothing to dispatch */ }
+            case "GAMEPAD_STATE" -> inputCommands.gamepadState(sessionId, gamepadState(body));
             case "RELEASE_ALL" -> inputCommands.releaseAll(sessionId);
             case "WEBRTC_SIGNAL" -> signaling.toEngine(body);
             default -> throw new DomainException("unknown message type");
@@ -125,6 +141,40 @@ public class RemoteWebSocketHandler extends TextWebSocketHandler {
         return value;
     }
 
+    private static GamepadState gamepadState(JsonNode body) {
+        List<Float> axes = floatArray(body.path("axes"), 16);
+        List<Float> buttons = floatArray(body.path("buttons"), 32);
+        JsonNode sampled = body.path("sampledAtMillis");
+        long sampledAt = sampled.isNumber()
+                ? Math.max(0, sampled.asLong()) : System.currentTimeMillis();
+        return new GamepadState(
+                Math.max(0, body.path("gamepadIndex").asInt(0)),
+                axes,
+                buttons,
+                sampledAt);
+    }
+
+    private static List<Float> floatArray(JsonNode node, int maxSize) {
+        List<Float> values = new ArrayList<>();
+        if (!node.isArray()) {
+            return values;
+        }
+        for (JsonNode item : node) {
+            if (values.size() >= maxSize) {
+                break;
+            }
+            if (!item.isNumber()) {
+                throw new DomainException("invalid gamepad numeric value");
+            }
+            float value = item.floatValue();
+            if (!Float.isFinite(value)) {
+                throw new DomainException("invalid gamepad numeric value");
+            }
+            values.add(value);
+        }
+        return values;
+    }
+
     @Override
     public void afterConnectionClosed(WebSocketSession session, CloseStatus status) {
         SessionId sessionId = (SessionId) session.getAttributes().get("sessionId");
@@ -132,6 +182,7 @@ public class RemoteWebSocketHandler extends TextWebSocketHandler {
             inputCommands.releaseAll(sessionId);
             sessions.closeSession(sessionId);
             signaling.detach(sessionId);
+            gamepadMessages.remove(sessionId);
             log.info("Control channel closed for session {}", sessionId);
         }
     }

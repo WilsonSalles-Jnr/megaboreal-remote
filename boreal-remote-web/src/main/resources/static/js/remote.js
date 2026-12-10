@@ -2,6 +2,7 @@ const DEADZONE = 0.18;
 const MOUSE_SPEED = 22;   // pixels per frame at full deflection
 const SCROLL_SPEED = 6;   // scroll units per frame
 const PROTOCOL_VERSION = 1;
+const desktopInput = new URLSearchParams(location.search).get("mode") === "desktop";
 
 const els = {
     connStatus: document.getElementById("connStatus"),
@@ -20,6 +21,9 @@ let ws = null;
 let sessionId = null;
 let sessionActive = false;
 let pc = null; // RTCPeerConnection
+let gamepadTxCount = 0;
+let webrtcRestartTimer = null;
+let webrtcRestartAttempts = 0;
 const pressedState = new Map(); // "type:detail" -> true
 
 function setStatus(text, tone) {
@@ -27,7 +31,7 @@ function setStatus(text, tone) {
     els.connStatus.className = `remote__status remote__status--${tone}`;
 }
 
-function send(type, payload) {
+function send(type, payload, quiet = false) {
     if (!ws || ws.readyState !== WebSocket.OPEN) return;
     ws.send(JSON.stringify({
         version: PROTOCOL_VERSION,
@@ -35,7 +39,9 @@ function send(type, payload) {
         sessionId,
         payload,
     }));
-    els.lastEvent.textContent = `${type} · ${new Date().toLocaleTimeString("pt-BR")}`;
+    if (!quiet) {
+        els.lastEvent.textContent = `${type} · ${new Date().toLocaleTimeString("pt-BR")}`;
+    }
 }
 
 function releaseAll() {
@@ -53,7 +59,14 @@ async function startSession() {
             els.screenMessage.textContent = "O computador já está sendo controlado.";
             return;
         }
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (!res.ok) {
+            let detail = `HTTP ${res.status}`;
+            try {
+                const body = await res.text();
+                if (body) detail += ` — ${body.slice(0, 160)}`;
+            } catch { /* ignore */ }
+            throw new Error(detail);
+        }
         const data = await res.json();
         sessionId = data.sessionId;
         els.sessionInfo.textContent = sessionId.slice(0, 8) + "…";
@@ -61,8 +74,10 @@ async function startSession() {
         connectWs();
         loadApplications();
     } catch (err) {
+        console.error("session start failed", err);
         setStatus("Erro", "err");
-        els.screenMessage.textContent = "Não foi possível iniciar a sessão.";
+        els.screenMessage.textContent =
+            `Não foi possível iniciar a sessão: ${err?.message ?? "erro desconhecido"}`;
     }
 }
 
@@ -153,9 +168,13 @@ async function startWebRtc() {
             }
         };
         pc.onconnectionstatechange = () => {
-            els.lastEvent.textContent = `WebRTC: ${pc.connectionState}`;
-            if (pc.connectionState === "connected") {
+            const state = pc.connectionState;
+            els.lastEvent.textContent = `WebRTC: ${state}`;
+            if (state === "connected") {
+                webrtcRestartAttempts = 0;
                 els.screenMessage.textContent = "";
+            } else if ((state === "failed" || state === "disconnected") && sessionActive) {
+                scheduleWebRtcRestart();
             }
         };
 
@@ -184,14 +203,33 @@ async function handleEngineSignal(p) {
                 sdpMLineIndex: p.sdpMLineIndex,
             });
         } else if (p.kind === "FAILED") {
-            els.lastEvent.textContent = "Engine WebRTC falhou";
+            els.lastEvent.textContent = "Engine WebRTC falhou — reconectando…";
+            scheduleWebRtcRestart();
         }
     } catch (err) {
         els.lastEvent.textContent = `Sinalização: ${err.message}`;
     }
 }
 
+function scheduleWebRtcRestart() {
+    if (webrtcRestartTimer) return;
+    webrtcRestartAttempts++;
+    const delay = Math.min(8000, 1500 * webrtcRestartAttempts);
+    els.lastEvent.textContent = `WebRTC caiu — reconectando em ${Math.round(delay / 1000)}s…`;
+    webrtcRestartTimer = setTimeout(() => {
+        webrtcRestartTimer = null;
+        // A transient "disconnected" may have recovered on its own.
+        if (pc && pc.connectionState === "connected") return;
+        teardownWebRtc();
+        startWebRtc();
+    }, delay);
+}
+
 function teardownWebRtc() {
+    if (webrtcRestartTimer) {
+        clearTimeout(webrtcRestartTimer);
+        webrtcRestartTimer = null;
+    }
     if (pc) {
         pc.close();
         pc = null;
@@ -248,13 +286,48 @@ function sendEdge(key, type, payload) {
     }
 }
 
+function clamp01(value) {
+    return Math.max(0, Math.min(1, Number.isFinite(value) ? value : 0));
+}
+
+function gamepadPayload(pad) {
+    return {
+        gamepadIndex: pad.index,
+        axes: Array.from(pad.axes ?? []).map((value) =>
+            Math.max(-1, Math.min(1, Number.isFinite(value) ? value : 0))),
+        buttons: Array.from(pad.buttons ?? []).map((button) =>
+            clamp01(button?.value ?? (button?.pressed ? 1 : 0))),
+        sampledAtMillis: Date.now(),
+    };
+}
+
+function sendGamepadState(pad) {
+    send("GAMEPAD_STATE", gamepadPayload(pad), true);
+}
+
 function poll() {
-    const pad = navigator.getGamepads?.().find(Boolean);
-    els.gamepadStatus.textContent = pad
-        ? `Detectado: ${pad.id}`
-        : "Nenhum controle detectado";
+    const api = typeof navigator.getGamepads;
+    const pads = api === "function" ? navigator.getGamepads() : [];
+    const pad = pads ? Array.from(pads).find(Boolean) : null;
+    let statusText;
+    if (api !== "function") {
+        statusText = "Gamepad API indisponível neste navegador";
+    } else {
+        statusText = pad
+            ? `Detectado: ${pad.id}`
+            : `Nenhum controle detectado (pads=${pads ? pads.length : "?"})`;
+    }
 
     if (pad && ws && ws.readyState === WebSocket.OPEN) {
+        sendGamepadState(pad);
+        gamepadTxCount++;
+        if (gamepadTxCount % 30 === 0) {
+            statusText += ` · TX ${gamepadTxCount}`;
+        }
+    }
+    els.gamepadStatus.textContent = statusText;
+
+    if (desktopInput && pad && ws && ws.readyState === WebSocket.OPEN) {
         const [lx, ly, rx, ry] = pad.axes;
         const mx = axisValue(lx) * MOUSE_SPEED;
         const my = axisValue(ly) * MOUSE_SPEED;

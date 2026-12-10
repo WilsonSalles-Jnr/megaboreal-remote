@@ -7,6 +7,13 @@ server:
 spring:
   application:
     name: boreal-remote
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          # Xbox Edge caches aggressively; always revalidate static assets so
+          # remote.js updates reach the console without manual cache clears.
+          no-store: true
 
 boreal:
   network:
@@ -25,6 +32,12 @@ boreal:
     enabled: true
     mouse-sensitivity: 1.0
     deadzone: 0.15
+    max-events-per-second: 120
+  gamepad:
+    # vigem-x360 requires ViGEmBus + vigemclient.dll on the host.
+    # Use "disabled" to keep only desktop mouse/keyboard input.
+    mode: vigem-x360
+    library: ./native/vigemclient.dll
     max-events-per-second: 120
   session:
     max-controller-sessions: 1

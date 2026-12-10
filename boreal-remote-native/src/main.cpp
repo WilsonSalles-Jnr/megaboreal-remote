@@ -70,6 +70,7 @@ struct Engine {
     // for validating the capture pipeline before WebRTC lands. Off by default.
     std::unique_ptr<boreal::media::JpegEncoder> jpegEncoder;
     std::atomic<std::int64_t> lastJpegMs{0};
+    std::atomic<std::int64_t> lastVideoPushMs{0};
     boreal::ipc::PipeWriter* eventPipe = nullptr;
 
     void sendStatus(boreal::ipc::PipeWriter& pipe, const std::string& requestId) {
@@ -139,8 +140,18 @@ void startStream(Engine& engine, boreal::ipc::PipeWriter& pipe,
 #ifdef BOREAL_WEBRTC
             // Once the peer connection is up, libwebrtc encures the raw
             // frames itself; the OpenH264 path stays as fallback/dump.
+            // DXGI delivers frames at the display refresh rate, so pace the
+            // WebRTC path to the configured fps — the BGRA->I420 conversion
+            // and libwebrtc encode are too expensive to run uncapped.
             if (engine.webrtc && engine.webrtc->connected()) {
-                engine.webrtc->pushVideoFrame(pixels, stride, width, height);
+                const int targetFps = engine.config.fps > 0 ? engine.config.fps : 30;
+                const auto nowMs = std::chrono::duration_cast<
+                    std::chrono::milliseconds>(std::chrono::steady_clock::now()
+                        .time_since_epoch()).count();
+                if (nowMs - engine.lastVideoPushMs.load() >= 1000 / targetFps) {
+                    engine.lastVideoPushMs.store(nowMs);
+                    engine.webrtc->pushVideoFrame(pixels, stride, width, height);
+                }
             } else if (engine.encoder) {
                 engine.encoder->submitFrame(pixels, stride, width, height);
             }

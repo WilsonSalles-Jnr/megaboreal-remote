@@ -1,5 +1,6 @@
 package com.megaboreal.remote.infrastructure.session;
 
+import com.megaboreal.remote.application.ports.GamepadAutomationPort;
 import com.megaboreal.remote.application.ports.InputAutomationPort;
 import com.megaboreal.remote.application.ports.SessionPort;
 import com.megaboreal.remote.domain.device.DeviceId;
@@ -25,10 +26,14 @@ public class InMemorySessionService implements SessionPort {
 
     private final Map<SessionId, RemoteSession> sessions = new ConcurrentHashMap<>();
     private final InputAutomationPort inputAutomation;
+    private final GamepadAutomationPort gamepadAutomation;
     private final int maxControllerSessions;
 
-    public InMemorySessionService(InputAutomationPort inputAutomation, int maxControllerSessions) {
+    public InMemorySessionService(InputAutomationPort inputAutomation,
+                                  GamepadAutomationPort gamepadAutomation,
+                                  int maxControllerSessions) {
         this.inputAutomation = inputAutomation;
+        this.gamepadAutomation = gamepadAutomation;
         this.maxControllerSessions = maxControllerSessions;
     }
 
@@ -65,6 +70,7 @@ public class InMemorySessionService implements SessionPort {
             }
         } finally {
             inputAutomation.releaseAll();
+            gamepadAutomation.releaseAll();
             if (session.status().canTransitionTo(SessionStatus.CLOSED)) {
                 session.transitionTo(SessionStatus.CLOSED);
             }
@@ -75,6 +81,7 @@ public class InMemorySessionService implements SessionPort {
     @Override
     public void releaseAllInputs(SessionId sessionId) {
         inputAutomation.releaseAll();
+        gamepadAutomation.releaseAll();
     }
 
     @Override

@@ -3,13 +3,17 @@ package com.megaboreal.remote.infrastructure.windows.input;
 import com.megaboreal.remote.application.ports.InputAutomationPort;
 import com.megaboreal.remote.domain.input.KeyCode;
 import com.megaboreal.remote.domain.input.MouseButton;
-import com.sun.jna.platform.win32.BaseTSD;
-import com.sun.jna.platform.win32.User32;
+import com.sun.jna.Library;
+import com.sun.jna.Native;
+import com.sun.jna.Pointer;
+import com.sun.jna.Structure;
+import com.sun.jna.Union;
 import com.sun.jna.platform.win32.WinDef;
-import com.sun.jna.platform.win32.WinUser;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -54,8 +58,74 @@ public class JnaSendInputAdapter implements InputAutomationPort {
     private static final int VK_LALT = 0xA4;
     private static final int VK_LWIN = 0x5B;
 
-    private final User32 user32 = User32.INSTANCE;
-    private final int inputStructSize = new WinUser.INPUT().size();
+    /**
+     * Custom SendInput mapping. JNA's WinUser.INPUT lays out the union at
+     * offset 4 on x64 (ULONG_PTR lacks pointer alignment), so Windows reads
+     * dwFlags from the wrong offset and silently drops every event. Using
+     * Pointer for dwExtraInfo restores the native 8-byte alignment.
+     */
+    public interface User32Ex extends Library {
+        User32Ex INSTANCE = Native.load("user32", User32Ex.class);
+
+        WinDef.DWORD SendInput(WinDef.DWORD nInputs, BorealInput[] pInputs, int cbSize);
+    }
+
+    public static class BorealMouseInput extends Structure {
+        public WinDef.LONG dx;
+        public WinDef.LONG dy;
+        public WinDef.DWORD mouseData;
+        public WinDef.DWORD dwFlags;
+        public WinDef.DWORD time;
+        public Pointer dwExtraInfo;
+
+        @Override
+        protected List<String> getFieldOrder() {
+            return Arrays.asList("dx", "dy", "mouseData", "dwFlags", "time", "dwExtraInfo");
+        }
+    }
+
+    public static class BorealKeybdInput extends Structure {
+        public WinDef.WORD wVk;
+        public WinDef.WORD wScan;
+        public WinDef.DWORD dwFlags;
+        public WinDef.DWORD time;
+        public Pointer dwExtraInfo;
+
+        @Override
+        protected List<String> getFieldOrder() {
+            return Arrays.asList("wVk", "wScan", "dwFlags", "time", "dwExtraInfo");
+        }
+    }
+
+    public static class BorealInputUnion extends Union {
+        public BorealMouseInput mi;
+        public BorealKeybdInput ki;
+
+        public BorealInputUnion() {
+            mi = new BorealMouseInput();
+            ki = new BorealKeybdInput();
+        }
+    }
+
+    public static class BorealInput extends Structure {
+        public static final int INPUT_MOUSE = 0;
+        public static final int INPUT_KEYBOARD = 1;
+
+        public WinDef.DWORD type;
+        public BorealInputUnion input;
+
+        public BorealInput() {
+            input = new BorealInputUnion();
+        }
+
+        @Override
+        protected List<String> getFieldOrder() {
+            return Arrays.asList("type", "input");
+        }
+    }
+
+    private final User32Ex user32 = User32Ex.INSTANCE;
+    private final int inputStructSize = new BorealInput().size();
 
     private final Set<KeyCode> pressedKeys = ConcurrentHashMap.newKeySet();
     private final Set<MouseButton> pressedButtons = ConcurrentHashMap.newKeySet();
@@ -144,39 +214,44 @@ public class JnaSendInputAdapter implements InputAutomationPort {
         pressedKeys.clear();
     }
 
-    private WinUser.INPUT mouseInput(int dx, int dy, int mouseData, int flags) {
-        WinUser.INPUT input = new WinUser.INPUT();
-        input.type = new WinDef.DWORD(WinUser.INPUT.INPUT_MOUSE);
-        input.input = new WinUser.INPUT.INPUT_UNION();
-        input.input.mi = new WinUser.MOUSEINPUT();
+    private BorealInput mouseInput(int dx, int dy, int mouseData, int flags) {
+        BorealInput input = new BorealInput();
+        input.type = new WinDef.DWORD(BorealInput.INPUT_MOUSE);
         input.input.mi.dx = new WinDef.LONG(dx);
         input.input.mi.dy = new WinDef.LONG(dy);
         input.input.mi.mouseData = new WinDef.DWORD(mouseData);
         input.input.mi.dwFlags = new WinDef.DWORD(flags);
         input.input.mi.time = new WinDef.DWORD(0);
-        input.input.mi.dwExtraInfo = new BaseTSD.ULONG_PTR(0);
+        input.input.mi.dwExtraInfo = null;
+        input.input.setType(BorealMouseInput.class);
         return input;
     }
 
-    private WinUser.INPUT keyInput(int vk, int flags) {
-        WinUser.INPUT input = new WinUser.INPUT();
-        input.type = new WinDef.DWORD(WinUser.INPUT.INPUT_KEYBOARD);
-        input.input = new WinUser.INPUT.INPUT_UNION();
-        input.input.ki = new WinUser.KEYBDINPUT();
+    private BorealInput keyInput(int vk, int flags) {
+        BorealInput input = new BorealInput();
+        input.type = new WinDef.DWORD(BorealInput.INPUT_KEYBOARD);
         input.input.ki.wVk = new WinDef.WORD(vk);
         input.input.ki.wScan = new WinDef.WORD(0);
         input.input.ki.dwFlags = new WinDef.DWORD(flags);
         input.input.ki.time = new WinDef.DWORD(0);
-        input.input.ki.dwExtraInfo = new BaseTSD.ULONG_PTR(0);
+        input.input.ki.dwExtraInfo = null;
+        input.input.setType(BorealKeybdInput.class);
         return input;
     }
 
-    private void send(WinUser.INPUT input) {
+    private void send(BorealInput input) {
         WinDef.DWORD sent = user32.SendInput(
-                new WinDef.DWORD(1), new WinUser.INPUT[]{input}, inputStructSize);
+                new WinDef.DWORD(1), new BorealInput[]{input}, inputStructSize);
+        sendCount++;
+        if (sent.intValue() != 1 || sendCount % 120 == 0) {
+            log.info("SendInput #{} sent={} lastError={}", sendCount,
+                    sent.intValue(), com.sun.jna.Native.getLastError());
+        }
         if (sent.intValue() != 1) {
             log.warn("SendInput returned {} (expected 1); input may be blocked by UIPI or focus",
                     sent.intValue());
         }
     }
+
+    private int sendCount = 0;
 }
