@@ -33,6 +33,9 @@ private:
     std::wstring pipeName_;
     std::atomic<bool> running_{false};
     std::atomic<bool> connected_{false};
+    // Set when a WriteFile fails so watchClient stops blocking the pipe
+    // handle (a synchronous ReadFile would serialize against WriteFile).
+    std::atomic<bool> dead_{false};
     HANDLE pipe_ = INVALID_HANDLE_VALUE;
     CRITICAL_SECTION writeLock_;
 };

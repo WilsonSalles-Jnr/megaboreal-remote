@@ -30,6 +30,14 @@ public interface MediaEnginePort {
     default void setSignalListener(Consumer<WebRtcSignal> listener) {
     }
 
+    /**
+     * DEV-ONLY: receives base64 JPEG frames emitted by the engine's debug
+     * MJPEG mode. Temporary validation path — production video goes through
+     * WebRTC tracks, never through this channel.
+     */
+    default void setFrameListener(Consumer<String> listener) {
+    }
+
     record MediaEngineStatus(MediaStatus status, boolean video, boolean audio, String lastError) {
     }
 }

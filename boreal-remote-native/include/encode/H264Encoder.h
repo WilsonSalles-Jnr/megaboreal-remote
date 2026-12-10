@@ -1,22 +1,20 @@
 #pragma once
 
-#include <mfapi.h>
-#include <mfidl.h>
-#include <mfobjects.h>
-#include <mftransform.h>
-#include <wrl/client.h>
 #include <atomic>
 #include <cstdint>
 #include <functional>
 #include <mutex>
 #include <string>
 #include <vector>
+#include <windows.h>
+
+class ISVCEncoder;
 
 namespace boreal::encode {
 
-// H.264 encoder backed by the Media Foundation H.264 Encoder MFT.
-// Input: NV12 frames. Output: encoded samples delivered to `onSample`
-// (Annex-B style byte stream as produced by the MFT).
+// H.264 encoder backed by OpenH264 (Cisco, BSD-2).
+// Input: BGRA frames converted to NV12. Output: Annex-B NAL units delivered
+// to `onSample` via the registered callback.
 class H264Encoder {
 public:
     using EncodedSampleCallback =
@@ -32,14 +30,14 @@ public:
     // Registers the consumer for encoded samples.
     void setEncodedSampleCallback(EncodedSampleCallback cb);
 
-    // Configures the MFT for the given stream parameters.
+    // (Re)configures the encoder for the given stream parameters.
     void configure(int width, int height, int fps, std::uint64_t bitrateBps);
 
     // Converts BGRA -> NV12 and submits one frame. Thread-safe.
     void submitFrame(const std::uint8_t* bgra, int srcStrideBytes,
                      int width, int height);
 
-    // Drains remaining output samples (call before destruction/config change).
+    // No-op for OpenH264 (frames are emitted synchronously).
     void flush();
 
     void setBitrate(std::uint64_t bitrateBps);
@@ -54,11 +52,12 @@ public:
     std::string lastError() const;
 
 private:
-    void drainOutput();
-    void deliverSample(IMFSample* sample);
     void fail(const std::string& error);
+    bool ensureDll();
+    void destroyEncoder(); // caller must hold mutex_
 
-    Microsoft::WRL::ComPtr<IMFTransform> encoder_;
+    HMODULE dll_ = nullptr;
+    ISVCEncoder* encoder_ = nullptr;
     std::mutex mutex_;
 
     int width_ = 0;
@@ -75,7 +74,6 @@ private:
     EncodedSampleCallback onSample_;
     std::atomic<bool> healthy_{true};
     std::string lastError_;
-    bool mfStarted_ = false;
 };
 
 } // namespace boreal::encode

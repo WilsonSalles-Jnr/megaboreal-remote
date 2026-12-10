@@ -22,9 +22,10 @@ void PipeWriter::run() {
     while (running_) {
         pipe_ = CreateNamedPipeW(
             fullName.c_str(),
-            // Duplex so the watchdog ReadFile below can detect disconnects;
-            // the Java client only ever reads from this pipe.
-            PIPE_ACCESS_DUPLEX,
+            // Duplex + overlapped: watchClient reads with OVERLAPPED so the
+            // synchronous ReadFile doesn't serialize against WriteFile on
+            // this same handle. The Java client only ever reads.
+            PIPE_ACCESS_DUPLEX | FILE_FLAG_OVERLAPPED,
             PIPE_TYPE_BYTE | PIPE_READMODE_BYTE | PIPE_WAIT,
             1,
             64 * 1024,
@@ -60,6 +61,7 @@ void PipeWriter::run() {
         CloseHandle(ov.hEvent);
 
         if (ok || GetLastError() == ERROR_PIPE_CONNECTED) {
+            dead_ = false;
             connected_ = true;
             watchClient(pipe_); // returns when the client disconnects
             connected_ = false;
@@ -71,12 +73,27 @@ void PipeWriter::run() {
     }
 }
 
-// Blocks on ReadFile; the Java client never writes, so any return means the
-// connection dropped (or the pipe was closed during shutdown).
+// Overlapped ReadFile used only to detect disconnect. The Java client never
+// writes, so completion means the connection dropped. The read must be
+// overlapped: a synchronous ReadFile would serialize against WriteFile on
+// the same handle and block all outgoing messages.
 void PipeWriter::watchClient(HANDLE pipe) {
+    OVERLAPPED ov{};
+    ov.hEvent = CreateEventW(nullptr, TRUE, FALSE, nullptr);
     char chunk[64];
     DWORD read = 0;
-    ReadFile(pipe, chunk, sizeof(chunk), &read, nullptr);
+    BOOL pending = ReadFile(pipe, chunk, sizeof(chunk), &read, &ov);
+    if (!pending && GetLastError() != ERROR_IO_PENDING) {
+        CloseHandle(ov.hEvent);
+        return;
+    }
+    while (running_ && !dead_) {
+        DWORD w = WaitForSingleObject(ov.hEvent, 250);
+        if (w == WAIT_OBJECT_0) break;   // completed: disconnect or stray data
+        if (w != WAIT_TIMEOUT) break;
+    }
+    if (pending) CancelIoEx(pipe_, &ov);
+    CloseHandle(ov.hEvent);
 }
 
 void PipeWriter::stop() {
@@ -100,12 +117,20 @@ void PipeWriter::send(const std::string& line) {
     std::string framed = line;
     framed.push_back('\n');
     EnterCriticalSection(&writeLock_);
+    OVERLAPPED ov{};
+    ov.hEvent = CreateEventW(nullptr, TRUE, FALSE, nullptr);
     DWORD written = 0;
     BOOL ok = WriteFile(pipe_, framed.data(), static_cast<DWORD>(framed.size()),
-                        &written, nullptr);
+                        &written, &ov);
+    if (!ok && GetLastError() == ERROR_IO_PENDING) {
+        ok = WaitForSingleObject(ov.hEvent, INFINITE) == WAIT_OBJECT_0 &&
+             GetOverlappedResult(pipe_, &ov, &written, FALSE);
+    }
+    CloseHandle(ov.hEvent);
     LeaveCriticalSection(&writeLock_);
     if (!ok) {
         connected_ = false;
+        dead_ = true;
     }
 }
 

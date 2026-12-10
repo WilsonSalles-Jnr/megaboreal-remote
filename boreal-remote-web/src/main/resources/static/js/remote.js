@@ -8,6 +8,7 @@ const els = {
     screenMessage: document.getElementById("screenMessage"),
     remoteVideo: document.getElementById("remoteVideo"),
     remoteAudio: document.getElementById("remoteAudio"),
+    mjpegCanvas: document.getElementById("mjpegCanvas"),
     gamepadStatus: document.getElementById("gamepadStatus"),
     sessionInfo: document.getElementById("sessionInfo"),
     btnEnd: document.getElementById("btnEnd"),
@@ -84,7 +85,25 @@ function connectWs() {
         }
     };
     ws.onerror = () => setStatus("Erro WS", "err");
-    ws.onmessage = (e) => {
+    ws.onmessage = async (e) => {
+        // DEV-ONLY: binary messages are JPEG frames from the engine's MJPEG
+        // debug mode. Draw them to the canvas until WebRTC video arrives.
+        if (e.data instanceof Blob) {
+            try {
+                const bmp = await createImageBitmap(e.data);
+                const ctx = els.mjpegCanvas.getContext("2d");
+                if (els.mjpegCanvas.width !== bmp.width ||
+                    els.mjpegCanvas.height !== bmp.height) {
+                    els.mjpegCanvas.width = bmp.width;
+                    els.mjpegCanvas.height = bmp.height;
+                }
+                ctx.drawImage(bmp, 0, 0);
+                bmp.close();
+                els.mjpegCanvas.classList.add("active");
+                els.screenMessage.textContent = "";
+            } catch { /* drop corrupt frame */ }
+            return;
+        }
         try {
             const msg = JSON.parse(e.data);
             if (msg.type === "ERROR") {
@@ -110,12 +129,18 @@ async function startWebRtc() {
         pc = new RTCPeerConnection({ iceServers: [] }); // LAN host candidates only
 
         pc.ontrack = (event) => {
-            const stream = event.streams[0];
+            // Transceivers created via addTransceiver() have no associated
+            // MediaStream, so event.streams may be empty — build one from the
+            // track or the <video> element stays black even with media flowing.
+            const stream = event.streams[0] || new MediaStream([event.track]);
             if (event.track.kind === "video") {
+                els.mjpegCanvas.classList.remove("active");
                 els.remoteVideo.srcObject = stream;
+                els.remoteVideo.play().catch(() => {});
                 els.screenMessage.textContent = "";
             } else if (event.track.kind === "audio") {
                 els.remoteAudio.srcObject = stream;
+                els.remoteAudio.play().catch(() => {});
             }
         };
         pc.onicecandidate = (event) => {

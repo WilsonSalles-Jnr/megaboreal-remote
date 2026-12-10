@@ -1,46 +1,78 @@
 #include "webrtc/WebRtcTransport.h"
 
-#include <api/audio_codecs/builtin_audio_decoder_factory.h>
-#include <api/audio_codecs/builtin_audio_encoder_factory.h>
-#include <api/create_peerconnection_factory.h>
+#include "encode/Nv12Converter.h"
+
+#include <api/audio/create_audio_device_module.h>
+#include <api/create_modular_peer_connection_factory.h>
+#include <api/enable_media_with_defaults.h>
+#include <api/environment/environment_factory.h>
+#include <api/jsep.h>
+#include <rtc_base/ref_counted_object.h>
 #include <api/media_stream_interface.h>
 #include <api/peer_connection_interface.h>
+#include <api/set_local_description_observer_interface.h>
 #include <api/set_remote_description_observer_interface.h>
-#include <api/audio/audio_mixer.h>
 #include <api/task_queue/default_task_queue_factory.h>
+#include <api/video/adapted_video_track_source.h>
+#include <api/video/i420_buffer.h>
+#include <api/video/video_frame.h>
 #include <api/video/video_source_interface.h>
-#include <media/base/adapted_video_track_source.h>
-#include <modules/audio_device/include/audio_device.h>
-#include <modules/audio_processing/include/audio_processing.h>
 #include <rtc_base/ssl_adapter.h>
+#include <rtc_base/socket.h>
+#include <rtc_base/socket_address.h>
+#include <rtc_base/socket_server.h>
 #include <rtc_base/thread.h>
+#include <rtc_base/logging.h>
+#include <rtc_base/win32_socket_init.h>
 
 #include <nlohmann/json.hpp>
 
+#include <chrono>
+#include <cstdio>
+#include <cstring>
 #include <mutex>
+#include <optional>
+#include <string>
 #include <utility>
+#include <vector>
 
 namespace boreal::webrtc {
 
 namespace {
 
-class TransportObserver : public webrtc::PeerConnectionObserver {
+// AdaptedVideoTrackSource::OnFrame is protected; this subclass exposes it so
+// the capture thread can push raw frames.
+class BorealVideoTrackSource : public ::webrtc::AdaptedVideoTrackSource {
+public:
+    void DeliverFrame(const ::webrtc::VideoFrame& frame) { OnFrame(frame); }
+
+    bool is_screencast() const override { return true; }
+    std::optional<bool> needs_denoising() const override { return false; }
+    ::webrtc::MediaSourceInterface::SourceState state() const override {
+        return ::webrtc::MediaSourceInterface::kLive;
+    }
+    bool remote() const override { return false; }
+};
+
+class TransportObserver : public ::webrtc::PeerConnectionObserver {
 public:
     explicit TransportObserver(WebRtcTransport* owner) : owner_(owner) {}
 
-    void OnIceCandidate(const webrtc::IceCandidateInterface* candidate) override {
+    void OnIceCandidate(const ::webrtc::IceCandidate* candidate) override {
         if (!candidate) return; // end-of-candidates
-        owner_->emit("ICE", "", candidate->candidate().Utf8String(),
-                     candidate->sdp_mid().Utf8String(),
+        const std::string cand = candidate->ToString();
+        const std::string mid(candidate->sdp_mid());
+        owner_->emit("ICE", "", cand.c_str(), mid.c_str(),
                      candidate->sdp_mline_index());
     }
 
     void OnConnectionChange(
-        webrtc::PeerConnectionInterface::PeerConnectionState state) override {
-        if (state == webrtc::PeerConnectionInterface::kFailed ||
-            state == webrtc::PeerConnectionInterface::kDisconnected) {
+        ::webrtc::PeerConnectionInterface::PeerConnectionState state) override {
+        using State = ::webrtc::PeerConnectionInterface::PeerConnectionState;
+        std::fwprintf(stderr, L"[webrtc] pc state=%d\n", static_cast<int>(state));
+        if (state == State::kFailed || state == State::kDisconnected) {
             owner_->emit("FAILED",
-                         state == webrtc::PeerConnectionInterface::kFailed
+                         state == State::kFailed
                              ? "peer connection failed"
                              : "peer connection disconnected",
                          "", "", -1);
@@ -48,26 +80,56 @@ public:
     }
 
     // Unused PeerConnectionObserver callbacks.
-    void OnSignalingChange(webrtc::PeerConnectionInterface::SignalingState) override {}
-    void OnAddStream(webrtc::scoped_refptr<webrtc::MediaStreamInterface>) override {}
-    void OnRemoveStream(webrtc::scoped_refptr<webrtc::MediaStreamInterface>) override {}
-    void OnDataChannel(webrtc::scoped_refptr<webrtc::DataChannelInterface>) override {}
+    void OnSignalingChange(::webrtc::PeerConnectionInterface::SignalingState) override {}
+    void OnAddStream(::webrtc::scoped_refptr<::webrtc::MediaStreamInterface>) override {}
+    void OnRemoveStream(::webrtc::scoped_refptr<::webrtc::MediaStreamInterface>) override {}
+    void OnDataChannel(::webrtc::scoped_refptr<::webrtc::DataChannelInterface>) override {}
     void OnRenegotiationNeeded() override {}
-    void OnIceGatheringChange(webrtc::PeerConnectionInterface::IceGatheringState) override {}
-    void OnIceConnectionChange(webrtc::PeerConnectionInterface::IceConnectionState) override {}
-    void OnIceCandidateError(const std::string&, int) override {}
+    void OnIceGatheringChange(::webrtc::PeerConnectionInterface::IceGatheringState) override {}
+    void OnIceConnectionChange(::webrtc::PeerConnectionInterface::IceConnectionState state) override {
+        std::fwprintf(stderr, L"[webrtc] ice state=%d\n", static_cast<int>(state));
+    }
+    void OnIceCandidateError(const std::string& a, int b, const std::string& c,
+                             int d, const std::string& e) override {
+        std::fwprintf(stderr, L"[webrtc] ice error: %hs %d %hs %d %hs\n",
+                      a.c_str(), b, c.c_str(), d, e.c_str());
+    }
+    void OnIceCandidateRemoved(const ::webrtc::IceCandidate*) override {}
 
 private:
     WebRtcTransport* owner_;
 };
 
 class SetRemoteDescriptionObserver
-    : public webrtc::SetRemoteDescriptionObserverInterface {
+    : public ::webrtc::SetRemoteDescriptionObserverInterface {
 public:
     explicit SetRemoteDescriptionObserver(WebRtcTransport* owner) : owner_(owner) {}
 
-    void OnSetRemoteDescriptionComplete(webrtc::RTCError error) override {
-        owner_->onSetRemoteDescriptionDone(error.ok() ? "" : error.message());
+    void OnSetRemoteDescriptionComplete(::webrtc::RTCError error) override {
+        if (error.ok()) {
+            owner_->onSetRemoteDescriptionDone("");
+        } else {
+            const std::string msg =
+                "SetRemoteDescription: " + std::string(error.message());
+            owner_->onSetRemoteDescriptionDone(msg.c_str());
+        }
+    }
+
+private:
+    WebRtcTransport* owner_;
+};
+
+class SetLocalDescriptionObserver
+    : public ::webrtc::SetLocalDescriptionObserverInterface {
+public:
+    explicit SetLocalDescriptionObserver(WebRtcTransport* owner) : owner_(owner) {}
+
+    void OnSetLocalDescriptionComplete(::webrtc::RTCError error) override {
+        if (!error.ok()) {
+            const std::string msg =
+                "SetLocalDescription: " + std::string(error.message());
+            owner_->emit("FAILED", msg.c_str(), "", "", -1);
+        }
     }
 
 private:
@@ -75,18 +137,20 @@ private:
 };
 
 class CreateSessionDescriptionObserver
-    : public webrtc::CreateSessionDescriptionObserver {
+    : public ::webrtc::CreateSessionDescriptionObserver {
 public:
     explicit CreateSessionDescriptionObserver(WebRtcTransport* owner)
         : owner_(owner) {}
 
-    void OnSuccess(webrtc::SessionDescriptionInterface* desc) override {
-        webrtc::scoped_refptr<webrtc::SessionDescriptionInterface> answer(desc);
-        owner_->onCreateAnswerDone(answer->ToString(), "");
+    void OnSuccess(::webrtc::SessionDescriptionInterface* desc) override {
+        std::unique_ptr<::webrtc::SessionDescriptionInterface> answer(desc);
+        const std::string sdp = answer->ToString();
+        owner_->onCreateAnswerDone(sdp.c_str(), "");
     }
 
-    void OnFailure(webrtc::RTCError error) override {
-        owner_->onCreateAnswerDone("", error.message());
+    void OnFailure(::webrtc::RTCError error) override {
+        const std::string msg = std::string(error.message());
+        owner_->onCreateAnswerDone("", msg.c_str());
     }
 
 private:
@@ -96,102 +160,167 @@ private:
 } // namespace
 
 struct WebRtcTransport::Impl {
-    webrtc::scoped_refptr<webrtc::PeerConnectionFactoryInterface> factory;
-    webrtc::scoped_refptr<webrtc::PeerConnectionInterface> pc;
-    webrtc::scoped_refptr<webrtc::VideoTrackSourceInterface> videoSource;
-    webrtc::scoped_refptr<webrtc::AudioSourceInterface> audioSource;
+    // Lifetime owners — must outlive the factory.
+    std::unique_ptr<::webrtc::TaskQueueFactory> taskQueueFactory;
+    std::optional<::webrtc::Environment> env;
+    std::unique_ptr<::webrtc::Thread> networkThread;
+    std::unique_ptr<::webrtc::Thread> signalingThread;
+    std::unique_ptr<::webrtc::WinsockInitializer> winsockInit;
+
+    ::webrtc::scoped_refptr<::webrtc::PeerConnectionFactoryInterface> factory;
+    ::webrtc::scoped_refptr<::webrtc::PeerConnectionInterface> pc;
+    ::webrtc::scoped_refptr<BorealVideoTrackSource> videoSource;
+    ::webrtc::scoped_refptr<::webrtc::AudioSourceInterface> audioSource;
+
     std::unique_ptr<TransportObserver> observer;
-    std::unique_ptr<CreateSessionDescriptionObserver> answerObserver;
-    std::unique_ptr<SetRemoteDescriptionObserver> setRemoteObserver;
+    ::webrtc::scoped_refptr<CreateSessionDescriptionObserver> answerObserver;
+    ::webrtc::scoped_refptr<SetRemoteDescriptionObserver> setRemoteObserver;
+    ::webrtc::scoped_refptr<SetLocalDescriptionObserver> setLocalObserver;
 };
 
 WebRtcTransport::WebRtcTransport() : impl_(std::make_unique<Impl>()) {
-    webrtc::InitializeSSL();
+    std::fwprintf(stderr, L"[webrtc] ctor begin\n");
+    ::webrtc::InitializeSSL();
+    impl_->winsockInit = std::make_unique<::webrtc::WinsockInitializer>();
+    std::fwprintf(stderr, L"[webrtc] winsock err=%d\n",
+                  impl_->winsockInit->error());
+#ifdef BOREAL_WEBRTC_DEBUG_LOG
+    ::webrtc::LoggingConfig logConfig;
+    logConfig.set_log_to_stderr(true);
+    logConfig.set_min_severity(::webrtc::LS_INFO);
+    ::webrtc::InitializeLogging(std::move(logConfig));
+#endif
+    std::fwprintf(stderr, L"[webrtc] ssl init\n");
 
-    auto taskQueueFactory = webrtc::CreateDefaultTaskQueueFactory();
+    impl_->taskQueueFactory = ::webrtc::CreateDefaultTaskQueueFactory();
+    std::fwprintf(stderr, L"[webrtc] taskqueue factory\n");
+    impl_->env = ::webrtc::CreateEnvironment(impl_->taskQueueFactory.get());
+    std::fwprintf(stderr, L"[webrtc] env\n");
+    impl_->networkThread = ::webrtc::Thread::CreateWithSocketServer();
+    impl_->networkThread->SetName("boreal-net", nullptr);
+    impl_->networkThread->Start();
+    impl_->signalingThread = ::webrtc::Thread::Create();
+    impl_->signalingThread->SetName("boreal-signal", nullptr);
+    impl_->signalingThread->Start();
+    std::fwprintf(stderr, L"[webrtc] threads\n");
 
-    webrtc::PeerConnectionFactoryDependencies deps;
-    deps.task_queue_factory = taskQueueFactory;
-    deps.network_thread = webrtc::Thread::CreateWithSocketServer();
-    deps.network_thread->SetName("boreal-net", nullptr);
-    deps.worker_thread = webrtc::Thread::Create();
-    deps.worker_thread->SetName("boreal-worker", nullptr);
-    deps.signaling_thread = webrtc::Thread::Create();
-    deps.signaling_thread->SetName("boreal-signal", nullptr);
+    // DIAG: verify the socket server can create and bind real UDP sockets.
+    if (::webrtc::SocketServer* ss = impl_->networkThread->socketserver()) {
+        std::fwprintf(stderr, L"[webrtc] socketserver=%p canCreate=%d\n",
+                      static_cast<void*>(ss), ss->CanCreateSockets() ? 1 : 0);
+        std::unique_ptr<::webrtc::Socket> udp(
+            ss->CreateSocket(AF_INET, SOCK_DGRAM));
+        if (!udp) {
+            std::fwprintf(stderr, L"[webrtc] udp socket create FAILED\n");
+        } else {
+            int b = udp->Bind(::webrtc::SocketAddress("0.0.0.0", 0));
+            ::webrtc::SocketAddress local = udp->GetLocalAddress();
+            std::fwprintf(stderr,
+                          L"[webrtc] udp bind=%d local=%hs err=%d\n", b,
+                          local.ToString().c_str(), udp->GetError());
+        }
+    } else {
+        std::fwprintf(stderr, L"[webrtc] socketserver=NULL\n");
+    }
 
-    auto audioDevice = webrtc::AudioDeviceModule::Create(
-        taskQueueFactory.get(), webrtc::AudioDeviceModule::kDummyAudio);
+    ::webrtc::PeerConnectionFactoryDependencies deps;
+    deps.env = impl_->env.value();
+    deps.network_thread = impl_->networkThread.get();
+    deps.signaling_thread = impl_->signalingThread.get();
+    // Dummy ADM: no microphone capture. Real loopback audio needs a custom
+    // AudioDeviceModule fed by WasapiLoopback (Phase 5 remainder).
+    deps.adm = ::webrtc::CreateAudioDeviceModule(
+        impl_->env.value(), ::webrtc::AudioDeviceModule::kDummyAudio);
+    std::fwprintf(stderr, L"[webrtc] adm\n");
 
-    impl_->factory = webrtc::CreatePeerConnectionFactory(
-        deps.network_thread.get(), deps.worker_thread.get(),
-        deps.signaling_thread.get(), audioDevice,
-        webrtc::CreateAudioEncoderFactory<webrtc::AudioEncoderOpus>(),
-        webrtc::CreateAudioDecoderFactory<webrtc::AudioDecoderOpus>(),
-        nullptr, nullptr, webrtc::CreateAudioMixer(), nullptr);
-    // TODO(phase-5): wire MediaFoundation H.264 codec providers and enable
-    // H264 in SDP negotiation; the nullptr video factories above keep this
-    // module compilable before that lands.
+    // Fills codec factories (Opus/VP8 software) and the media factory.
+    ::webrtc::EnableMediaWithDefaults(deps);
+    std::fwprintf(stderr, L"[webrtc] media defaults\n");
+
+    impl_->factory =
+        ::webrtc::CreateModularPeerConnectionFactory(std::move(deps));
+    std::fwprintf(stderr, L"[webrtc] factory=%p\n",
+                  static_cast<void*>(impl_->factory.get()));
 }
 
 WebRtcTransport::~WebRtcTransport() {
     close();
-    webrtc::CleanupSSL();
+    ::webrtc::CleanupSSL();
 }
 
-void WebRtcTransport::setEventCallback(EventCallback cb) {
+void WebRtcTransport::setEventCallback(EventCallback cb, void* userData) {
     std::lock_guard<std::mutex> lock(cbMutex_);
-    onEvent_ = std::move(cb);
+    onEvent_ = cb;
+    onEventUserData_ = userData;
 }
 
-void WebRtcTransport::emit(const std::string& kind, const std::string& sdp,
-                           const std::string& candidate, const std::string& sdpMid,
+void WebRtcTransport::emit(const char* kind, const char* sdp,
+                           const char* candidate, const char* sdpMid,
                            int sdpMLineIndex) {
     EventCallback cb;
+    void* userData;
     {
         std::lock_guard<std::mutex> lock(cbMutex_);
         cb = onEvent_;
+        userData = onEventUserData_;
     }
-    if (cb) cb(kind, sdp, candidate, sdpMid, sdpMLineIndex);
+    if (cb) {
+        cb(userData,
+           kind ? kind : "",
+           sdp ? sdp : "",
+           candidate ? candidate : "",
+           sdpMid ? sdpMid : "",
+           sdpMLineIndex);
+    }
+}
+
+bool WebRtcTransport::connected() const {
+    return impl_ && impl_->pc &&
+           impl_->pc->peer_connection_state() ==
+               ::webrtc::PeerConnectionInterface::PeerConnectionState::kConnected;
 }
 
 void WebRtcTransport::createAnswer() {
     if (!impl_->pc) return;
-    webrtc::PeerConnectionInterface::RTCAnswerOptions options;
-    impl_->pc->CreateAnswer(impl_->answerObserver.get(), options);
+    impl_->pc->CreateAnswer(impl_->answerObserver.get(),
+                            ::webrtc::PeerConnectionInterface::RTCOfferAnswerOptions());
 }
 
-void WebRtcTransport::onSetRemoteDescriptionDone(const std::string& error) {
-    if (!error.empty()) {
-        emit("FAILED", "SetRemoteDescription: " + error, "", "", -1);
+void WebRtcTransport::onSetRemoteDescriptionDone(const char* error) {
+    if (error && *error) {
+        const std::string msg = std::string("SetRemoteDescription: ") + error;
+        emit("FAILED", msg.c_str(), "", "", -1);
         return;
     }
     createAnswer();
 }
 
-void WebRtcTransport::onCreateAnswerDone(const std::string& sdp,
-                                         const std::string& error) {
-    if (!error.empty()) {
-        emit("FAILED", "CreateAnswer: " + error, "", "", -1);
+void WebRtcTransport::onCreateAnswerDone(const char* sdp, const char* error) {
+    if (error && *error) {
+        const std::string msg = std::string("CreateAnswer: ") + error;
+        emit("FAILED", msg.c_str(), "", "", -1);
         return;
     }
-    // SetLocalDescription is required before ICE gathering produces usable
-    // candidates; the ANSWER event is emitted regardless so the client can
-    // complete setRemoteDescription.
-    webrtc::SdpParseError parseErr;
-    webrtc::scoped_refptr<webrtc::SessionDescriptionInterface> desc =
-        webrtc::CreateSessionDescription(webrtc::SdpType::kAnswer, sdp, &parseErr);
+    const std::string answerSdp = sdp ? sdp : "";
+    std::fwprintf(stderr, L"[webrtc] answer sdp %zu bytes\n", answerSdp.size());
+
+    // Apply the answer locally, then emit it so the client can finish
+    // setRemoteDescription. ICE candidates trickle independently.
+    ::webrtc::SdpParseError parseErr;
+    auto desc = ::webrtc::CreateSessionDescription(::webrtc::SdpType::kAnswer,
+                                               answerSdp, &parseErr);
     if (desc && impl_->pc) {
         impl_->pc->SetLocalDescription(
-            webrtc::scoped_refptr<
-                webrtc::SetSessionDescriptionObserverInterface>(), desc);
+            std::move(desc), impl_->setLocalObserver);
     }
-    emit("ANSWER", sdp, "", "", -1);
+    emit("ANSWER", answerSdp.c_str(), "", "", -1);
 }
 
-void WebRtcTransport::onSignal(const std::string& signalJson) {
+void WebRtcTransport::onSignal(const char* signalJson) {
+    if (!signalJson) return;
     nlohmann::json msg;
     try {
-        msg = nlohmann::json::parse(signalJson);
+        msg = nlohmann::json::parse(std::string_view(signalJson));
     } catch (const nlohmann::json::exception&) {
         return;
     }
@@ -199,94 +328,202 @@ void WebRtcTransport::onSignal(const std::string& signalJson) {
     const std::string sdp = msg.value("sdp", "");
 
     if (kind == "OFFER" && !sdp.empty()) {
-        handleOffer(sdp);
+        handleOffer(sdp.c_str());
     } else if (kind == "ICE") {
-        handleIce(msg.value("candidate", ""),
-                  msg.value("sdpMid", ""),
+        const std::string candidate = msg.value("candidate", "");
+        const std::string sdpMid = msg.value("sdpMid", "");
+        handleIce(candidate.c_str(), sdpMid.c_str(),
                   msg.value("sdpMLineIndex", -1));
     }
 }
 
-void WebRtcTransport::handleOffer(const std::string& offerSdp) {
-    if (!impl_->factory || impl_->pc) return; // one peer at a time
+void WebRtcTransport::handleOffer(const char* offerSdp) {
+    if (!offerSdp || !*offerSdp) return;
+    if (!impl_->factory) return;
 
-    webrtc::PeerConnectionInterface::RTCConfiguration config;
+    // One peer at a time, but a new OFFER means a new session — tear down any
+    // stale peer connection or the offer would be silently ignored forever.
+    if (impl_->pc) {
+        std::fwprintf(stderr, L"[webrtc] replacing stale peer connection\n");
+        impl_->pc->Close();
+        impl_->pc = nullptr;
+        impl_->observer.reset();
+        impl_->answerObserver = nullptr;
+        impl_->setRemoteObserver = nullptr;
+        impl_->setLocalObserver = nullptr;
+        impl_->videoSource = nullptr;
+        impl_->audioSource = nullptr;
+        active_ = false;
+    }
+
+    ::webrtc::PeerConnectionInterface::RTCConfiguration config;
     // LAN-only: no STUN/TURN; host candidates carry the real address.
-    config.sdp_semantics = webrtc::SdpSemantics::kUnifiedPlan;
+    config.sdp_semantics = ::webrtc::SdpSemantics::kUnifiedPlan;
 
     impl_->observer = std::make_unique<TransportObserver>(this);
     impl_->setRemoteObserver =
-        std::make_unique<SetRemoteDescriptionObserver>(this);
+        ::webrtc::scoped_refptr<SetRemoteDescriptionObserver>(new ::webrtc::RefCountedObject<SetRemoteDescriptionObserver>(this));
+    impl_->setLocalObserver =
+        ::webrtc::scoped_refptr<SetLocalDescriptionObserver>(new ::webrtc::RefCountedObject<SetLocalDescriptionObserver>(this));
     impl_->answerObserver =
-        std::make_unique<CreateSessionDescriptionObserver>(this);
+        ::webrtc::scoped_refptr<CreateSessionDescriptionObserver>(new ::webrtc::RefCountedObject<CreateSessionDescriptionObserver>(this));
 
-    impl_->factory->CreatePeerConnection(
-        config, nullptr, impl_->observer.get(),
-        [this, offerSdp](webrtc::scoped_refptr<webrtc::PeerConnectionInterface> pc,
-                         webrtc::RTCError error) {
-            if (!pc) {
-                emit("FAILED", "CreatePeerConnection: " +
-                     std::string(error.message()), "", "", -1);
-                return;
-            }
-            impl_->pc = std::move(pc);
+    ::webrtc::PeerConnectionDependencies pcDeps(impl_->observer.get());
+    auto result = impl_->factory->CreatePeerConnectionOrError(
+        config, std::move(pcDeps));
+    if (!result.ok()) {
+        const std::string msg =
+            "CreatePeerConnection: " + std::string(result.error().message());
+        emit("FAILED", msg.c_str(), "", "", -1);
+        return;
+    }
+    impl_->pc = result.MoveValue();
 
-            // Sendonly tracks so the answer advertises video+audio m-lines.
-            impl_->videoSource = webrtc::AdaptedVideoTrackSource::Create(
-                /*is_screencast=*/true,
-                webrtc::MediaStreamTrackInterface::kVideoKind);
-            impl_->pc->AddTrack(
-                impl_->factory->CreateVideoTrack("boreal-video", impl_->videoSource),
-                {});
+    // Sendonly video track; the answer advertises a sendonly m-line that the
+    // client's recvonly offer accepts.
+    impl_->videoSource = ::webrtc::scoped_refptr<BorealVideoTrackSource>(new ::webrtc::RefCountedObject<BorealVideoTrackSource>());
+    auto videoSender = impl_->pc->AddTrack(
+        impl_->factory->CreateVideoTrack(impl_->videoSource, "boreal-video"),
+        {});
+    if (!videoSender.ok()) {
+        const std::string msg =
+            "AddTrack(video): " + std::string(videoSender.error().message());
+        emit("FAILED", msg.c_str(), "", "", -1);
+    }
 
-            impl_->audioSource = impl_->factory->CreateAudioSource(
-                cricket::AudioOptions(), "boreal-audio");
-            impl_->pc->AddTrack(
-                impl_->factory->CreateAudioTrack("boreal-audio", impl_->audioSource),
-                {});
+    impl_->audioSource = impl_->factory->CreateAudioSource(
+        ::webrtc::AudioOptions());
+    auto audioSender = impl_->pc->AddTrack(
+        impl_->factory->CreateAudioTrack("boreal-audio", impl_->audioSource.get()),
+        {});
+    if (!audioSender.ok()) {
+        const std::string msg =
+            "AddTrack(audio): " + std::string(audioSender.error().message());
+        emit("FAILED", msg.c_str(), "", "", -1);
+    }
 
-            webrtc::SdpParseError parseErr;
-            webrtc::scoped_refptr<webrtc::SessionDescriptionInterface> offer =
-                webrtc::CreateSessionDescription(webrtc::SdpType::kOffer,
-                                                 offerSdp, &parseErr);
-            if (!offer) {
-                emit("FAILED", "invalid remote offer", "", "", -1);
-                return;
-            }
-            impl_->pc->SetRemoteDescription(std::move(offer),
-                                            impl_->setRemoteObserver.get());
-        });
+    ::webrtc::SdpParseError parseErr;
+    auto offer = ::webrtc::CreateSessionDescription(::webrtc::SdpType::kOffer,
+                                                std::string_view(offerSdp),
+                                                &parseErr);
+    if (!offer) {
+        emit("FAILED", "invalid remote offer", "", "", -1);
+        return;
+    }
+    impl_->pc->SetRemoteDescription(std::move(offer),
+                                    impl_->setRemoteObserver);
     active_ = true;
 }
 
-void WebRtcTransport::handleIce(const std::string& candidate,
-                                const std::string& sdpMid, int sdpMLineIndex) {
-    if (!impl_->pc || candidate.empty()) return;
+void WebRtcTransport::handleIce(const char* candidate, const char* sdpMid,
+                                int sdpMLineIndex) {
+    if (!impl_->pc || !candidate || !*candidate) return;
+    static int iceCount = 0;
+    if (++iceCount <= 5 || iceCount % 50 == 0) {
+        std::fwprintf(stderr, L"[webrtc] remote ice #%d mid=%hs idx=%d\n",
+                      iceCount, sdpMid ? sdpMid : "", sdpMLineIndex);
+    }
 
-    webrtc::SdpParseError err;
-    webrtc::scoped_refptr<webrtc::IceCandidateInterface> ice =
-        webrtc::CreateIceCandidate(sdpMid, sdpMLineIndex, candidate, &err);
+    ::webrtc::SdpParseError err;
+    const std::string candStr(candidate);
+    const std::string midStr(sdpMid ? sdpMid : "");
+    ::webrtc::IceCandidate* ice =
+        ::webrtc::CreateIceCandidate(midStr, sdpMLineIndex, candStr, &err);
     if (ice) {
-        impl_->pc->AddIceCandidate(std::move(ice));
+        impl_->pc->AddIceCandidate(ice);
     }
 }
 
-void WebRtcTransport::pushVideo(const std::uint8_t* data, std::uint32_t size,
-                                std::int64_t ptsUs) {
-    // TODO(phase-5): packetize Annex-B H.264 into RTP and feed the video
-    // sender, or feed decoded frames to videoSource->OnFrame(). The capture/
-    // encode pipeline already produces encoded samples; wiring them into the
-    // negotiated codec (H264 via Media Foundation) is the remaining work.
-    (void)data; (void)size; (void)ptsUs;
+void WebRtcTransport::pushVideoFrame(const std::uint8_t* bgra,
+                                     int srcStrideBytes, int width, int height) {
+    if (!impl_ || !impl_->videoSource || width <= 0 || height <= 0) return;
+    static int frameCount = 0;
+    if (++frameCount == 1 || frameCount % 300 == 0) {
+        // Sample luminance to verify captured frames are not black.
+        long long lumSum = 0;
+        int samples = 0;
+        for (int y = 0; y < height; y += 16) {
+            const std::uint8_t* row = bgra + static_cast<size_t>(y) * srcStrideBytes;
+            for (int x = 0; x < width; x += 16) {
+                lumSum += (row[x * 4] * 66 + row[x * 4 + 1] * 129 +
+                           row[x * 4 + 2] * 25) >> 8;
+                ++samples;
+            }
+        }
+        std::fwprintf(stderr, L"[webrtc] pushVideoFrame #%d %dx%d lum=%lld\n",
+                      frameCount, width, height,
+                      samples ? lumSum / samples : -1);
+        if (frameCount % 600 == 0) {
+            // Dump frame as 24-bit BMP for visual verification.
+            FILE* f = std::fopen("frame-dump.bmp", "wb");
+            if (f) {
+                const int rowSize = (width * 3 + 3) & ~3;
+                const int imgSize = rowSize * height;
+                std::uint8_t fh[14] = {'B','M',0,0,0,0,0,0,0,0,54,0,0,0};
+                std::uint32_t fsz = 54 + imgSize;
+                std::memcpy(fh + 2, &fsz, 4);
+                std::uint32_t hs = 40, w32 = width, h32 = height;
+                std::uint16_t planes = 1, bpp = 24;
+                std::uint32_t comp = 0;
+                std::fwrite(fh, 1, 14, f);
+                std::fwrite(&hs, 4, 1, f); std::fwrite(&w32, 4, 1, f);
+                std::fwrite(&h32, 4, 1, f); std::fwrite(&planes, 2, 1, f);
+                std::fwrite(&bpp, 2, 1, f); std::fwrite(&comp, 4, 1, f);
+                std::fwrite(&imgSize, 4, 1, f); std::fwrite(&hs, 4, 1, f);
+                std::fwrite(&hs, 4, 1, f);
+                std::vector<std::uint8_t> row(rowSize, 0);
+                for (int y = height - 1; y >= 0; --y) {
+                    const std::uint8_t* src = bgra + static_cast<size_t>(y) * srcStrideBytes;
+                    for (int x = 0; x < width; ++x) {
+                        row[x * 3] = src[x * 4];     // B
+                        row[x * 3 + 1] = src[x * 4 + 1]; // G
+                        row[x * 3 + 2] = src[x * 4 + 2]; // R
+                    }
+                    std::fwrite(row.data(), 1, rowSize, f);
+                }
+                std::fclose(f);
+                std::fwprintf(stderr, L"[webrtc] dumped frame-dump.bmp\n");
+            }
+        }
+    }
+
+    auto buffer = ::webrtc::I420Buffer::Create(width, height);
+    if (!buffer) return;
+
+    // bgraToI420 writes a tightly packed I420 layout; I420Buffer strides may
+    // differ, so convert into a scratch buffer then copy plane-by-plane.
+    const int ySize = width * height;
+    const int uvSize = ySize / 4;
+    std::vector<std::uint8_t> scratch(ySize + uvSize * 2);
+    if (!encode::bgraToI420(bgra, srcStrideBytes, width, height,
+                            scratch.data(), static_cast<int>(scratch.size()))) {
+        return;
+    }
+    const std::uint8_t* srcY = scratch.data();
+    const std::uint8_t* srcU = srcY + ySize;
+    const std::uint8_t* srcV = srcU + uvSize;
+    for (int y = 0; y < height; ++y) {
+        std::memcpy(buffer->MutableDataY() + static_cast<size_t>(y) * buffer->StrideY(),
+                    srcY + static_cast<size_t>(y) * width, width);
+    }
+    for (int y = 0; y < height / 2; ++y) {
+        const int cw = width / 2;
+        std::memcpy(buffer->MutableDataU() + static_cast<size_t>(y) * buffer->StrideU(),
+                    srcU + static_cast<size_t>(y) * cw, cw);
+        std::memcpy(buffer->MutableDataV() + static_cast<size_t>(y) * buffer->StrideV(),
+                    srcV + static_cast<size_t>(y) * cw, cw);
+    }
+
+    const auto nowUs = std::chrono::duration_cast<std::chrono::microseconds>(
+        std::chrono::steady_clock::now().time_since_epoch()).count();
+    ::webrtc::VideoFrame frame(buffer, ::webrtc::kVideoRotation_0, nowUs);
+    impl_->videoSource->DeliverFrame(frame);
 }
 
 void WebRtcTransport::pushAudio(const std::int16_t* pcm, std::uint32_t samples) {
-    if (!impl_->audioSource || samples == 0) return;
-    // `samples` is the total interleaved sample count; AudioFrame wants
-    // per-channel samples (stereo => /2).
-    const std::size_t perChannel = samples / 2;
-    impl_->audioSource->OnData(
-        webrtc::AudioFrame(pcm, perChannel, 48'000, 2), 48'000);
+    (void)pcm; (void)samples;
+    // TODO(phase-5): feed PCM through a custom AudioDeviceModule backed by
+    // WasapiLoopback. The dummy ADM currently provides silence.
 }
 
 void WebRtcTransport::close() {
@@ -299,8 +536,9 @@ void WebRtcTransport::close() {
         impl_->videoSource = nullptr;
         impl_->audioSource = nullptr;
         impl_->observer.reset();
-        impl_->answerObserver.reset();
-        impl_->setRemoteObserver.reset();
+        impl_->answerObserver = nullptr;
+        impl_->setRemoteObserver = nullptr;
+        impl_->setLocalObserver = nullptr;
     }
     active_ = false;
 }

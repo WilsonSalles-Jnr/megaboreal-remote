@@ -1,0 +1,9 @@
+C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\src\main.cpp;C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\build-webrtc\boreal-media-engine.dir\Release\main.obj
+C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\src\protocol\Protocol.cpp;C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\build-webrtc\boreal-media-engine.dir\Release\Protocol.obj
+C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\src\ipc\PipeServer.cpp;C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\build-webrtc\boreal-media-engine.dir\Release\PipeServer.obj
+C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\src\ipc\PipeWriter.cpp;C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\build-webrtc\boreal-media-engine.dir\Release\PipeWriter.obj
+C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\src\capture\DesktopDuplication.cpp;C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\build-webrtc\boreal-media-engine.dir\Release\DesktopDuplication.obj
+C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\src\encode\H264Encoder.cpp;C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\build-webrtc\boreal-media-engine.dir\Release\H264Encoder.obj
+C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\src\encode\Nv12Converter.cpp;C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\build-webrtc\boreal-media-engine.dir\Release\Nv12Converter.obj
+C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\src\audio\WasapiLoopback.cpp;C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\build-webrtc\boreal-media-engine.dir\Release\WasapiLoopback.obj
+C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\src\media\JpegEncoder.cpp;C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\build-webrtc\boreal-media-engine.dir\Release\JpegEncoder.obj

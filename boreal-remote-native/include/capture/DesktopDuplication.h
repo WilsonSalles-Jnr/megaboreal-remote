@@ -41,6 +41,7 @@ public:
 private:
     void captureLoop(FrameCallback onFrame);
     void releaseDxgi();
+    bool stagingDescMismatch(const D3D11_TEXTURE2D_DESC& desc) const;
 
     ID3D11Device* device_ = nullptr;
     ID3D11DeviceContext* context_ = nullptr;

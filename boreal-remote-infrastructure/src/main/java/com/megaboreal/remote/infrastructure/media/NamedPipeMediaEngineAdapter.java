@@ -77,6 +77,7 @@ public class NamedPipeMediaEngineAdapter implements MediaEnginePort, AutoCloseab
     private int restartAttempts = 0;
     private final AtomicReference<ObjectNode> lastPayload = new AtomicReference<>();
     private volatile Consumer<WebRtcSignal> signalListener;
+    private volatile Consumer<String> frameListener;
 
     public NamedPipeMediaEngineAdapter(BorealProperties properties) {
         this.config = properties.getNativeEngine();
@@ -225,6 +226,14 @@ public class NamedPipeMediaEngineAdapter implements MediaEnginePort, AutoCloseab
     }
 
     private void handleLine(String line) {
+        // DEV-ONLY MJPEG frames bypass JSON parsing entirely.
+        if (line.startsWith("MJPEG ")) {
+            Consumer<String> listener = frameListener;
+            if (listener != null) {
+                listener.accept(line.substring(6));
+            }
+            return;
+        }
         try {
             JsonNode msg = mapper.readTree(line);
             String requestId = msg.path("requestId").asText("");
@@ -288,6 +297,11 @@ public class NamedPipeMediaEngineAdapter implements MediaEnginePort, AutoCloseab
     @Override
     public void setSignalListener(Consumer<WebRtcSignal> listener) {
         this.signalListener = listener;
+    }
+
+    @Override
+    public void setFrameListener(Consumer<String> listener) {
+        this.frameListener = listener;
     }
 
     // ---- Commands ------------------------------------------------------------

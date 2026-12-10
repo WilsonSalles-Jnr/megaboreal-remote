@@ -1,0 +1,3 @@
+C:/Users/WinADM/Desktop/megaboreal/remote/boreal-remote-native/build-webrtc/CMakeFiles/boreal-media-engine.dir
+C:/Users/WinADM/Desktop/megaboreal/remote/boreal-remote-native/build-webrtc/CMakeFiles/ALL_BUILD.dir
+C:/Users/WinADM/Desktop/megaboreal/remote/boreal-remote-native/build-webrtc/CMakeFiles/ZERO_CHECK.dir

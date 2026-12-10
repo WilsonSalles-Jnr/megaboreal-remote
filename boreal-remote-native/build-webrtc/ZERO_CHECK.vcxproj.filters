@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\build-webrtc\CMakeFiles\ba163406c9e7ca680cdd9f52239c7311\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{9388F191-9694-34E0-84EE-B112C141F057}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

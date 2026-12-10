@@ -14,6 +14,7 @@
 #include "ipc/PipeServer.h"
 #include "ipc/PipeWriter.h"
 #include "protocol/Protocol.h"
+#include "media/JpegEncoder.h"
 
 #ifdef BOREAL_WEBRTC
 #include "webrtc/WebRtcTransport.h"
@@ -32,6 +33,18 @@
 #include <vector>
 
 namespace {
+
+#ifdef BOREAL_WEBRTC
+// C callback bridge: WebRtcTransport uses a plain function pointer because it
+// is compiled with clang+libc++ while this TU uses the MSVC STL.
+void onWebRtcEvent(void* userData, const char* kind, const char* sdp,
+                   const char* candidate, const char* sdpMid,
+                   int sdpMLineIndex) {
+    auto& evtPipe = *static_cast<boreal::ipc::PipeWriter*>(userData);
+    evtPipe.send(boreal::protocol::makeWebRtcEvent(
+        kind, sdp, candidate, sdpMid, sdpMLineIndex));
+}
+#endif
 
 struct Engine {
     std::mutex mutex;
@@ -52,6 +65,13 @@ struct Engine {
     std::mutex audioMutex;
 #endif
 
+    // DEV-ONLY MJPEG path: sends base64 JPEG frames as "MJPEG <b64>" lines on
+    // the event pipe. Violates the "no media over pipe" rule on purpose —
+    // for validating the capture pipeline before WebRTC lands. Off by default.
+    std::unique_ptr<boreal::media::JpegEncoder> jpegEncoder;
+    std::atomic<std::int64_t> lastJpegMs{0};
+    boreal::ipc::PipeWriter* eventPipe = nullptr;
+
     void sendStatus(boreal::ipc::PipeWriter& pipe, const std::string& requestId) {
         std::lock_guard<std::mutex> lock(mutex);
         status.captureFps = capture ? capture->fps() : 0.0;
@@ -66,11 +86,7 @@ struct Engine {
 
 void onEncodedSample(Engine& engine, const std::uint8_t* data, std::uint32_t size,
                      std::int64_t pts) {
-#ifdef BOREAL_WEBRTC
-    if (engine.webrtc) {
-        engine.webrtc->pushVideo(data, size, pts);
-    }
-#endif
+    (void)pts;
     if (engine.dumpPath.empty()) return;
     std::lock_guard<std::mutex> lock(engine.dumpMutex);
     if (!engine.dumpFile.is_open()) {
@@ -119,8 +135,33 @@ void startStream(Engine& engine, boreal::ipc::PipeWriter& pipe,
         engine.streaming = true;
         engine.capture->start([&engine](int width, int height, int stride,
                                         const std::uint8_t* pixels) {
-            if (engine.streaming.load() && engine.encoder) {
+            if (!engine.streaming.load()) return;
+#ifdef BOREAL_WEBRTC
+            // Once the peer connection is up, libwebrtc encures the raw
+            // frames itself; the OpenH264 path stays as fallback/dump.
+            if (engine.webrtc && engine.webrtc->connected()) {
+                engine.webrtc->pushVideoFrame(pixels, stride, width, height);
+            } else if (engine.encoder) {
                 engine.encoder->submitFrame(pixels, stride, width, height);
+            }
+#else
+            if (engine.encoder) {
+                engine.encoder->submitFrame(pixels, stride, width, height);
+            }
+#endif
+            // DEV-ONLY: ~8 fps MJPEG over the event pipe.
+            if (engine.jpegEncoder && engine.eventPipe) {
+                const auto now = std::chrono::duration_cast<std::chrono::milliseconds>(
+                    std::chrono::steady_clock::now().time_since_epoch()).count();
+                if (now - engine.lastJpegMs.load() >= 120) {
+                    engine.lastJpegMs.store(now);
+                    auto jpg = engine.jpegEncoder->encode(pixels, width, height,
+                                                          stride, 65);
+                    if (!jpg.empty()) {
+                        engine.eventPipe->send("MJPEG " +
+                            boreal::media::base64Encode(jpg.data(), jpg.size()));
+                    }
+                }
             }
         });
 
@@ -196,6 +237,7 @@ std::wstring wideFromUtf8(const std::string& s) {
 int wmain(int argc, wchar_t* argv[]) {
     std::string pipeName = "boreal-remote-media";
     std::wstring dumpPath;
+    bool mjpeg = false;
     for (int i = 1; i < argc; ++i) {
         const std::wstring arg = argv[i];
         if (arg.rfind(L"--pipe=", 0) == 0) {
@@ -205,6 +247,8 @@ int wmain(int argc, wchar_t* argv[]) {
             pipeName = s;
         } else if (arg.rfind(L"--dump=", 0) == 0) {
             dumpPath = arg.substr(7);
+        } else if (arg == L"--mjpeg") {
+            mjpeg = true;
         }
     }
 
@@ -218,6 +262,12 @@ int wmain(int argc, wchar_t* argv[]) {
     boreal::ipc::PipeWriter evtPipe(base + L"-evt");
     std::thread evtThread([&evtPipe] { evtPipe.run(); });
     evtThread.detach();
+
+    engine.eventPipe = &evtPipe;
+    if (mjpeg) {
+        engine.jpegEncoder = std::make_unique<boreal::media::JpegEncoder>();
+        std::fwprintf(stderr, L"[boreal-media-engine] MJPEG debug mode enabled\n");
+    }
 
     boreal::ipc::PipeServer server(base + L"-cmd",
         [&engine, &evtPipe](const std::string& line) {
@@ -260,16 +310,9 @@ int wmain(int argc, wchar_t* argv[]) {
                         engine.webrtc =
                             std::make_unique<boreal::webrtc::WebRtcTransport>();
                         engine.webrtc->setEventCallback(
-                            [&evtPipe](const std::string& kind,
-                                       const std::string& sdp,
-                                       const std::string& candidate,
-                                       const std::string& sdpMid,
-                                       int sdpMLineIndex) {
-                                evtPipe.send(boreal::protocol::makeWebRtcEvent(
-                                    kind, sdp, candidate, sdpMid, sdpMLineIndex));
-                            });
+                            &onWebRtcEvent, &evtPipe);
                     }
-                    engine.webrtc->onSignal(params.signalJson);
+                    engine.webrtc->onSignal(params.signalJson.c_str());
 #else
                     evtPipe.send(boreal::protocol::makeErrorMessage(
                         requestId, "WebRTC transport not built (BOREAL_WEBRTC=OFF)"));

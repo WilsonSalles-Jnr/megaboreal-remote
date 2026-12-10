@@ -1,35 +1,47 @@
 #include "encode/H264Encoder.h"
 #include "encode/Nv12Converter.h"
 
+#include "codec_api.h"
+
 #include <chrono>
+#include <cstdio>
 #include <cstring>
 
 namespace boreal::encode {
 namespace {
-
-// H.264 Encoder MFT CLSID {6CA50344-051A-4DF0-8C62-66C8C4A63654}
-const GUID CLSID_H264_ENCODER_MFT =
-    {0x6CA50344, 0x051A, 0x4DF0,
-     {0x8C, 0x62, 0x66, 0xC8, 0xC4, 0xA6, 0x36, 0x54}};
 
 std::uint64_t nowMs() {
     return static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::milliseconds>(
             std::chrono::steady_clock::now().time_since_epoch()).count());
 }
 
+using WelsCreateSVCEncoder_t = int (*)(ISVCEncoder**);
+using WelsDestroySVCEncoder_t = void (*)(ISVCEncoder*);
+
 } // namespace
 
-H264Encoder::H264Encoder() {
-    HRESULT hr = MFStartup(MF_VERSION, MFSTARTUP_FULL);
-    mfStarted_ = SUCCEEDED(hr);
-    if (!mfStarted_) {
-        fail("MFStartup failed");
-    }
-}
+H264Encoder::H264Encoder() = default;
 
 H264Encoder::~H264Encoder() {
     shutdown();
-    if (mfStarted_) MFShutdown();
+    if (encoder_ && dll_) {
+        auto destroy = reinterpret_cast<WelsDestroySVCEncoder_t>(
+            GetProcAddress(dll_, "WelsDestroySVCEncoder"));
+        if (destroy) destroy(encoder_);
+        encoder_ = nullptr;
+    }
+    if (dll_) FreeLibrary(dll_);
+}
+
+bool H264Encoder::ensureDll() {
+    if (dll_) return true;
+    // openh264.dll ships next to the engine binary (see CMakeLists.txt).
+    dll_ = LoadLibraryW(L"openh264.dll");
+    if (!dll_) {
+        fail("LoadLibrary(openh264.dll) failed");
+        return false;
+    }
+    return true;
 }
 
 void H264Encoder::setEncodedSampleCallback(EncodedSampleCallback cb) {
@@ -37,9 +49,31 @@ void H264Encoder::setEncodedSampleCallback(EncodedSampleCallback cb) {
     onSample_ = std::move(cb);
 }
 
-void H264Encoder::configure(int width, int height, int fps, std::uint64_t bitrateBps) {
+void H264Encoder::destroyEncoder() {
+    if (encoder_) {
+        auto destroy = reinterpret_cast<WelsDestroySVCEncoder_t>(
+            GetProcAddress(dll_, "WelsDestroySVCEncoder"));
+        if (destroy) destroy(encoder_);
+        encoder_ = nullptr;
+    }
+}
+
+void H264Encoder::configure(int width, int height, int fps,
+                            std::uint64_t bitrateBps) {
     std::lock_guard<std::mutex> lock(mutex_);
-    shutdown();
+    destroyEncoder();
+    healthy_ = true;
+    lastError_.clear();
+
+    if (!ensureDll()) return;
+
+    auto create = reinterpret_cast<WelsCreateSVCEncoder_t>(
+        GetProcAddress(dll_, "WelsCreateSVCEncoder"));
+    if (!create) { fail("WelsCreateSVCEncoder not found"); return; }
+    if (create(&encoder_) != 0 || !encoder_) {
+        fail("WelsCreateSVCEncoder failed");
+        return;
+    }
 
     width_ = width;
     height_ = height;
@@ -49,41 +83,42 @@ void H264Encoder::configure(int width, int height, int fps, std::uint64_t bitrat
     framesSubmitted_ = framesEncoded_ = bytesEncoded_ = 0;
     fpsWindowStartMs_ = nowMs();
 
-    Microsoft::WRL::ComPtr<IMFAttributes> attrs;
-    if (FAILED(MFCreateAttributes(&attrs, 2))) { fail("MFCreateAttributes failed"); return; }
-
-    if (FAILED(MFCreateTransform(CLSID_H264_ENCODER_MFT, attrs.Get(), &encoder_))) {
-        fail("MFCreateTransform(H264) failed");
+    SEncParamExt param;
+    if (encoder_->GetDefaultParams(&param) != 0) {
+        fail("GetDefaultParams failed");
         return;
     }
 
-    Microsoft::WRL::ComPtr<IMFMediaType> inType;
-    MFCreateMediaType(&inType);
-    inType->SetGUID(MF_MT_MAJOR_TYPE, MFMediaType_Video);
-    inType->SetGUID(MF_MT_SUBTYPE, MFVideoFormat_NV12);
-    MFSetAttributeSize(inType.Get(), MF_MT_FRAME_SIZE, width, height);
-    MFSetAttributeRatio(inType.Get(), MF_MT_FRAME_RATE, fps, 1);
-    MFSetAttributeRatio(inType.Get(), MF_MT_PIXEL_ASPECT_RATIO, 1, 1);
+    param.iUsageType = CAMERA_VIDEO_REAL_TIME;
+    param.iPicWidth = width;
+    param.iPicHeight = height;
+    param.iTargetBitrate = static_cast<int>(bitrateBps);
+    param.iRCMode = RC_BITRATE_MODE;
+    param.fMaxFrameRate = static_cast<float>(fps);
+    param.iSpatialLayerNum = 1;
+    param.sSpatialLayers[0].iVideoWidth = width;
+    param.sSpatialLayers[0].iVideoHeight = height;
+    param.sSpatialLayers[0].fFrameRate = static_cast<float>(fps);
+    param.sSpatialLayers[0].iSpatialBitrate = static_cast<int>(bitrateBps);
+    param.sSpatialLayers[0].iMaxSpatialBitrate = static_cast<int>(bitrateBps);
+    param.sSpatialLayers[0].uiProfileIdc = PRO_BASELINE;
+    param.sSpatialLayers[0].uiLevelIdc = LEVEL_4_0;
+    // Baseline profile requires CAVLC and a single reference for low latency.
+    param.iEntropyCodingModeFlag = 0;
+    param.iNumRefFrame = 1;
+    param.bEnableFrameSkip = false;
+    param.iMultipleThreadIdc = 1;
+    param.uiIntraPeriod = static_cast<unsigned int>(fps * 2);
+    param.eSpsPpsIdStrategy = INCREASING_ID;
 
-    HRESULT hr = encoder_->SetInputType(0, inType.Get(), 0);
-    if (FAILED(hr)) { fail("SetInputType(NV12) failed"); return; }
-
-    Microsoft::WRL::ComPtr<IMFMediaType> outType;
-    MFCreateMediaType(&outType);
-    outType->SetGUID(MF_MT_MAJOR_TYPE, MFMediaType_Video);
-    outType->SetGUID(MF_MT_SUBTYPE, MFVideoFormat_H264);
-    MFSetAttributeSize(outType.Get(), MF_MT_FRAME_SIZE, width, height);
-    MFSetAttributeRatio(outType.Get(), MF_MT_FRAME_RATE, fps, 1);
-    MFSetAttributeRatio(outType.Get(), MF_MT_PIXEL_ASPECT_RATIO, 1, 1);
-    outType->SetUINT64(MF_MT_AVG_BITRATE, bitrateBps);
-    outType->SetUINT32(MF_MT_MPEG2_PROFILE, 66); // H.264 Baseline: no B-frames, low latency
-
-    hr = encoder_->SetOutputType(0, outType.Get(), 0);
-    if (FAILED(hr)) { fail("SetOutputType(H264) failed"); return; }
-
-    encoder_->ProcessMessage(MFT_MESSAGE_NOTIFY_BEGIN_STREAMING, 0);
-    hr = encoder_->ProcessMessage(MFT_MESSAGE_NOTIFY_START_OF_STREAM, 0);
-    if (FAILED(hr)) { fail("MFT start-of-stream failed"); return; }
+    std::fwprintf(stderr, L"[h264] InitializeExt %dx%d@%d %llu bps\n",
+                 width, height, fps, bitrateBps);
+    const int initRv = encoder_->InitializeExt(&param);
+    std::fwprintf(stderr, L"[h264] InitializeExt rv=%d\n", initRv);
+    if (initRv != 0) {
+        fail("InitializeExt failed");
+        return;
+    }
 
     healthy_ = true;
     lastError_.clear();
@@ -95,128 +130,73 @@ void H264Encoder::submitFrame(const std::uint8_t* bgra, int srcStrideBytes,
     if (!encoder_ || !healthy_) return;
     if (width != width_ || height != height_) return;
 
-    const int nv12Size = width * height * 3 / 2;
-    std::vector<std::uint8_t> nv12(nv12Size);
-    if (!bgraToNv12(bgra, srcStrideBytes, width, height, nv12.data(), nv12Size)) {
-        fail("NV12 conversion failed");
+    if (framesSubmitted_ == 0)
+        std::fwprintf(stderr, L"[h264] submitFrame %dx%d stride=%d\n",
+                     width, height, srcStrideBytes);
+    const int i420Size = width * height * 3 / 2;
+    std::vector<std::uint8_t> i420(i420Size);
+    if (!bgraToI420(bgra, srcStrideBytes, width, height, i420.data(), i420Size)) {
+        fail("I420 conversion failed");
         return;
     }
+    if (framesSubmitted_ == 0) std::fwprintf(stderr, L"[h264] i420 done\n");
 
-    Microsoft::WRL::ComPtr<IMFMediaBuffer> buffer;
-    if (FAILED(MFCreateMemoryBuffer(nv12Size, &buffer))) {
-        fail("MFCreateMemoryBuffer failed");
-        return;
-    }
-    BYTE* dst = nullptr;
-    DWORD maxLen = 0;
-    if (FAILED(buffer->Lock(&dst, &maxLen, nullptr)) || maxLen < static_cast<DWORD>(nv12Size)) {
-        fail("buffer Lock failed");
-        return;
-    }
-    std::memcpy(dst, nv12.data(), nv12Size);
-    buffer->Unlock();
-    buffer->SetCurrentLength(nv12Size);
+    const int ySize = width * height;
+    const int uvSize = ySize / 4;
+    SSourcePicture pic{};
+    pic.iColorFormat = videoFormatI420;
+    pic.iPicWidth = width;
+    pic.iPicHeight = height;
+    pic.iStride[0] = width;                    // Y plane stride (bytes)
+    pic.pData[0] = i420.data();
+    pic.iStride[1] = width / 2;                // U plane stride (bytes)
+    pic.pData[1] = i420.data() + ySize;
+    pic.iStride[2] = width / 2;                // V plane stride (bytes)
+    pic.pData[2] = i420.data() + ySize + uvSize;
+    pic.uiTimeStamp = static_cast<long long>(
+        frameIndex_ * 1000LL / (fps_ > 0 ? fps_ : 30));
 
-    Microsoft::WRL::ComPtr<IMFSample> sample;
-    if (FAILED(MFCreateSample(&sample))) {
-        fail("MFCreateSample failed");
-        return;
-    }
-    sample->AddBuffer(buffer.Get());
-    const std::int64_t pts = static_cast<std::int64_t>(frameIndex_) * 10'000'000LL / fps_;
-    sample->SetSampleTime(pts);
-    sample->SetSampleDuration(10'000'000LL / fps_);
+    SFrameBSInfo info{};
+    if (frameIndex_ == 0) std::fwprintf(stderr, L"[h264] first EncodeFrame\n");
+    const int rv = encoder_->EncodeFrame(&pic, &info);
+    if (frameIndex_ == 0) std::fwprintf(stderr, L"[h264] EncodeFrame rv=%d size=%d\n",
+                                      rv, info.iFrameSizeInBytes);
     ++frameIndex_;
-
-    HRESULT hr = encoder_->ProcessInput(0, sample.Get(), 0);
-    if (FAILED(hr)) {
-        fail("ProcessInput failed");
+    if (rv != 0) {
+        fail("EncodeFrame failed");
         return;
     }
+    if (info.eFrameType == videoFrameTypeSkip || info.iFrameSizeInBytes <= 0) {
+        return;
+    }
+
+    // Deliver the whole access unit; pBsBuf holds Annex-B NAL units.
+    const SLayerBSInfo& layer = info.sLayerInfo[0];
+    if (layer.pBsBuf && layer.pNalLengthInByte && info.iFrameSizeInBytes > 0 && onSample_) {
+        onSample_(layer.pBsBuf, static_cast<std::uint32_t>(info.iFrameSizeInBytes),
+                  pic.uiTimeStamp * 10'000LL); // ms -> 100ns
+        bytesEncoded_ += static_cast<std::uint64_t>(info.iFrameSizeInBytes);
+    }
+    ++framesEncoded_;
     ++framesSubmitted_;
-    drainOutput();
-}
-
-void H264Encoder::drainOutput() {
-    for (;;) {
-        MFT_OUTPUT_DATA_BUFFER outBuf{};
-        outBuf.dwStreamID = 0;
-        outBuf.pEvents = nullptr;
-        DWORD status = 0;
-
-        HRESULT hr = encoder_->ProcessOutput(0, 1, &outBuf, &status);
-
-        if (hr == MF_E_TRANSFORM_NEED_MORE_INPUT) {
-            if (outBuf.pSample) outBuf.pSample->Release();
-            if (outBuf.pEvents) outBuf.pEvents->Release();
-            break;
-        }
-        if (hr == MF_E_TRANSFORM_STREAM_CHANGE) {
-            // Output type changed; renegotiate is not expected mid-stream.
-            if (outBuf.pSample) outBuf.pSample->Release();
-            if (outBuf.pEvents) outBuf.pEvents->Release();
-            break;
-        }
-        if (FAILED(hr)) {
-            fail("ProcessOutput failed");
-            if (outBuf.pSample) outBuf.pSample->Release();
-            if (outBuf.pEvents) outBuf.pEvents->Release();
-            break;
-        }
-
-        if (outBuf.pSample) {
-            deliverSample(outBuf.pSample);
-            outBuf.pSample->Release();
-            ++framesEncoded_;
-        }
-        if (outBuf.pEvents) outBuf.pEvents->Release();
-
-        if (status & MFT_OUTPUT_DATA_BUFFER_NO_SAMPLE) break;
-        if (FAILED(encoder_->GetOutputStatus(&status)) ||
-            (status & MFT_OUTPUT_STATUS_READY) == 0) {
-            break;
-        }
-    }
-}
-
-void H264Encoder::deliverSample(IMFSample* sample) {
-    if (!onSample_) return;
-    DWORD count = 0;
-    if (FAILED(sample->GetBufferCount(&count))) return;
-    const std::int64_t pts = sample->GetSampleTime();
-    for (DWORD i = 0; i < count; ++i) {
-        Microsoft::WRL::ComPtr<IMFMediaBuffer> buf;
-        if (FAILED(sample->GetBufferByIndex(i, &buf))) continue;
-        BYTE* data = nullptr;
-        DWORD maxLen = 0, curLen = 0;
-        if (SUCCEEDED(buf->Lock(&data, &maxLen, &curLen))) {
-            onSample_(data, curLen, pts);
-            bytesEncoded_ += curLen;
-            buf->Unlock();
-        }
-    }
 }
 
 void H264Encoder::flush() {
-    std::lock_guard<std::mutex> lock(mutex_);
-    if (!encoder_) return;
-    encoder_->ProcessMessage(MFT_MESSAGE_COMMAND_FLUSH, 0);
-    drainOutput();
+    // OpenH264 emits frames synchronously; nothing to drain.
 }
 
 void H264Encoder::setBitrate(std::uint64_t bitrateBps) {
-    // Mid-stream bitrate changes require output-type renegotiation, which the
-    // current pipeline does not support; store for the next configure().
+    std::lock_guard<std::mutex> lock(mutex_);
     bitrateBps_ = bitrateBps;
+    if (encoder_) {
+        int br = static_cast<int>(bitrateBps);
+        encoder_->SetOption(ENCODER_OPTION_BITRATE, &br);
+    }
 }
 
 void H264Encoder::shutdown() {
-    if (encoder_) {
-        encoder_->ProcessMessage(MFT_MESSAGE_NOTIFY_END_OF_STREAM, 0);
-        encoder_->ProcessMessage(MFT_MESSAGE_COMMAND_FLUSH, 0);
-        encoder_->ProcessMessage(MFT_MESSAGE_NOTIFY_END_STREAMING, 0);
-        encoder_.Reset();
-    }
+    std::lock_guard<std::mutex> lock(mutex_);
+    destroyEncoder();
     healthy_ = true;
     lastError_.clear();
 }

@@ -1,0 +1,20 @@
+^C:\USERS\WINADM\DESKTOP\MEGABOREAL\REMOTE\BOREAL-REMOTE-NATIVE\BUILD-WEBRTC\CMAKEFILES\A94AE2191F84D2E416442B071AD1668D\WEBRTCTRANSPORT.LIBCPP.OBJ.RULE
+setlocal
+C:\Users\WinADM\AppData\Local\Microsoft\WinGet\Packages\Kitware.CMake_Microsoft.Winget.Source_8wekyb3d8bbwe\cmake-4.4.4-windows-x86_64\bin\cmake.exe -DSOURCE=C:/Users/WinADM/Desktop/megaboreal/remote/boreal-remote-native/src/webrtc/WebRtcTransport.cpp -DOBJECT=C:/Users/WinADM/Desktop/megaboreal/remote/boreal-remote-native/build-webrtc/WebRtcTransport.libcpp.obj -DBOREAL_ROOT=C:/Users/WinADM/Desktop/megaboreal/remote/boreal-remote-native -DWEBRTC_INCLUDE_ROOT=C:/Users/WinADM/third_party/webrtc-sdk/webrtc/include "-DCLANG_CL=C:/Program Files/LLVM/bin/clang-cl.exe" -P C:/Users/WinADM/Desktop/megaboreal/remote/boreal-remote-native/cmake/CompileWebRtcTransport.cmake
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\WINADM\DESKTOP\MEGABOREAL\REMOTE\BOREAL-REMOTE-NATIVE\CMAKELISTS.TXT
+setlocal
+C:\Users\WinADM\AppData\Local\Microsoft\WinGet\Packages\Kitware.CMake_Microsoft.Winget.Source_8wekyb3d8bbwe\cmake-4.4.4-windows-x86_64\bin\cmake.exe -SC:/Users/WinADM/Desktop/megaboreal/remote/boreal-remote-native -BC:/Users/WinADM/Desktop/megaboreal/remote/boreal-remote-native/build-webrtc --check-stamp-file C:/Users/WinADM/Desktop/megaboreal/remote/boreal-remote-native/build-webrtc/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

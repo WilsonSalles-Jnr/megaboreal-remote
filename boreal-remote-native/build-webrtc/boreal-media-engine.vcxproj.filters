@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\src\main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\src\protocol\Protocol.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\src\ipc\PipeServer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\src\ipc\PipeWriter.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\src\capture\DesktopDuplication.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\src\encode\H264Encoder.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\src\encode\Nv12Converter.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\src\audio\WasapiLoopback.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\src\media\JpegEncoder.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\build-webrtc\CMakeFiles\a94ae2191f84d2e416442b071ad1668d\WebRtcTransport.libcpp.obj.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Object Include="C:\Users\WinADM\Desktop\megaboreal\remote\boreal-remote-native\build-webrtc\WebRtcTransport.libcpp.obj">
+      <Filter>Object Files</Filter>
+    </Object>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{9388F191-9694-34E0-84EE-B112C141F057}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Object Files">
+      <UniqueIdentifier>{AF80CB38-EE02-36B7-A8E1-50BA6B0357BF}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{6551AD05-A4CC-35C2-9A90-E779EB4CA2F9}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
