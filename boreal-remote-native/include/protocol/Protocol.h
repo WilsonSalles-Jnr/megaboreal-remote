@@ -35,6 +35,8 @@ struct StartStreamParams {
     std::string audioCodec = "OPUS";
     int audioChannels = 2;
     int audioSampleRate = 48'000;
+    // True when the payload explicitly carried videoBitrate (vs. the default).
+    bool hasVideoBitrate = false;
     // For kSignal only: raw JSON payload (kind/sdp/candidate/sdpMid/sdpMLineIndex).
     std::string signalJson;
 };

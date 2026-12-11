@@ -13,12 +13,15 @@ const els = {
     gamepadStatus: document.getElementById("gamepadStatus"),
     sessionInfo: document.getElementById("sessionInfo"),
     btnEnd: document.getElementById("btnEnd"),
+    btnFullscreen: document.getElementById("btnFullscreen"),
+    screen: document.getElementById("screen"),
     appList: document.getElementById("appList"),
     lastEvent: document.getElementById("lastEvent"),
     latencyValue: document.getElementById("latencyValue"),
     latencyDetail: document.getElementById("latencyDetail"),
     resList: document.getElementById("resList"),
     resStatus: document.getElementById("resStatus"),
+    audioList: document.getElementById("audioList"),
 };
 
 let ws = null;
@@ -78,6 +81,7 @@ async function startSession() {
         connectWs();
         loadApplications();
         renderResolutions();
+        renderAudioToggle();
     } catch (err) {
         console.error("session start failed", err);
         setStatus("Erro", "err");
@@ -272,10 +276,10 @@ async function endSession() {
 // --- Streaming quality (resolution presets) --------------------------------
 
 const RESOLUTIONS = [
-    { label: "360p", width: 640, height: 360 },
-    { label: "480p", width: 854, height: 480 },
-    { label: "720p", width: 1280, height: 720 },
-    { label: "1080p", width: 1920, height: 1080 },
+    { label: "360p", width: 640, height: 360, videoBitrate: 800_000 },
+    { label: "480p", width: 854, height: 480, videoBitrate: 1_500_000 },
+    { label: "720p", width: 1280, height: 720, videoBitrate: 2_500_000 },
+    { label: "1080p", width: 1920, height: 1080, videoBitrate: 4_000_000 },
 ];
 
 function renderResolutions() {
@@ -285,13 +289,37 @@ function renderResolutions() {
         const btn = document.createElement("button");
         btn.textContent = res.label;
         btn.addEventListener("click", () => {
-            send("SET_RESOLUTION", { width: res.width, height: res.height });
+            send("SET_RESOLUTION", {
+                width: res.width,
+                height: res.height,
+                videoBitrate: res.videoBitrate,
+            });
             els.resList.querySelectorAll("button").forEach((b) =>
                 b.classList.toggle("active", b === btn));
             els.resStatus.textContent = `Aplicando ${res.label}…`;
         });
         li.appendChild(btn);
         els.resList.appendChild(li);
+    }
+}
+
+// --- Audio toggle ----------------------------------------------------------
+
+function renderAudioToggle() {
+    els.audioList.innerHTML = "";
+    for (const [label, enabled] of [["Ligado", true], ["Desligado", false]]) {
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.textContent = label;
+        btn.classList.toggle("active", enabled);
+        btn.addEventListener("click", () => {
+            send("SET_AUDIO_ENABLED", { enabled });
+            els.audioList.querySelectorAll("button").forEach((b) =>
+                b.classList.toggle("active", b === btn));
+            els.lastEvent.textContent = `Áudio ${label.toLowerCase()}`;
+        });
+        li.appendChild(btn);
+        els.audioList.appendChild(li);
     }
 }
 
@@ -346,46 +374,135 @@ setInterval(async () => {
 }, 3000);
 
 // Latency readout, refreshed every second while the peer is connected.
-// "Latência" = RTT/2 + média do jitter buffer do vídeo — estimativa do
-// glass-to-glass a partir do recebimento (não inclui captura/encode no host).
+// "Latência" = RTT/2 + jitter buffer médio da janela recente (delta de 1s —
+// a média acumulada do getStats esconderia regressões recentes).
+let prevVideoStats = null;
 setInterval(async () => {
     if (!pc || pc.connectionState !== "connected") {
         els.latencyValue.textContent = "—";
         els.latencyDetail.textContent = "Sem conexão";
+        prevVideoStats = null;
         return;
     }
     try {
         const stats = await pc.getStats();
         let rtt = null;
+        let availBitrate = null;
         let video = null;
+        let remoteVideo = null;
         stats.forEach((r) => {
             if (r.type === "candidate-pair" &&
-                (r.nominated === true || r.state === "succeeded") &&
-                typeof r.currentRoundTripTime === "number") {
-                if (rtt === null || r.currentRoundTripTime < rtt) {
+                (r.nominated === true || r.state === "succeeded")) {
+                if (typeof r.currentRoundTripTime === "number" &&
+                    (rtt === null || r.currentRoundTripTime < rtt)) {
                     rtt = r.currentRoundTripTime;
+                }
+                if (typeof r.availableOutgoingBitrate === "number" &&
+                    (availBitrate === null || r.availableOutgoingBitrate > availBitrate)) {
+                    availBitrate = r.availableOutgoingBitrate;
                 }
             }
             if (r.type === "inbound-rtp" && r.kind === "video") {
-                video = r;
+                // Com RTX há um inbound-rtp extra para o stream de
+                // retransmissão (fica ~0 bytes sem perda). Fica o de maior
+                // bytesReceived, que é o stream de mídia.
+                if (video === null ||
+                    (r.bytesReceived ?? 0) > (video.bytesReceived ?? 0)) {
+                    video = r;
+                }
+            }
+            // Receiver-side view: RTT e perda medidos do nosso lado.
+            // Não tem `kind` (um por m-line) — fica o de maior fractionLost,
+            // que na prática é o de vídeo quando há perda.
+            if (r.type === "remote-inbound-rtp" &&
+                (remoteVideo === null ||
+                 (r.fractionLost ?? 0) > (remoteVideo.fractionLost ?? 0))) {
+                remoteVideo = r;
             }
         });
+        // RTT medido pelo receptor é mais representativo que o candidate-pair.
+        if (remoteVideo && typeof remoteVideo.roundTripTime === "number") {
+            rtt = remoteVideo.roundTripTime;
+        }
 
-        const jitterBufferAvg = video && video.jitterBufferEmittedCount > 0
+        const jbAvg = video && video.jitterBufferEmittedCount > 0
             ? video.jitterBufferDelay / video.jitterBufferEmittedCount
             : null;
-        const decodeAvg = video && video.framesDecoded > 0
-            ? video.totalDecodeTime / video.framesDecoded
-            : null;
+        let jbRecent = null;
+        if (video && prevVideoStats &&
+            typeof video.jitterBufferDelay === "number" &&
+            typeof prevVideoStats.jitterBufferDelay === "number") {
+            const dDelay = video.jitterBufferDelay - prevVideoStats.jitterBufferDelay;
+            const dEmitted = (video.jitterBufferEmittedCount ?? 0) -
+                (prevVideoStats.jitterBufferEmittedCount ?? 0);
+            if (dEmitted > 0 && dDelay >= 0) {
+                jbRecent = dDelay / dEmitted;
+            }
+        }
+        // Bitrate real de vídeo recebido: delta de bytesReceived na janela
+        // de 1s. Diferente do candidate-pair.availableOutgoingBitrate, que
+        // estima a banda de UPLINK do cliente (irrelevante num viewer).
+        let rxBitrate = null;
+        if (video && prevVideoStats &&
+            typeof video.bytesReceived === "number" &&
+            typeof video.timestamp === "number" &&
+            typeof prevVideoStats.bytesReceived === "number" &&
+            typeof prevVideoStats.timestamp === "number") {
+            const dBytes = (video.bytesReceived + (video.headerBytesReceived ?? 0)) -
+                (prevVideoStats.bytesReceived + (prevVideoStats.headerBytesReceived ?? 0));
+            const dT = video.timestamp - prevVideoStats.timestamp;
+            if (dT > 0 && dBytes >= 0) {
+                rxBitrate = (dBytes * 8) / dT;
+            }
+        }
+        // Perda de pacotes medida no receptor: remote-inbound-rtp só existe
+        // no lado que envia, então no cliente usamos packetsLost/
+        // packetsReceived do inbound-rtp de vídeo (delta na janela de 1s).
+        let loss = null;
+        if (video && typeof video.packetsReceived === "number" &&
+            typeof video.packetsLost === "number") {
+            const cumLost = Math.max(0, video.packetsLost);
+            const cumTotal = video.packetsReceived + cumLost;
+            if (prevVideoStats &&
+                typeof prevVideoStats.packetsReceived === "number" &&
+                typeof prevVideoStats.packetsLost === "number") {
+                const dRecv = video.packetsReceived - prevVideoStats.packetsReceived;
+                const dLost = Math.max(0, video.packetsLost) -
+                    Math.max(0, prevVideoStats.packetsLost);
+                const dTotal = dRecv + dLost;
+                if (dTotal > 0) {
+                    loss = Math.max(0, dLost) / dTotal;
+                }
+            }
+            if (loss === null && cumTotal > 0) {
+                loss = cumLost / cumTotal;
+            }
+        }
+        if (video) {
+            prevVideoStats = {
+                jitterBufferDelay: video.jitterBufferDelay,
+                jitterBufferEmittedCount: video.jitterBufferEmittedCount,
+                bytesReceived: video.bytesReceived,
+                headerBytesReceived: video.headerBytesReceived,
+                timestamp: video.timestamp,
+                packetsReceived: video.packetsReceived,
+                packetsLost: video.packetsLost,
+            };
+        } else {
+            prevVideoStats = null;
+        }
+        const jb = jbRecent ?? jbAvg;
 
         const parts = [];
         if (rtt !== null) parts.push(`RTT ${(rtt * 1000).toFixed(0)}ms`);
-        if (jitterBufferAvg !== null) parts.push(`jitter ${(jitterBufferAvg * 1000).toFixed(1)}ms`);
-        if (decodeAvg !== null) parts.push(`decode ${(decodeAvg * 1000).toFixed(1)}ms`);
+        if (jb !== null) parts.push(`jb ${(jb * 1000).toFixed(1)}ms`);
+        if (loss !== null) parts.push(`loss ${(loss * 100).toFixed(1)}%`);
+        if (rxBitrate !== null) parts.push(`rx ${(rxBitrate / 1e6).toFixed(1)}Mb`);
+        if (availBitrate !== null) parts.push(`bw ${(availBitrate / 1e6).toFixed(1)}Mb`);
         els.latencyDetail.textContent = parts.length ? parts.join(" · ") : "Coletando…";
 
-        if (rtt !== null && jitterBufferAvg !== null) {
-            const totalMs = (rtt / 2 + jitterBufferAvg) * 1000;
+        if (rtt !== null && jb !== null) {
+            const totalMs = (rtt / 2 + jb) * 1000;
             els.latencyValue.textContent = `${totalMs.toFixed(0)} ms`;
             els.latencyValue.style.color = totalMs < 50 ? "var(--ok)" :
                 totalMs < 150 ? "var(--warn)" : "var(--error)";
@@ -495,6 +612,27 @@ document.addEventListener("click", tryPlayAudio);
 document.addEventListener("keydown", tryPlayAudio);
 window.addEventListener("pagehide", releaseAll);
 els.btnEnd.addEventListener("click", endSession);
+
+// Fullscreen toggles the screen section so the remote desktop fills the
+// display; falls back to the whole document if section fullscreen is denied.
+if (els.btnFullscreen) {
+    els.btnFullscreen.addEventListener("click", async () => {
+        try {
+            if (document.fullscreenElement) {
+                await document.exitFullscreen();
+            } else if (els.screen && els.screen.requestFullscreen) {
+                await els.screen.requestFullscreen();
+            } else if (document.documentElement.requestFullscreen) {
+                await document.documentElement.requestFullscreen();
+            }
+        } catch { /* fullscreen denied — e.g. iframe policy on the client */ }
+    });
+    document.addEventListener("fullscreenchange", () => {
+        els.btnFullscreen.textContent = document.fullscreenElement
+            ? "Sair da tela cheia"
+            : "Tela cheia";
+    });
+}
 
 startSession();
 requestAnimationFrame(poll);

@@ -55,7 +55,10 @@ bool parseCommand(const std::string& json, MessageType& type, StartStreamParams&
         params.height = p.value("height", params.height);
         params.fps = p.value("fps", params.fps);
         params.videoCodec = p.value("videoCodec", params.videoCodec);
-        params.videoBitrate = p.value("videoBitrate", params.videoBitrate);
+        if (p.contains("videoBitrate")) {
+            params.videoBitrate = p.value("videoBitrate", params.videoBitrate);
+            params.hasVideoBitrate = true;
+        }
         params.audioEnabled = p.value("audioEnabled", params.audioEnabled);
         params.audioCodec = p.value("audioCodec", params.audioCodec);
         params.audioChannels = p.value("audioChannels", params.audioChannels);

@@ -173,6 +173,12 @@ void DesktopDuplication::captureLoop(FrameCallback onFrame) {
                 if (std::chrono::duration_cast<std::chrono::milliseconds>(
                         now - lastDeliver).count() >= 500) {
                     lastDeliver = now;
+                    static int redeliverCount = 0;
+                    if (++redeliverCount % 20 == 0) {
+                        std::fprintf(stderr,
+                            "[dxgi] static redeliver x%d (screen idle)\n",
+                            redeliverCount);
+                    }
                     onFrame(lastW, lastH, lastStride, pixels.data());
                 }
             }
@@ -214,6 +220,16 @@ void DesktopDuplication::captureLoop(FrameCallback onFrame) {
         // Only process desktop frames (skip cursor-only updates).
         bool haveDesktop = (frameInfo.LastPresentTime.QuadPart != 0);
         if (haveDesktop && resource) {
+            // Pace before the GPU->CPU readback: DXGI delivers at the
+            // display refresh rate (e.g. 144 Hz) but consumers only need
+            // targetFps frames — skip the staging copy for the rest.
+            const int targetFps = targetFps_.load(std::memory_order_relaxed);
+            if (targetFps > 0 &&
+                std::chrono::steady_clock::now() - lastDeliver <
+                    std::chrono::milliseconds(1000 / targetFps)) {
+                duplication_->ReleaseFrame();
+                continue;
+            }
             ID3D11Texture2D* rawTexture = nullptr;
             hr = resource->QueryInterface(__uuidof(ID3D11Texture2D),
                                           reinterpret_cast<void**>(&rawTexture));
@@ -245,6 +261,7 @@ void DesktopDuplication::captureLoop(FrameCallback onFrame) {
                 }
 
                 if (stagingTexture_) {
+                    const auto rb0 = std::chrono::steady_clock::now();
                     context_->CopyResource(stagingTexture_, frameTexture.get());
                     D3D11_MAPPED_SUBRESOURCE mapped{};
                     if (SUCCEEDED(context_->Map(stagingTexture_, 0,
@@ -256,6 +273,19 @@ void DesktopDuplication::captureLoop(FrameCallback onFrame) {
                         std::memcpy(pixels.data(), mapped.pData,
                                     static_cast<size_t>(stride) * h);
                         context_->Unmap(stagingTexture_, 0);
+                        const auto rbUs = std::chrono::duration_cast<
+                            std::chrono::microseconds>(
+                            std::chrono::steady_clock::now() - rb0).count();
+                        static double rbSum = 0;
+                        static int rbN = 0;
+                        rbSum += static_cast<double>(rbUs);
+                        if (++rbN % 300 == 0) {
+                            std::fprintf(stderr,
+                                "[dxgi] readback avg=%.2fms over %d frames\n",
+                                rbSum / rbN / 1000.0, rbN);
+                            rbSum = 0;
+                            rbN = 0;
+                        }
                         ++frameCount_;
                         lastW = w;
                         lastH = h;

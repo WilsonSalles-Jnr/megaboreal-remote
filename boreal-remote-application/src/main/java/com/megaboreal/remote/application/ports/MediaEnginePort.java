@@ -33,8 +33,15 @@ public interface MediaEnginePort {
     /**
      * Requests a live streaming resolution change on the engine.
      * Implementations should apply it without restarting the stream.
+     * videoBitrateBps caps the encoder/send bitrate (&lt;= 0 keeps current).
      */
-    default void setResolution(int width, int height) {
+    default void setResolution(int width, int height, long videoBitrateBps) {
+    }
+
+    /**
+     * Enables or disables desktop audio capture on the engine, live.
+     */
+    default void setAudioEnabled(boolean enabled) {
     }
 
     /**

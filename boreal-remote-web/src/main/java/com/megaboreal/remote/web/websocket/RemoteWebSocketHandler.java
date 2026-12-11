@@ -136,12 +136,16 @@ public class RemoteWebSocketHandler extends TextWebSocketHandler {
             case "SET_RESOLUTION" -> {
                 int w = body.path("width").asInt(0);
                 int h = body.path("height").asInt(0);
+                long bitrate = body.path("videoBitrate").asLong(0);
                 if (w <= 0 || h <= 0 || w > 7680 || h > 4320
-                        || w % 2 != 0 || h % 2 != 0) {
+                        || w % 2 != 0 || h % 2 != 0
+                        || bitrate < 0 || bitrate > 100_000_000L) {
                     throw new DomainException("invalid resolution");
                 }
-                mediaEngine.setResolution(w, h);
+                mediaEngine.setResolution(w, h, bitrate);
             }
+            case "SET_AUDIO_ENABLED" -> mediaEngine.setAudioEnabled(
+                    body.path("enabled").asBoolean(true));
             default -> throw new DomainException("unknown message type");
         }
     }

@@ -38,6 +38,11 @@ public:
     int height() const { return height_; }
     double fps() const;
 
+    // Caps delivered frames per second. DXGI acquires at the display
+    // refresh rate; frames beyond this rate are released without the
+    // expensive GPU->CPU readback. 0 = deliver every acquired frame.
+    void setTargetFps(int fps) { targetFps_.store(fps); }
+
 private:
     void captureLoop(FrameCallback onFrame);
     void releaseDxgi();
@@ -59,6 +64,7 @@ private:
     // FPS accounting
     std::atomic<std::uint64_t> frameCount_{0};
     std::atomic<std::uint64_t> windowStartMs_{0};
+    std::atomic<int> targetFps_{0};
 };
 
 } // namespace boreal::capture

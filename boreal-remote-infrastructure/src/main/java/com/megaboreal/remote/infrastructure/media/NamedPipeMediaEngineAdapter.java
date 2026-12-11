@@ -295,10 +295,13 @@ public class NamedPipeMediaEngineAdapter implements MediaEnginePort, AutoCloseab
     }
 
     @Override
-    public void setResolution(int width, int height) {
+    public void setResolution(int width, int height, long videoBitrateBps) {
         ObjectNode payload = mapper.createObjectNode();
         payload.put("width", width);
         payload.put("height", height);
+        if (videoBitrateBps > 0) {
+            payload.put("videoBitrate", videoBitrateBps);
+        }
         JsonNode response = sendAndWait("SET_RESOLUTION", payload);
         applyStatus(response);
         // Keep the watchdog restart payload in sync with the live setting.
@@ -306,6 +309,21 @@ public class NamedPipeMediaEngineAdapter implements MediaEnginePort, AutoCloseab
         if (last != null) {
             last.put("width", width);
             last.put("height", height);
+            if (videoBitrateBps > 0) {
+                last.put("videoBitrate", videoBitrateBps);
+            }
+        }
+    }
+
+    @Override
+    public void setAudioEnabled(boolean enabled) {
+        ObjectNode payload = mapper.createObjectNode();
+        payload.put("audioEnabled", enabled);
+        JsonNode response = sendAndWait("SET_AUDIO_ENABLED", payload);
+        applyStatus(response);
+        ObjectNode last = lastPayload.get();
+        if (last != null) {
+            last.put("audioEnabled", enabled);
         }
     }
 

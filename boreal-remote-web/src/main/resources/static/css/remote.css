@@ -182,3 +182,13 @@
 .remote__screen canvas.active {
     display: block;
 }
+
+.remote__screen:fullscreen,
+.remote__screen:-webkit-full-screen {
+    background: #000;
+}
+
+.remote__screen:fullscreen video,
+.remote__screen:-webkit-full-screen video {
+    object-fit: contain;
+}

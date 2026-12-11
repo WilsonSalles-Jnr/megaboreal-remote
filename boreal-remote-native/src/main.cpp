@@ -99,6 +99,50 @@ void onEncodedSample(Engine& engine, const std::uint8_t* data, std::uint32_t siz
     }
 }
 
+#ifdef BOREAL_WEBRTC
+bool startAudioCapture(Engine& engine) {
+    if (engine.audioCapture) return true;
+    auto capture = std::make_unique<boreal::audio::WasapiLoopback>();
+    // libwebrtc encodes Opus internally; the engine only feeds PCM.
+    // WASAPI delivers float32 — convert to s16 for the audio track.
+    const bool ok = capture->start(
+        [&engine](const float* pcm, std::uint32_t frames,
+                  std::uint32_t channels, std::uint32_t rate) {
+            if (!engine.webrtc || !engine.webrtc->active()) return;
+            const std::size_t n =
+                static_cast<std::size_t>(frames) * channels;
+            std::lock_guard<std::mutex> lock(engine.audioMutex);
+            if (engine.audioScratch.size() < n) {
+                engine.audioScratch.resize(n);
+            }
+            // Software gain: WASAPI loopback arrives at full scale
+            // and sounds too loud on clients; scale before s16.
+            constexpr float kAudioGain = 0.5f;
+            for (std::size_t i = 0; i < n; ++i) {
+                float s = pcm[i] * kAudioGain;
+                s = s < -1.0f ? -1.0f : (s > 1.0f ? 1.0f : s);
+                engine.audioScratch[i] =
+                    static_cast<std::int16_t>(s * 32767.0f);
+            }
+            engine.webrtc->pushAudio(engine.audioScratch.data(),
+                                     frames, channels, rate);
+        });
+    if (!ok) {
+        capture->stop();
+        return false;
+    }
+    engine.audioCapture = std::move(capture);
+    return true;
+}
+
+void stopAudioCapture(Engine& engine) {
+    if (engine.audioCapture) {
+        engine.audioCapture->stop();
+        engine.audioCapture.reset();
+    }
+}
+#endif
+
 void startStream(Engine& engine, boreal::ipc::PipeWriter& pipe,
                  const boreal::protocol::StartStreamParams& params,
                  const std::string& requestId) {
@@ -133,6 +177,8 @@ void startStream(Engine& engine, boreal::ipc::PipeWriter& pipe,
 
         engine.encoder->configure(w, h, params.fps,
                                   params.videoBitrate > 0 ? params.videoBitrate : 6'000'000);
+        // DXGI acquires at display refresh; only read back targetFps frames.
+        engine.capture->setTargetFps(params.fps > 0 ? params.fps : 30);
         engine.status.state = "STARTING";
         engine.status.video = true;
         engine.status.audio = false; // WASAPI loopback: Phase 5
@@ -185,33 +231,10 @@ void startStream(Engine& engine, boreal::ipc::PipeWriter& pipe,
         pipe.send(boreal::protocol::makeStatusMessage(requestId, engine.status));
 
 #ifdef BOREAL_WEBRTC
-        if (params.audioEnabled && !engine.audioCapture) {
-            engine.audioCapture = std::make_unique<boreal::audio::WasapiLoopback>();
-            // libwebrtc encodes Opus internally; the engine only feeds PCM.
-            // WASAPI delivers float32 — convert to s16 for the audio track.
-            engine.audioCapture->start(
-                [&engine](const float* pcm, std::uint32_t frames,
-                          std::uint32_t channels, std::uint32_t rate) {
-                    if (!engine.webrtc || !engine.webrtc->active()) return;
-                    const std::size_t n =
-                        static_cast<std::size_t>(frames) * channels;
-                    std::lock_guard<std::mutex> lock(engine.audioMutex);
-                    if (engine.audioScratch.size() < n) {
-                        engine.audioScratch.resize(n);
-                    }
-                    // Software gain: WASAPI loopback arrives at full scale
-                    // and sounds too loud on clients; scale before s16.
-                    constexpr float kAudioGain = 0.5f;
-                    for (std::size_t i = 0; i < n; ++i) {
-                        float s = pcm[i] * kAudioGain;
-                        s = s < -1.0f ? -1.0f : (s > 1.0f ? 1.0f : s);
-                        engine.audioScratch[i] =
-                            static_cast<std::int16_t>(s * 32767.0f);
-                    }
-                    engine.webrtc->pushAudio(engine.audioScratch.data(),
-                                             frames, channels, rate);
-                });
+        if (params.audioEnabled) {
+            startAudioCapture(engine);
         }
+        engine.status.audio = engine.audioCapture != nullptr;
 #endif
     } catch (const std::exception& e) {
         engine.status.state = "FAILED";
@@ -228,10 +251,7 @@ void stopStream(Engine& engine, boreal::ipc::PipeWriter& pipe,
     if (engine.capture) engine.capture->stop();
     if (engine.encoder) engine.encoder->flush();
 #ifdef BOREAL_WEBRTC
-    if (engine.audioCapture) {
-        engine.audioCapture->stop();
-        engine.audioCapture.reset();
-    }
+    stopAudioCapture(engine);
     if (engine.webrtc) {
         engine.webrtc->close();
     }
@@ -338,14 +358,37 @@ int wmain(int argc, wchar_t* argv[]) {
                                     ? engine.config.videoBitrate : 6'000'000);
                         }
                     }
+                    if (params.hasVideoBitrate && params.videoBitrate > 0) {
+                        engine.config.videoBitrate = params.videoBitrate;
+#ifdef BOREAL_WEBRTC
+                        if (engine.webrtc) {
+                            engine.webrtc->setMaxBitrateBps(
+                                static_cast<std::int64_t>(params.videoBitrate));
+                        }
+#endif
+                        if (engine.encoder) {
+                            engine.encoder->setBitrate(params.videoBitrate);
+                        }
+                    }
                     evtPipe.send(boreal::protocol::makeStatusMessage(
                         requestId, engine.status));
                     break;
                 }
-                case boreal::protocol::MessageType::kSetAudioEnabled:
-                    // Applied on next START_STREAM/RESTART_STREAM.
-                    engine.sendStatus(evtPipe, requestId);
+                case boreal::protocol::MessageType::kSetAudioEnabled: {
+                    std::lock_guard<std::mutex> lock(engine.mutex);
+#ifdef BOREAL_WEBRTC
+                    if (params.audioEnabled) {
+                        startAudioCapture(engine);
+                    } else {
+                        stopAudioCapture(engine);
+                    }
+                    engine.status.audio = engine.audioCapture != nullptr;
+                    engine.config.audioEnabled = params.audioEnabled;
+#endif
+                    evtPipe.send(boreal::protocol::makeStatusMessage(
+                        requestId, engine.status));
                     break;
+                }
                 case boreal::protocol::MessageType::kSignal:
 #ifdef BOREAL_WEBRTC
                     if (!engine.webrtc) {
@@ -354,12 +397,18 @@ int wmain(int argc, wchar_t* argv[]) {
                         engine.webrtc->setEventCallback(
                             &onWebRtcEvent, &evtPipe);
                         int tw = 0, th = 0;
+                        std::uint64_t tb = 0;
                         {
                             std::lock_guard<std::mutex> cfgLock(engine.mutex);
                             tw = engine.config.width;
                             th = engine.config.height;
+                            tb = engine.config.videoBitrate;
                         }
                         engine.webrtc->setTargetResolution(tw, th);
+                        if (tb > 0) {
+                            engine.webrtc->setMaxBitrateBps(
+                                static_cast<std::int64_t>(tb));
+                        }
                     }
                     engine.webrtc->onSignal(params.signalJson.c_str());
 #else

@@ -55,6 +55,11 @@ public:
     // 0x0 disables scaling and streams at the native capture resolution.
     void setTargetResolution(int width, int height);
 
+    // Caps the video sender bitrate (bps) via RtpParameters. The congestion
+    // controller may still go lower; this only prevents overshooting the cap.
+    // Negative values clear the cap. Safe to call before/after the offer.
+    void setMaxBitrateBps(std::int64_t bitrateBps);
+
     // Feeds interleaved s16 PCM captured by WasapiLoopback into the audio
     // track. frames = samples per channel; sampleRate/channels come from the
     // WASAPI mix format (libwebrtc resamples as needed).
@@ -77,6 +82,7 @@ public:
     void createAnswer();
     void onSetRemoteDescriptionDone(const char* error);
     void onCreateAnswerDone(const char* sdp, const char* error);
+    void applyMaxBitrate();
 
 private:
     struct Impl;

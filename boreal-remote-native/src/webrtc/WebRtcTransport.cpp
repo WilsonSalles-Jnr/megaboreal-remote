@@ -12,6 +12,10 @@
 #include <rtc_base/ref_counted_object.h>
 #include <api/media_stream_interface.h>
 #include <api/peer_connection_interface.h>
+#include <api/rtp_sender_interface.h>
+#include <api/transport/goog_cc_factory.h>
+#include <api/transport/network_control.h>
+#include <api/field_trials_view.h>
 #include <api/set_local_description_observer_interface.h>
 #include <api/set_remote_description_observer_interface.h>
 #include <api/task_queue/default_task_queue_factory.h>
@@ -28,8 +32,6 @@
 #include <rtc_base/win32_socket_init.h>
 
 #include <nlohmann/json.hpp>
-
-#include <libyuv/scale.h>
 
 #include <algorithm>
 #include <chrono>
@@ -254,6 +256,146 @@ private:
     std::atomic<bool> recording_{false};
 };
 
+// Wraps the stock GoogCC network controller and clamps the reported target
+// rate and pacer rate to a floor. The GCC estimate can collapse to its
+// minimum when transport-cc feedback is sparse or loss is misread, starving
+// the stream even though the LAN path has headroom — the floor keeps the
+// sender from throttling below a sane minimum. The encoding max_bitrate cap
+// still limits the actual send rate on top of this.
+class BwFloorNetworkController : public ::webrtc::NetworkControllerInterface {
+public:
+    BwFloorNetworkController(
+        std::unique_ptr<::webrtc::NetworkControllerInterface> inner,
+        ::webrtc::DataRate floorBps)
+        : inner_(std::move(inner)), floor_(floorBps) {}
+
+    ::webrtc::NetworkControlUpdate clamp(::webrtc::NetworkControlUpdate u) {
+        const double before =
+            u.target_rate ? static_cast<double>(u.target_rate->target_rate.bps())
+                          : -1.0;
+        bool clamped = false;
+        if (u.target_rate && u.target_rate->target_rate < floor_) {
+            u.target_rate->target_rate = floor_;
+            clamped = true;
+        }
+        if (u.pacer_config) {
+            auto& pc = *u.pacer_config;
+            if (pc.data_rate() < floor_) {
+                pc.data_window = floor_ * pc.rate_window();
+                clamped = true;
+            }
+        }
+        if (clamped) {
+            const auto now = std::chrono::steady_clock::now();
+            if (now - lastLog_ > std::chrono::seconds(5)) {
+                lastLog_ = now;
+                std::fwprintf(stderr,
+                              L"[webrtc] bwe floor %.0f -> %.0f bps\n", before,
+                              static_cast<double>(floor_.bps()));
+            }
+        } else if (u.target_rate) {
+            const auto now = std::chrono::steady_clock::now();
+            if (now - lastLog_ > std::chrono::seconds(5)) {
+                lastLog_ = now;
+                std::fwprintf(stderr,
+                              L"[webrtc] bwe gcc target=%.0f bps\n", before);
+            }
+        }
+        return u;
+    }
+
+    ::webrtc::NetworkControlUpdate OnNetworkAvailability(
+        ::webrtc::NetworkAvailability v) override {
+        return clamp(inner_->OnNetworkAvailability(v));
+    }
+    ::webrtc::NetworkControlUpdate OnNetworkRouteChange(
+        ::webrtc::NetworkRouteChange v) override {
+        return clamp(inner_->OnNetworkRouteChange(v));
+    }
+    ::webrtc::NetworkControlUpdate OnProcessInterval(
+        ::webrtc::ProcessInterval v) override {
+        return clamp(inner_->OnProcessInterval(v));
+    }
+    ::webrtc::NetworkControlUpdate OnRemoteBitrateReport(
+        ::webrtc::RemoteBitrateReport v) override {
+        return clamp(inner_->OnRemoteBitrateReport(v));
+    }
+    ::webrtc::NetworkControlUpdate OnRoundTripTimeUpdate(
+        ::webrtc::RoundTripTimeUpdate v) override {
+        return clamp(inner_->OnRoundTripTimeUpdate(v));
+    }
+    ::webrtc::NetworkControlUpdate OnSentPacket(
+        ::webrtc::SentPacket v) override {
+        return clamp(inner_->OnSentPacket(v));
+    }
+    ::webrtc::NetworkControlUpdate OnReceivedPacket(
+        ::webrtc::ReceivedPacket v) override {
+        return clamp(inner_->OnReceivedPacket(v));
+    }
+    ::webrtc::NetworkControlUpdate OnStreamsConfig(
+        ::webrtc::StreamsConfig v) override {
+        return clamp(inner_->OnStreamsConfig(v));
+    }
+    ::webrtc::NetworkControlUpdate OnTargetRateConstraints(
+        ::webrtc::TargetRateConstraints v) override {
+        return clamp(inner_->OnTargetRateConstraints(v));
+    }
+    ::webrtc::NetworkControlUpdate OnTransportLossReport(
+        ::webrtc::TransportLossReport v) override {
+        return clamp(inner_->OnTransportLossReport(v));
+    }
+    ::webrtc::NetworkControlUpdate OnTransportPacketsFeedback(
+        ::webrtc::TransportPacketsFeedback v) override {
+        return clamp(inner_->OnTransportPacketsFeedback(v));
+    }
+    ::webrtc::NetworkControlUpdate OnNetworkStateEstimate(
+        ::webrtc::NetworkStateEstimate v) override {
+        return clamp(inner_->OnNetworkStateEstimate(v));
+    }
+    bool SupportsEcnAdaptation() const override {
+        return inner_->SupportsEcnAdaptation();
+    }
+
+private:
+    std::unique_ptr<::webrtc::NetworkControllerInterface> inner_;
+    ::webrtc::DataRate floor_;
+    std::chrono::steady_clock::time_point lastLog_{};
+};
+
+// Field trials view that enables the injected congestion controller: in M160
+// PeerConnectionFactoryDependencies::network_controller_factory is only used
+// when WebRTC-Bwe-InjectedCongestionController is enabled. All other keys
+// report "not configured" so libwebrtc falls back to its defaults.
+class BorealFieldTrials : public ::webrtc::FieldTrialsView {
+public:
+    std::string Lookup(absl::string_view key) const override {
+        if (key == "WebRTC-Bwe-InjectedCongestionController") {
+            return "Enabled";
+        }
+        return "";
+    }
+};
+
+class BwFloorControllerFactory
+    : public ::webrtc::NetworkControllerFactoryInterface {
+public:
+    explicit BwFloorControllerFactory(::webrtc::DataRate floor) : floor_(floor) {}
+
+    std::unique_ptr<::webrtc::NetworkControllerInterface> Create(
+        ::webrtc::NetworkControllerConfig config) override {
+        std::fwprintf(stderr, L"[webrtc] bwe floor factory create\n");
+        return std::make_unique<BwFloorNetworkController>(
+            googCc_.Create(std::move(config)), floor_);
+    }
+    ::webrtc::TimeDelta GetProcessInterval() const override {
+        return googCc_.GetProcessInterval();
+    }
+
+private:
+    ::webrtc::GoogCcNetworkControllerFactory googCc_;
+    ::webrtc::DataRate floor_;
+};
+
 class TransportObserver : public ::webrtc::PeerConnectionObserver {
 public:
     explicit TransportObserver(WebRtcTransport* owner) : owner_(owner) {}
@@ -369,6 +511,7 @@ struct WebRtcTransport::Impl {
 
     ::webrtc::scoped_refptr<::webrtc::PeerConnectionFactoryInterface> factory;
     ::webrtc::scoped_refptr<::webrtc::PeerConnectionInterface> pc;
+    ::webrtc::scoped_refptr<::webrtc::RtpSenderInterface> videoSender;
     ::webrtc::scoped_refptr<BorealVideoTrackSource> videoSource;
     ::webrtc::scoped_refptr<::webrtc::AudioSourceInterface> audioSource;
     ::webrtc::scoped_refptr<BorealAudioDeviceModule> adm;
@@ -382,6 +525,14 @@ struct WebRtcTransport::Impl {
     // Written by the pipe thread, read by the capture thread.
     std::atomic<int> targetWidth{0};
     std::atomic<int> targetHeight{0};
+
+    // Reusable packed-I420 scratch for the native-size conversion path.
+    // Only touched by the capture thread.
+    std::vector<std::uint8_t> i420Scratch;
+
+    // Bitrate cap for the video sender (-1 = no cap). Written by the pipe
+    // thread; applied to the sender whenever it (re)appears.
+    std::atomic<std::int64_t> maxBitrateBps{-1};
 };
 
 WebRtcTransport::WebRtcTransport() : impl_(std::make_unique<Impl>()) {
@@ -400,7 +551,14 @@ WebRtcTransport::WebRtcTransport() : impl_(std::make_unique<Impl>()) {
 
     impl_->taskQueueFactory = ::webrtc::CreateDefaultTaskQueueFactory();
     std::fwprintf(stderr, L"[webrtc] taskqueue factory\n");
-    impl_->env = ::webrtc::CreateEnvironment(impl_->taskQueueFactory.get());
+    // Field trials live on the Environment: PeerConnectionFactory only honors
+    // the injected network_controller_factory when
+    // WebRTC-Bwe-InjectedCongestionController is enabled (checked against the
+    // factory env's field_trials()).
+    ::webrtc::EnvironmentFactory envFactory;
+    envFactory.Set(impl_->taskQueueFactory.get());
+    envFactory.Set(std::make_unique<BorealFieldTrials>());
+    impl_->env = envFactory.Create();
     std::fwprintf(stderr, L"[webrtc] env\n");
     impl_->networkThread = ::webrtc::Thread::CreateWithSocketServer();
     impl_->networkThread->SetName("boreal-net", nullptr);
@@ -443,6 +601,12 @@ WebRtcTransport::WebRtcTransport() : impl_(std::make_unique<Impl>()) {
     // Fills codec factories (Opus/VP8 software) and the media factory.
     ::webrtc::EnableMediaWithDefaults(deps);
     std::fwprintf(stderr, L"[webrtc] media defaults\n");
+
+    // Floor the congestion-control target/pacer rate at 4 Mbps: on LAN the
+    // GCC estimate sometimes collapses to ~0.3 Mbps and starves the stream.
+    deps.network_controller_factory =
+        std::make_unique<BwFloorControllerFactory>(
+            ::webrtc::DataRate::BitsPerSec(4'000'000));
 
     impl_->factory =
         ::webrtc::CreateModularPeerConnectionFactory(std::move(deps));
@@ -571,6 +735,7 @@ void WebRtcTransport::handleOffer(const char* offerSdp) {
         impl_->answerObserver = nullptr;
         impl_->setRemoteObserver = nullptr;
         impl_->setLocalObserver = nullptr;
+        impl_->videoSender = nullptr;
         impl_->videoSource = nullptr;
         impl_->audioSource = nullptr;
         active_ = false;
@@ -589,6 +754,7 @@ void WebRtcTransport::handleOffer(const char* offerSdp) {
         ::webrtc::scoped_refptr<CreateSessionDescriptionObserver>(new ::webrtc::RefCountedObject<CreateSessionDescriptionObserver>(this));
 
     ::webrtc::PeerConnectionDependencies pcDeps(impl_->observer.get());
+    pcDeps.trials = std::make_unique<BorealFieldTrials>();
     auto result = impl_->factory->CreatePeerConnectionOrError(
         config, std::move(pcDeps));
     if (!result.ok()) {
@@ -602,13 +768,16 @@ void WebRtcTransport::handleOffer(const char* offerSdp) {
     // Sendonly video track; the answer advertises a sendonly m-line that the
     // client's recvonly offer accepts.
     impl_->videoSource = ::webrtc::scoped_refptr<BorealVideoTrackSource>(new ::webrtc::RefCountedObject<BorealVideoTrackSource>());
-    auto videoSender = impl_->pc->AddTrack(
+    auto videoSenderResult = impl_->pc->AddTrack(
         impl_->factory->CreateVideoTrack(impl_->videoSource, "boreal-video"),
         {});
-    if (!videoSender.ok()) {
+    if (!videoSenderResult.ok()) {
         const std::string msg =
-            "AddTrack(video): " + std::string(videoSender.error().message());
+            "AddTrack(video): " + std::string(videoSenderResult.error().message());
         emit("FAILED", msg.c_str(), "", "", -1);
+    } else {
+        impl_->videoSender = videoSenderResult.MoveValue();
+        applyMaxBitrate();
     }
 
     // Desktop/game audio is not speech: disable the voice-oriented APM
@@ -662,6 +831,16 @@ void WebRtcTransport::handleIce(const char* candidate, const char* sdpMid,
 
 void WebRtcTransport::pushVideoFrame(const std::uint8_t* bgra,
                                      int srcStrideBytes, int width, int height) {
+    static auto lastPush = std::chrono::steady_clock::time_point{};
+    const auto pushNow = std::chrono::steady_clock::now();
+    static double intSum = 0;
+    static int intN = 0;
+    if (lastPush.time_since_epoch().count() != 0) {
+        intSum += std::chrono::duration_cast<std::chrono::microseconds>(
+            pushNow - lastPush).count();
+        ++intN;
+    }
+    lastPush = pushNow;
     static bool entryLogged = false;
     if (!entryLogged) {
         entryLogged = true;
@@ -685,38 +864,6 @@ void WebRtcTransport::pushVideoFrame(const std::uint8_t* bgra,
         std::fwprintf(stderr, L"[webrtc] pushVideoFrame #%d %dx%d lum=%lld\n",
                       frameCount, width, height,
                       samples ? lumSum / samples : -1);
-        if (frameCount % 600 == 0) {
-            // Dump frame as 24-bit BMP for visual verification.
-            FILE* f = std::fopen("frame-dump.bmp", "wb");
-            if (f) {
-                const int rowSize = (width * 3 + 3) & ~3;
-                const int imgSize = rowSize * height;
-                std::uint8_t fh[14] = {'B','M',0,0,0,0,0,0,0,0,54,0,0,0};
-                std::uint32_t fsz = 54 + imgSize;
-                std::memcpy(fh + 2, &fsz, 4);
-                std::uint32_t hs = 40, w32 = width, h32 = height;
-                std::uint16_t planes = 1, bpp = 24;
-                std::uint32_t comp = 0;
-                std::fwrite(fh, 1, 14, f);
-                std::fwrite(&hs, 4, 1, f); std::fwrite(&w32, 4, 1, f);
-                std::fwrite(&h32, 4, 1, f); std::fwrite(&planes, 2, 1, f);
-                std::fwrite(&bpp, 2, 1, f); std::fwrite(&comp, 4, 1, f);
-                std::fwrite(&imgSize, 4, 1, f); std::fwrite(&hs, 4, 1, f);
-                std::fwrite(&hs, 4, 1, f);
-                std::vector<std::uint8_t> row(rowSize, 0);
-                for (int y = height - 1; y >= 0; --y) {
-                    const std::uint8_t* src = bgra + static_cast<size_t>(y) * srcStrideBytes;
-                    for (int x = 0; x < width; ++x) {
-                        row[x * 3] = src[x * 4];     // B
-                        row[x * 3 + 1] = src[x * 4 + 1]; // G
-                        row[x * 3 + 2] = src[x * 4 + 2]; // R
-                    }
-                    std::fwrite(row.data(), 1, rowSize, f);
-                }
-                std::fclose(f);
-                std::fwprintf(stderr, L"[webrtc] dumped frame-dump.bmp\n");
-            }
-        }
     }
 
     // Optional downscale before encode: libwebrtc encodes whatever resolution
@@ -735,23 +882,27 @@ void WebRtcTransport::pushVideoFrame(const std::uint8_t* bgra,
         }
     }
 
-    // bgraToI420 writes a tightly packed I420 layout; I420Buffer strides may
-    // differ, so convert into a scratch buffer then copy plane-by-plane.
-    const int ySize = width * height;
-    const int uvSize = ySize / 4;
-    std::vector<std::uint8_t> scratch(ySize + uvSize * 2);
-    if (!encode::bgraToI420(bgra, srcStrideBytes, width, height,
-                            scratch.data(), static_cast<int>(scratch.size()))) {
-        return;
-    }
-    const std::uint8_t* srcY = scratch.data();
-    const std::uint8_t* srcU = srcY + ySize;
-    const std::uint8_t* srcV = srcU + uvSize;
-
+    const auto conv0 = std::chrono::steady_clock::now();
     auto buffer = ::webrtc::I420Buffer::Create(outWidth, outHeight);
     if (!buffer) return;
 
     if (outWidth == width && outHeight == height) {
+        // Native size: convert into a reusable packed-I420 scratch, then
+        // copy plane-by-plane into the (possibly padded) I420Buffer.
+        const int ySize = width * height;
+        const int uvSize = ySize / 4;
+        const int need = ySize + uvSize * 2;
+        if (impl_->i420Scratch.size() < static_cast<size_t>(need)) {
+            impl_->i420Scratch.resize(static_cast<size_t>(need));
+        }
+        std::uint8_t* scratch = impl_->i420Scratch.data();
+        if (!encode::bgraToI420(bgra, srcStrideBytes, width, height,
+                                scratch, need)) {
+            return;
+        }
+        const std::uint8_t* srcY = scratch;
+        const std::uint8_t* srcU = srcY + ySize;
+        const std::uint8_t* srcV = srcU + uvSize;
         for (int y = 0; y < height; ++y) {
             std::memcpy(buffer->MutableDataY() + static_cast<size_t>(y) * buffer->StrideY(),
                         srcY + static_cast<size_t>(y) * width, width);
@@ -764,23 +915,73 @@ void WebRtcTransport::pushVideoFrame(const std::uint8_t* bgra,
                         srcV + static_cast<size_t>(y) * cw, cw);
         }
     } else {
-        libyuv::I420Scale(srcY, width, srcU, width / 2, srcV, width / 2,
-                          width, height,
-                          buffer->MutableDataY(), buffer->StrideY(),
-                          buffer->MutableDataU(), buffer->StrideU(),
-                          buffer->MutableDataV(), buffer->StrideV(),
-                          outWidth, outHeight, libyuv::kFilterLinear);
+        // Scaled: single-pass BGRA->I420 bilinear straight into the buffer
+        // planes — no full-resolution intermediate at all.
+        if (!encode::bgraToI420Scaled(
+                bgra, srcStrideBytes, width, height, outWidth, outHeight,
+                buffer->MutableDataY(), buffer->StrideY(),
+                buffer->MutableDataU(), buffer->StrideU(),
+                buffer->MutableDataV(), buffer->StrideV())) {
+            return;
+        }
     }
 
+    const auto convUs = std::chrono::duration_cast<std::chrono::microseconds>(
+        std::chrono::steady_clock::now() - conv0).count();
     const auto nowUs = std::chrono::duration_cast<std::chrono::microseconds>(
         std::chrono::steady_clock::now().time_since_epoch()).count();
     ::webrtc::VideoFrame frame(buffer, ::webrtc::kVideoRotation_0, nowUs);
+    const auto del0 = std::chrono::steady_clock::now();
     impl_->videoSource->DeliverFrame(frame);
+    const auto delUs = std::chrono::duration_cast<std::chrono::microseconds>(
+        std::chrono::steady_clock::now() - del0).count();
+    static double convSum = 0, delSum = 0;
+    static int tN = 0;
+    convSum += static_cast<double>(convUs);
+    delSum += static_cast<double>(delUs);
+    if (++tN % 300 == 0) {
+        std::fwprintf(stderr,
+            L"[webrtc] frame timing conv=%.2fms deliver=%.2fms interval=%.1fms avg over %d\n",
+            convSum / tN / 1000.0, delSum / tN / 1000.0,
+            intN ? intSum / intN / 1000.0 : 0.0, tN);
+        convSum = 0;
+        delSum = 0;
+        intSum = 0;
+        intN = 0;
+        tN = 0;
+    }
 }
 
 void WebRtcTransport::setTargetResolution(int width, int height) {
     impl_->targetWidth.store(width, std::memory_order_relaxed);
     impl_->targetHeight.store(height, std::memory_order_relaxed);
+}
+
+void WebRtcTransport::setMaxBitrateBps(std::int64_t bitrateBps) {
+    impl_->maxBitrateBps.store(bitrateBps, std::memory_order_relaxed);
+    applyMaxBitrate();
+}
+
+void WebRtcTransport::applyMaxBitrate() {
+    const std::int64_t bps =
+        impl_->maxBitrateBps.load(std::memory_order_relaxed);
+    if (bps < 0 || !impl_->videoSender) return;
+    ::webrtc::RtpParameters params = impl_->videoSender->GetParameters();
+    if (params.encodings.empty()) return;
+    const int cap = static_cast<int>(bps);
+    if (params.encodings[0].max_bitrate_bps.has_value() &&
+        *params.encodings[0].max_bitrate_bps == cap) {
+        return;
+    }
+    params.encodings[0].max_bitrate_bps = cap;
+    const ::webrtc::RTCError err = impl_->videoSender->SetParameters(params);
+    if (err.ok()) {
+        std::fwprintf(stderr, L"[webrtc] maxBitrate=%lld bps\n",
+                      static_cast<long long>(bps));
+    } else {
+        std::fwprintf(stderr, L"[webrtc] SetParameters(maxBitrate) failed: %hs\n",
+                      err.message());
+    }
 }
 
 void WebRtcTransport::pushAudio(const std::int16_t* pcm, std::uint32_t frames,
@@ -797,6 +998,7 @@ void WebRtcTransport::close() {
             impl_->pc = nullptr;
         }
         impl_->factory = nullptr;
+        impl_->videoSender = nullptr;
         impl_->videoSource = nullptr;
         impl_->audioSource = nullptr;
         impl_->observer.reset();

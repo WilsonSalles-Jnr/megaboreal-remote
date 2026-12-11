@@ -1,17 +1,17 @@
 v=0
-o=- 7471709349338362367 2 IN IP4 127.0.0.1
+o=- 4217318805215078010 2 IN IP4 127.0.0.1
 s=-
 t=0 0
 a=group:BUNDLE 0 1
 a=extmap-allow-mixed
 a=msid-semantic: WMS
-m=video 9 UDP/TLS/RTP/SAVPF 96 97 98 99 45 46 116 117 122 123 124
+m=video 9 UDP/TLS/RTP/SAVPF 96 97 98 99 100 101 45 46 123 124 125
 c=IN IP4 0.0.0.0
 a=rtcp:9 IN IP4 0.0.0.0
-a=ice-ufrag:ug2j
-a=ice-pwd:K+SnfO2msccEQLvT7Hk5M39L
+a=ice-ufrag:V+Gi
+a=ice-pwd:7fzvBDoYvbQInuR+WwXE9Rfe
 a=ice-options:trickle
-a=fingerprint:sha-256 0A:DA:11:AD:3F:BE:09:7C:10:73:7A:27:C2:67:07:AD:97:CE:BB:0A:B1:DA:F9:5E:FA:F0:A5:CD:A1:EC:B5:A0
+a=fingerprint:sha-256 65:68:5E:99:10:92:1F:F2:C6:4E:15:F1:80:AD:07:2F:23:EF:AF:07:0B:B1:FB:14:B9:A4:78:CB:63:5A:39:52
 a=setup:active
 a=mid:0
 a=extmap:1 urn:ietf:params:rtp-hdrext:toffset
@@ -29,7 +29,6 @@ a=sendonly
 a=msid:- boreal-video
 a=rtcp-mux
 a=rtcp-rsize
-a=rtcp-xr:rcvr-rtt=all
 a=rtpmap:96 VP8/90000
 a=rtcp-fb:96 goog-remb
 a=rtcp-fb:96 transport-cc
@@ -47,6 +46,15 @@ a=rtcp-fb:98 nack pli
 a=fmtp:98 profile-id=0
 a=rtpmap:99 rtx/90000
 a=fmtp:99 apt=98
+a=rtpmap:100 VP9/90000
+a=rtcp-fb:100 goog-remb
+a=rtcp-fb:100 transport-cc
+a=rtcp-fb:100 ccm fir
+a=rtcp-fb:100 nack
+a=rtcp-fb:100 nack pli
+a=fmtp:100 profile-id=2
+a=rtpmap:101 rtx/90000
+a=fmtp:101 apt=100
 a=rtpmap:45 AV1/90000
 a=rtcp-fb:45 goog-remb
 a=rtcp-fb:45 transport-cc
@@ -56,29 +64,20 @@ a=rtcp-fb:45 nack pli
 a=fmtp:45 level-idx=5;profile=0;tier=0
 a=rtpmap:46 rtx/90000
 a=fmtp:46 apt=45
-a=rtpmap:116 VP9/90000
-a=rtcp-fb:116 goog-remb
-a=rtcp-fb:116 transport-cc
-a=rtcp-fb:116 ccm fir
-a=rtcp-fb:116 nack
-a=rtcp-fb:116 nack pli
-a=fmtp:116 profile-id=2
-a=rtpmap:117 rtx/90000
-a=fmtp:117 apt=116
-a=rtpmap:122 red/90000
-a=rtpmap:123 rtx/90000
-a=fmtp:123 apt=122
-a=rtpmap:124 ulpfec/90000
-a=ssrc-group:FID 258886279 862077050
-a=ssrc:258886279 cname:yRi7vjFC6PDgkp+f
-a=ssrc:862077050 cname:yRi7vjFC6PDgkp+f
+a=rtpmap:123 red/90000
+a=rtpmap:124 rtx/90000
+a=fmtp:124 apt=123
+a=rtpmap:125 ulpfec/90000
+a=ssrc-group:FID 4231879029 1871239880
+a=ssrc:4231879029 cname:fXn7PYoN7SoowzPj
+a=ssrc:1871239880 cname:fXn7PYoN7SoowzPj
 m=audio 9 UDP/TLS/RTP/SAVPF 111 63 9 0 8 13 110 126
 c=IN IP4 0.0.0.0
 a=rtcp:9 IN IP4 0.0.0.0
-a=ice-ufrag:ug2j
-a=ice-pwd:K+SnfO2msccEQLvT7Hk5M39L
+a=ice-ufrag:V+Gi
+a=ice-pwd:7fzvBDoYvbQInuR+WwXE9Rfe
 a=ice-options:trickle
-a=fingerprint:sha-256 0A:DA:11:AD:3F:BE:09:7C:10:73:7A:27:C2:67:07:AD:97:CE:BB:0A:B1:DA:F9:5E:FA:F0:A5:CD:A1:EC:B5:A0
+a=fingerprint:sha-256 65:68:5E:99:10:92:1F:F2:C6:4E:15:F1:80:AD:07:2F:23:EF:AF:07:0B:B1:FB:14:B9:A4:78:CB:63:5A:39:52
 a=setup:active
 a=mid:1
 a=extmap:14 urn:ietf:params:rtp-hdrext:ssrc-audio-level
@@ -89,7 +88,6 @@ a=sendonly
 a=msid:- boreal-audio
 a=rtcp-mux
 a=rtcp-rsize
-a=rtcp-xr:rcvr-rtt=all
 a=rtpmap:111 opus/48000/2
 a=rtcp-fb:111 transport-cc
 a=fmtp:111 minptime=10;useinbandfec=1
@@ -101,4 +99,4 @@ a=rtpmap:8 PCMA/8000
 a=rtpmap:13 CN/8000
 a=rtpmap:110 telephone-event/48000
 a=rtpmap:126 telephone-event/8000
-a=ssrc:1228794005 cname:yRi7vjFC6PDgkp+f
+a=ssrc:523489182 cname:fXn7PYoN7SoowzPj
