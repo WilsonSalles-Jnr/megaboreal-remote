@@ -3,6 +3,7 @@ package com.megaboreal.remote.web.websocket;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 import com.megaboreal.remote.application.service.InputCommandService;
+import com.megaboreal.remote.application.ports.MediaEnginePort;
 import com.megaboreal.remote.application.ports.SessionPort;
 import com.megaboreal.remote.domain.exception.DomainException;
 import com.megaboreal.remote.domain.input.GamepadState;
@@ -36,16 +37,19 @@ public class RemoteWebSocketHandler extends TextWebSocketHandler {
     private final SessionPort sessions;
     private final InputCommandService inputCommands;
     private final SignalingRelay signaling;
+    private final MediaEnginePort mediaEngine;
     private final ObjectMapper objectMapper;
     private final java.util.Map<SessionId, Long> gamepadMessages = new java.util.concurrent.ConcurrentHashMap<>();
 
     public RemoteWebSocketHandler(SessionPort sessions,
                                   InputCommandService inputCommands,
                                   SignalingRelay signaling,
+                                  MediaEnginePort mediaEngine,
                                   ObjectMapper objectMapper) {
         this.sessions = sessions;
         this.inputCommands = inputCommands;
         this.signaling = signaling;
+        this.mediaEngine = mediaEngine;
         this.objectMapper = objectMapper;
     }
 
@@ -129,6 +133,15 @@ public class RemoteWebSocketHandler extends TextWebSocketHandler {
             case "GAMEPAD_STATE" -> inputCommands.gamepadState(sessionId, gamepadState(body));
             case "RELEASE_ALL" -> inputCommands.releaseAll(sessionId);
             case "WEBRTC_SIGNAL" -> signaling.toEngine(body);
+            case "SET_RESOLUTION" -> {
+                int w = body.path("width").asInt(0);
+                int h = body.path("height").asInt(0);
+                if (w <= 0 || h <= 0 || w > 7680 || h > 4320
+                        || w % 2 != 0 || h % 2 != 0) {
+                    throw new DomainException("invalid resolution");
+                }
+                mediaEngine.setResolution(w, h);
+            }
             default -> throw new DomainException("unknown message type");
         }
     }

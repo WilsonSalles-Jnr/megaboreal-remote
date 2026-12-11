@@ -15,6 +15,10 @@ const els = {
     btnEnd: document.getElementById("btnEnd"),
     appList: document.getElementById("appList"),
     lastEvent: document.getElementById("lastEvent"),
+    latencyValue: document.getElementById("latencyValue"),
+    latencyDetail: document.getElementById("latencyDetail"),
+    resList: document.getElementById("resList"),
+    resStatus: document.getElementById("resStatus"),
 };
 
 let ws = null;
@@ -73,6 +77,7 @@ async function startSession() {
         sessionActive = true;
         connectWs();
         loadApplications();
+        renderResolutions();
     } catch (err) {
         console.error("session start failed", err);
         setStatus("Erro", "err");
@@ -264,6 +269,32 @@ async function endSession() {
     els.screenMessage.textContent = "Sessão encerrada.";
 }
 
+// --- Streaming quality (resolution presets) --------------------------------
+
+const RESOLUTIONS = [
+    { label: "360p", width: 640, height: 360 },
+    { label: "480p", width: 854, height: 480 },
+    { label: "720p", width: 1280, height: 720 },
+    { label: "1080p", width: 1920, height: 1080 },
+];
+
+function renderResolutions() {
+    els.resList.innerHTML = "";
+    for (const res of RESOLUTIONS) {
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.textContent = res.label;
+        btn.addEventListener("click", () => {
+            send("SET_RESOLUTION", { width: res.width, height: res.height });
+            els.resList.querySelectorAll("button").forEach((b) =>
+                b.classList.toggle("active", b === btn));
+            els.resStatus.textContent = `Aplicando ${res.label}…`;
+        });
+        li.appendChild(btn);
+        els.resList.appendChild(li);
+    }
+}
+
 // --- Applications ----------------------------------------------------------
 
 async function loadApplications() {
@@ -313,6 +344,56 @@ setInterval(async () => {
         els.lastEvent.textContent = `WebRTC ${parts.join(" · ")}`;
     } catch { /* stats unavailable */ }
 }, 3000);
+
+// Latency readout, refreshed every second while the peer is connected.
+// "Latência" = RTT/2 + média do jitter buffer do vídeo — estimativa do
+// glass-to-glass a partir do recebimento (não inclui captura/encode no host).
+setInterval(async () => {
+    if (!pc || pc.connectionState !== "connected") {
+        els.latencyValue.textContent = "—";
+        els.latencyDetail.textContent = "Sem conexão";
+        return;
+    }
+    try {
+        const stats = await pc.getStats();
+        let rtt = null;
+        let video = null;
+        stats.forEach((r) => {
+            if (r.type === "candidate-pair" &&
+                (r.nominated === true || r.state === "succeeded") &&
+                typeof r.currentRoundTripTime === "number") {
+                if (rtt === null || r.currentRoundTripTime < rtt) {
+                    rtt = r.currentRoundTripTime;
+                }
+            }
+            if (r.type === "inbound-rtp" && r.kind === "video") {
+                video = r;
+            }
+        });
+
+        const jitterBufferAvg = video && video.jitterBufferEmittedCount > 0
+            ? video.jitterBufferDelay / video.jitterBufferEmittedCount
+            : null;
+        const decodeAvg = video && video.framesDecoded > 0
+            ? video.totalDecodeTime / video.framesDecoded
+            : null;
+
+        const parts = [];
+        if (rtt !== null) parts.push(`RTT ${(rtt * 1000).toFixed(0)}ms`);
+        if (jitterBufferAvg !== null) parts.push(`jitter ${(jitterBufferAvg * 1000).toFixed(1)}ms`);
+        if (decodeAvg !== null) parts.push(`decode ${(decodeAvg * 1000).toFixed(1)}ms`);
+        els.latencyDetail.textContent = parts.length ? parts.join(" · ") : "Coletando…";
+
+        if (rtt !== null && jitterBufferAvg !== null) {
+            const totalMs = (rtt / 2 + jitterBufferAvg) * 1000;
+            els.latencyValue.textContent = `${totalMs.toFixed(0)} ms`;
+            els.latencyValue.style.color = totalMs < 50 ? "var(--ok)" :
+                totalMs < 150 ? "var(--warn)" : "var(--error)";
+        } else {
+            els.latencyValue.textContent = "—";
+        }
+    } catch { /* stats unavailable */ }
+}, 1000);
 
 // --- Gamepad → commands ----------------------------------------------------
 

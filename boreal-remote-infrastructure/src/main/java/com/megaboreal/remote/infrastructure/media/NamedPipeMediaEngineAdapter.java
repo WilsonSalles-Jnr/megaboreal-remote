@@ -295,6 +295,21 @@ public class NamedPipeMediaEngineAdapter implements MediaEnginePort, AutoCloseab
     }
 
     @Override
+    public void setResolution(int width, int height) {
+        ObjectNode payload = mapper.createObjectNode();
+        payload.put("width", width);
+        payload.put("height", height);
+        JsonNode response = sendAndWait("SET_RESOLUTION", payload);
+        applyStatus(response);
+        // Keep the watchdog restart payload in sync with the live setting.
+        ObjectNode last = lastPayload.get();
+        if (last != null) {
+            last.put("width", width);
+            last.put("height", height);
+        }
+    }
+
+    @Override
     public void setSignalListener(Consumer<WebRtcSignal> listener) {
         this.signalListener = listener;
     }

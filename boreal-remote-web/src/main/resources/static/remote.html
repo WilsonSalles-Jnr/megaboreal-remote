@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Boreal Remote — Desktop</title>
-    <link rel="stylesheet" href="/css/global.css?v=4">
-    <link rel="stylesheet" href="/css/remote.css?v=4">
+    <link rel="stylesheet" href="/css/global.css?v=5">
+    <link rel="stylesheet" href="/css/remote.css?v=6">
 </head>
 <body>
     <main class="remote">
@@ -32,6 +32,16 @@
                 <button id="btnEnd" class="remote__button remote__button--danger">Encerrar sessão</button>
             </div>
             <div class="remote__group">
+                <h2>Latência</h2>
+                <p id="latencyValue" class="remote__latency">—</p>
+                <p id="latencyDetail" class="remote__detail">Aguardando stream</p>
+            </div>
+            <div class="remote__group">
+                <h2>Qualidade</h2>
+                <ul id="resList" class="remote__apps remote__res"></ul>
+                <p id="resStatus" class="remote__detail">—</p>
+            </div>
+            <div class="remote__group">
                 <h2>Aplicações</h2>
                 <ul id="appList" class="remote__apps"></ul>
             </div>
@@ -43,6 +53,6 @@
         </footer>
     </main>
 
-    <script type="module" src="/js/remote.js?v=9"></script>
+    <script type="module" src="/js/remote.js?v=11"></script>
 </body>
 </html>

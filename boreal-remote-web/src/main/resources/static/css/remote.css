@@ -68,6 +68,19 @@
     margin: 0 0 12px;
 }
 
+.remote__latency {
+    font-size: 1.6rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--ok);
+}
+
+.remote__detail {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    margin-bottom: 0;
+}
+
 .remote__button {
     background: var(--surface-hover);
     color: var(--text);
@@ -107,6 +120,11 @@
 }
 
 .remote__apps button:focus-visible { outline: 2px solid var(--accent-focus); }
+
+.remote__res button.active {
+    border-color: var(--accent);
+    color: var(--accent-focus);
+}
 
 .remote__footer {
     display: flex;

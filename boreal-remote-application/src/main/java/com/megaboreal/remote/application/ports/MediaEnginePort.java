@@ -31,6 +31,13 @@ public interface MediaEnginePort {
     }
 
     /**
+     * Requests a live streaming resolution change on the engine.
+     * Implementations should apply it without restarting the stream.
+     */
+    default void setResolution(int width, int height) {
+    }
+
+    /**
      * DEV-ONLY: receives base64 JPEG frames emitted by the engine's debug
      * MJPEG mode. Temporary validation path — production video goes through
      * WebRTC tracks, never through this channel.

@@ -38,7 +38,8 @@ public class WebSocketConfig implements WebSocketConfigurer {
     public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
         // TODO(phase-6): replace wildcard origin with strict Origin validation.
         registry.addHandler(new RemoteWebSocketHandler(
-                        sessions, inputCommands, signalingRelay(), objectMapper), "/ws/remote")
+                        sessions, inputCommands, signalingRelay(), mediaEngine, objectMapper),
+                "/ws/remote")
                 .setAllowedOriginPatterns("*");
     }
 }

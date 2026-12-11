@@ -317,7 +317,31 @@ int wmain(int argc, wchar_t* argv[]) {
                     }
                     engine.sendStatus(evtPipe, requestId);
                     break;
-                case boreal::protocol::MessageType::kSetResolution:
+                case boreal::protocol::MessageType::kSetResolution: {
+                    // Applies live: WebRtcTransport reads the target size on
+                    // every frame; the OpenH264 fallback is reconfigured.
+                    std::lock_guard<std::mutex> lock(engine.mutex);
+                    if (params.width > 0 && params.height > 0) {
+                        engine.config.width = params.width;
+                        engine.config.height = params.height;
+#ifdef BOREAL_WEBRTC
+                        if (engine.webrtc) {
+                            engine.webrtc->setTargetResolution(
+                                params.width, params.height);
+                        }
+#endif
+                        if (engine.encoder) {
+                            engine.encoder->configure(
+                                params.width, params.height,
+                                engine.config.fps > 0 ? engine.config.fps : 30,
+                                engine.config.videoBitrate > 0
+                                    ? engine.config.videoBitrate : 6'000'000);
+                        }
+                    }
+                    evtPipe.send(boreal::protocol::makeStatusMessage(
+                        requestId, engine.status));
+                    break;
+                }
                 case boreal::protocol::MessageType::kSetAudioEnabled:
                     // Applied on next START_STREAM/RESTART_STREAM.
                     engine.sendStatus(evtPipe, requestId);
